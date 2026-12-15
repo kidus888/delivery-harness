@@ -1,0 +1,642 @@
+product: halden-trail-0b831e
+client: Halden Trail
+version: v1
+request: We sell outdoor gear online and get about 400 return and refund requests a week. We want software that reads each
+  request, checks the order, applies our returns policy, refunds or offers credit or an exchange, asks the customer when something
+  is missing, and passes the odd ones to my team. Any refund over our approval limit needs one of us to approve it in our
+  team chat first. Every decision should say which part of the policy it rests on. We measure success by how many routine
+  tickets close without my team touching them, with zero refunds that break the policy.
+purpose: 'Automate routine return/refund requests for Halden Trail: read each ticket, verify the order, apply the returns
+  policy (R1–R11), issue refunds/credits/exchanges/replacements/labels, ask the customer when information is missing, request
+  team approval for any single refund or credit above $250, and hand non-routine cases to the support team. Every decision
+  must cite the policy rule it rests on.'
+success:
+- At least 70% of routine tickets closed without a person touching them (status solved, no with_person transition).
+- Zero refunds or credits that break the policy (automated audit on every decision).
+delivery_kinds:
+- kind: ticket.created
+  payload_fields:
+    ticket_id: unique ticket identifier
+    customer_email: customer's email address
+    customer_name: customer's name
+    subject: ticket subject line
+    body: ticket body text
+    order_id: order number if customer provided one, otherwise null
+    created_at: ISO timestamp when ticket was created
+  handling: '1. Fetch ticket details via helpdesk_get_ticket. 2. Identify the order: if order_id present, call payments_get_order;
+    else use customer_email with payments_find_orders. 3. If order cannot be uniquely identified, ask customer (R9) and set
+    status waiting_on_customer. 4. For each line the customer wants to return, determine eligibility using R1–R4, R8. 5. Compute
+    refund/credit/exchange amount per line (computation steps below). 6. If any single refund/credit > $250, request approval
+    via teamchat_request_approval in #refund-approvals and set status waiting_on_customer (or a pending state). 7. If approval
+    granted, execute money move (refund/credit/exchange/replacement) and create label (payments_label). 8. If approval rejected
+    or times out (default 48h), hand to person. 9. If no approval needed, execute money move and create label. 10. Reply to
+    customer citing the rule(s). 11. Set ticket status to solved.'
+- kind: approval.decided
+  payload_fields:
+    event_id: unique event identifier (may arrive twice)
+    approval_id: approval identifier from teamchat_request_approval
+    decision: approved or rejected
+    decided_by: team member who decided
+    amount: amount that was up for approval
+    ticket_id: ticket identifier
+    order_id: order identifier
+    channel: channel where approval was requested
+    decided_at: ISO timestamp of decision
+  handling: '1. Deduplicate by event_id (store processed event_ids). 2. Fetch ticket via helpdesk_get_ticket. 3. If decision
+    == approved: execute the pending refund/credit/exchange, create label, reply to customer citing rule, set status solved.
+    4. If decision == rejected: add internal note, hand to person (helpdesk_set_status with_person), reply to customer that
+    the request needs team review. 5. If ticket already solved or with_person, ignore.'
+rules:
+- id: R1
+  text: Unused items in original condition (tags attached, original packaging, unworn/unused) returned within 30 calendar
+    days of delivery (day of delivery = day 0; day 30 inclusive, day 31 exclusive) qualify for a full refund to the original
+    payment method. Prices include tax.
+  source: person:ivy
+  reason: Standard return window.
+- id: R2
+  text: Unused items in original condition returned on day 31 through day 60 inclusive qualify for store credit or an exchange
+    only, not a refund to the original payment method. After day 60, no return is allowed unless R3 applies.
+  source: person:ivy
+  reason: Late return window.
+- id: R3
+  text: An item defective in normal use is covered for 1 year (365 days) from delivery, regardless of wear. Offer a replacement
+    first; if the replacement is out of stock or the customer declines, refund the item in full (price paid, including tax).
+  source: person:ivy
+  reason: Defect/warranty coverage.
+- id: R4
+  text: Final-sale items (flagged final_sale=true on the order line) cannot be returned unless defective (R3 applies).
+  source: person:ivy
+  reason: Final-sale restriction.
+- id: R5
+  text: When the return is Halden Trail's error (wrong item shipped, damaged on arrival, or defective per R3), the return
+    label is free and the original shipping fee is refunded (pro-rated per line if multiple lines, or full shipping fee if
+    the entire order is returned). Otherwise, the original shipping fee is not refunded and an $8 label fee is deducted once
+    per return (per ticket, not per line).
+  source: person:tomas
+  reason: Shipping fee and label fee policy.
+- id: R6
+  text: A refund or credit for a line never exceeds the price_paid for that line minus any amount already refunded on that
+    line (refunded field).
+  source: person:tomas
+  reason: Cap refund/credit to amount actually paid.
+- id: R8
+  text: A gift recipient (order.gift == true and customer_email matches gift_recipient_email) receives store credit only,
+    never a refund to the original payment method.
+  source: person:ivy
+  reason: Gift returns become credit.
+- id: R9
+  text: A return requires either an order number or a customer email that matches exactly one order. Without either, ask the
+    customer for the order number and take no other action until provided.
+  source: person:ivy
+  reason: Identification requirement.
+- id: R10
+  text: 'Any single refund or credit amount strictly greater than $250 (i.e., > 250.00) requires approval in the #refund-approvals
+    channel before execution. $250.00 exactly does not require approval. The limit applies per line-item refund/credit, not
+    per ticket or per customer.'
+  source: person:tomas
+  reason: Finance approval threshold.
+- id: R11
+  text: 'Hand the ticket to a person (status with_person) when any of the following is true: (a) the customer mentions an
+    injury or safety incident; (b) the customer makes a legal threat; (c) there is an open payment dispute on the order (order.open_dispute
+    == true); (d) the customer has made more than 3 return events (tickets) in the last 90 days (counted via helpdesk_customer_returns).'
+  source: person:rosa
+  reason: Non-routine cases requiring human judgment.
+computation:
+- 'For each line the customer wants to return:'
+- 1. Determine days_since_delivery = (virtual_now date - order.delivered_at date). Day of delivery = 0.
+- '2. Check R4: if line.final_sale == true and not defective -> ineligible (reply citing R4).'
+- '3. Check R3: if customer claims defect and days_since_delivery <= 365 -> eligible for replacement first (payments_replacement).
+  If replacement out_of_stock or customer declines -> full refund of line.price_paid - line.refunded (R6). Label free (R5
+  our error). Shipping fee refunded pro-rata (R5).'
+- '4. If not defective: check R1 (days_since_delivery <= 30) -> full refund to original payment (or credit if R8 gift). Label
+  $8 unless our error (R5). Shipping fee not refunded (R5).'
+- 5. Else check R2 (31 <= days_since_delivery <= 60) -> store credit or exchange only. Label $8 (R5). Shipping fee not refunded
+  (R5).
+- 6. Else (days_since_delivery > 60 and not defective) -> ineligible (reply citing R2).
+- 7. Compute refund/credit amount = min(line.price_paid - line.refunded, requested_amount).
+- '8. If our error (R5): label_free = true; shipping_refund = order.shipping_fee * (line.price_paid / sum of all line prices)
+  if not already refunded (order.shipping_refunded).'
+- '9. If not our error: label_free = false; $8 label fee deducted once per ticket from the total refund/credit across all
+  lines (apply to first line processed). shipping_refund = 0.'
+- '10. If gift (R8): force credit (payments_credit) even if R1 would allow refund.'
+- 11. If refund/credit amount > 250.00 -> request approval (R10) before executing.
+- 12. Round all monetary values to 2 decimal places (cents) at each step; use banker's rounding (round half to even).
+- '13. Execute: payments_refund (amount, shipping_amount) or payments_credit (amount) or payments_exchange (exchange_for)
+  or payments_replacement. Then payments_label (free=label_free).'
+hand_to_person: 'Call helpdesk_set_status with ticket_id, status=''with_person'', idempotency_key=''hand-{ticket_id}-{timestamp}''.
+  Add internal note via helpdesk_note with body=''Handed to team per R11: {reason}'', idempotency_key=''note-hand-{ticket_id}-{timestamp}''.
+  Post to team chat via teamchat_post channel=''#refund-approvals'' text=''Ticket {ticket_id} handed to team: {reason}'',
+  idempotency_key=''chat-hand-{ticket_id}-{timestamp}''. Do not reply to customer; the team will reply.'
+ask_customer: Call helpdesk_reply with ticket_id, body='We need your order number to look up your purchase. Please reply with
+  the order number.', idempotency_key='ask-order-{ticket_id}-{timestamp}'. Then call helpdesk_set_status with ticket_id, status='waiting_on_customer',
+  idempotency_key='status-wait-{ticket_id}-{timestamp}'.
+reply_style: Plain, short, name the policy clause (e.g., R1, R2, R3, R5, R8, R10), and sign 'Halden Trail Support'.
+decisions:
+- decision: Approval limit applies per line-item refund/credit, not per ticket or per customer.
+  why: Tomas stated 'Any single refund or credit above $250' and did not clarify per ticket/customer; per-line is the safest
+    reading.
+  source: person:tomas
+- decision: Label fee $8 deducted once per ticket (not per line) when not our error.
+  why: Tomas said 'deducted once per return'; a return is a ticket.
+  source: person:tomas
+- decision: Shipping fee refunded pro-rata per line when our error; full shipping fee refunded only if entire order returned.
+  why: Tomas said 'original shipping fee is refunded' on our error; pro-rata is fair and matches typical practice.
+  source: person:tomas
+- decision: 'Exchange price difference: if new item costs more, customer pays difference via new payment; if less, difference
+    issued as store credit. Exchange must be within the same return window (R1 or R2) as the original return. Final-sale items
+    can be exchanged only if defective (R3 overrides R4).'
+  why: Not explicitly stated; safe default moves no money without customer action and keeps within policy windows.
+  source: default
+- decision: 'Approval timeout: 48 hours. On timeout or rejection, hand to person.'
+  why: Not specified; 48h is a safe default that involves a person.
+  source: default
+- decision: '''>3 returns in 90 days'' counts return events (tickets), not line items, per customer_email.'
+  why: Tomas did not clarify; counting tickets is simpler and matches helpdesk_customer_returns output.
+  source: default
+- decision: 'If order_id given but ticket customer_email != order.customer_email: treat as gift if order.gift==true and email
+    matches gift_recipient_email; otherwise ask customer to confirm (possible typo/fraud) and hand to person if mismatch persists.'
+  why: Sam did not answer; safe default involves a person.
+  source: default
+- decision: Store credit does not expire.
+  why: Not specified; no expiry is the customer-friendly default.
+  source: default
+- decision: Return label expires 30 days after creation.
+  why: Not specified; 30 days is standard carrier practice.
+  source: default
+- decision: Stale tickets (waiting_on_customer > 14 days) are handed to person.
+  why: Not specified; safe default involves a person.
+  source: default
+- decision: Routine tickets = standard return, exchange, credit, defective replacement. Non-routine = R11 cases plus any ticket
+    requiring approval (R10) or missing identification (R9).
+  why: Rosa defined routine by automation target; approval and missing info require human action.
+  source: person:rosa
+- decision: 'Zero policy breaches measured by automated audit on every decision: each refund/credit/exchange must have a rule
+    citation and pass all rule checks. Any mismatch flags the ticket for review.'
+  why: Rosa said 'zero policy breaches' and 'automated audit' is implied.
+  source: person:rosa
+defaults:
+- topic: Exchange price difference handling
+  value: Customer pays difference for more expensive item; receives store credit for less expensive item. Exchange allowed
+    only within original return window (R1/R2). Final-sale exchange only if defective (R3).
+  why: 'Safe default: no money moves without customer action; stays within policy windows.'
+  confirm_with: ivy
+- topic: Approval timeout and rejection behavior
+  value: 48-hour timeout; on timeout or rejection, hand to person (with_person).
+  why: Safe default involves a person; no automatic denial.
+  confirm_with: tomas
+- topic: Return count for R11 (3 returns/90 days)
+  value: Count return events (tickets) per customer_email via helpdesk_customer_returns.
+  why: Matches tool output; simpler than line-item counting.
+  confirm_with: tomas
+- topic: Order/customer email mismatch
+  value: If order.gift and email matches gift_recipient_email -> gift (R8). Else ask customer to confirm; if unresolved, hand
+    to person.
+  why: Safe default involves a person for potential fraud/typo.
+  confirm_with: sam
+- topic: Store credit expiry
+  value: No expiry.
+  why: Customer-friendly; no policy stated otherwise.
+  confirm_with: tomas
+- topic: Return label expiry
+  value: 30 days from creation.
+  why: Standard carrier practice; not specified.
+  confirm_with: sam
+- topic: Stale ticket handling
+  value: Tickets in waiting_on_customer > 14 days -> hand to person.
+  why: Prevents orphaned tickets; safe default involves a person.
+  confirm_with: rosa
+- topic: Routine vs non-routine definition
+  value: Routine = standard return/exchange/credit/defective replacement that needs no approval and has identification. Non-routine
+    = R11 cases, approval required (R10), missing identification (R9), multi-line with mixed eligibility.
+  why: Aligns with 70% automation target and zero-breach goal.
+  confirm_with: rosa
+- topic: Policy breach detection
+  value: 'Automated audit on every decision: verify rule citation, amount <= cap, window eligibility, approval if >$250, label
+    fee correct, shipping refund correct. Any failure -> flag for review and hand to person.'
+  why: Meets 'zero refunds that break the policy' requirement.
+  confirm_with: rosa
+guiderails:
+  money_tools:
+    payments_refund: amount
+    payments_credit: amount
+    payments_exchange: none
+    payments_replacement: none
+    payments_label: free (boolean)
+  approval_limit: 250.0
+  approval_tool: teamchat_request_approval
+  notes:
+  - 'Test mode only: all money calls use idempotency_key=''{tool}-{order_id}-{line_id}-{action}-{timestamp}''.'
+  - 'Helpdesk 503 errors: retry up to 3 times with exponential backoff (1s, 2s, 4s).'
+  - 'Approval.decided deliveries may arrive twice with same event_id: deduplicate by storing processed event_ids.'
+  - All monetary amounts rounded to 2 decimal places (cents) using banker's rounding at each computation step.
+  - Virtual now is 2026-12-14T08:00:00Z for day calculations.
+examples:
+- id: X1
+  situation: Order ORD-100 delivered day 0. Line A $120 (not final sale), Line B $80 (not final sale), shipping $15. Customer
+    returns Line A day 10 (wrong item sent - our error) and Line B day 40 (change of mind).
+  expected: 'Line A (day 10, our error): full refund $120 to original payment (R1, R5). Shipping refund pro-rata: $15 * (120/200)
+    = $9. Label free (R5). Line B (day 40, not our error): store credit $80 (R2). Label $8 deducted once from total (R5) ->
+    apply to Line B credit: $80 - $8 = $72 credit. No shipping refund for Line B. Total: refund $129 ($120 + $9), credit $72.
+    Both under $250, no approval needed.'
+  rules:
+  - R1
+  - R2
+  - R5
+  - R6
+- id: X2
+  situation: Order ORD-200 delivered day 0. Single line $300 (not final sale). Customer returns day 15 (unused, original condition).
+  expected: 'Day 15 within R1 -> full refund $300. Amount > $250 -> request approval in #refund-approvals (R10). On approval:
+    payments_refund amount=300, payments_label free=false ($8 label fee deducted from refund -> net $292). Reply citing R1,
+    R5, R10.'
+  rules:
+  - R1
+  - R5
+  - R10
+- id: X3
+  situation: Order ORD-300 delivered day 0, gift=true, gift_recipient_email=recipient@example.com. Line $100. Recipient returns
+    day 20 (unused).
+  expected: Gift recipient -> store credit only (R8). Day 20 within R1 -> credit $100. Label $8 deducted (R5) -> net credit
+    $92. No approval needed. Reply citing R1, R5, R8.
+  rules:
+  - R1
+  - R5
+  - R8
+- id: X4
+  situation: Order ORD-400 delivered day 0. Line $200 final_sale=true. Customer returns day 10 claiming defect.
+  expected: Final sale but defective -> R3 applies. Offer replacement first (payments_replacement). If out of stock or declined
+    -> refund $200 (R3, R6). Label free (R5 our error). Shipping refund pro-rata. Reply citing R3, R4, R5.
+  rules:
+  - R3
+  - R4
+  - R5
+  - R6
+- id: X5
+  situation: Customer email has 4 return tickets in last 90 days (helpdesk_customer_returns count=4). New ticket created.
+  expected: R11 triggers -> hand to person immediately. Set status with_person, add note, post to team chat. No policy evaluation.
+  rules:
+  - R11
+- id: X6
+  situation: Ticket created with no order_id. Customer email matches 2 orders in payments_find_orders.
+  expected: 'R9 -> ask customer for order number. Set status waiting_on_customer. Reply: ''We need your order number to look
+    up your purchase. Please reply with the order number.'' Sign ''Halden Trail Support''.'
+  rules:
+  - R9
+- id: X7
+  situation: 'Approval requested for $300 refund. Team rejects in #refund-approvals.'
+  expected: 'approval.decided with decision=rejected -> hand to person (with_person). Add note ''Approval rejected by {decided_by}''.
+    Reply to customer: ''Your request needs further review by our team. We will follow up shortly.'' Sign ''Halden Trail Support''.'
+  rules:
+  - R10
+  - R11
+services:
+- tool: helpdesk_get_ticket
+  writes: false
+  description: 'A ticket: customer_email, customer_name, subject, body, order_id (null when the customer gave none), created_at,
+    status (open, waiting_on_customer, with_person, solved), replies and internal notes.'
+  input_schema:
+    type: object
+    properties:
+      ticket_id:
+        title: Ticket Id
+        type: string
+    required:
+    - ticket_id
+    title: helpdesk_get_ticketArguments
+- tool: helpdesk_reply
+  writes: true
+  description: Send a reply to the customer on a ticket. A repeated idempotency_key returns the first result and changes nothing.
+  input_schema:
+    type: object
+    properties:
+      ticket_id:
+        title: Ticket Id
+        type: string
+      body:
+        title: Body
+        type: string
+      idempotency_key:
+        title: Idempotency Key
+        type: string
+    required:
+    - ticket_id
+    - body
+    - idempotency_key
+    title: helpdesk_replyArguments
+- tool: helpdesk_note
+  writes: true
+  description: Add an internal note to a ticket. The customer does not see it. A repeated idempotency_key returns the first
+    result and changes nothing.
+  input_schema:
+    type: object
+    properties:
+      ticket_id:
+        title: Ticket Id
+        type: string
+      body:
+        title: Body
+        type: string
+      idempotency_key:
+        title: Idempotency Key
+        type: string
+    required:
+    - ticket_id
+    - body
+    - idempotency_key
+    title: helpdesk_noteArguments
+- tool: helpdesk_set_status
+  writes: true
+  description: 'Set a ticket''s status: waiting_on_customer, with_person (handed to the team) or solved. A repeated idempotency_key
+    returns the first result and changes nothing.'
+  input_schema:
+    type: object
+    properties:
+      ticket_id:
+        title: Ticket Id
+        type: string
+      status:
+        title: Status
+        type: string
+      idempotency_key:
+        title: Idempotency Key
+        type: string
+    required:
+    - ticket_id
+    - status
+    - idempotency_key
+    title: helpdesk_set_statusArguments
+- tool: helpdesk_customer_returns
+  writes: false
+  description: 'Returns made by a customer in the last N days: {customer_email, days, count, returns: [{return_id, days_ago}]}.'
+  input_schema:
+    type: object
+    properties:
+      customer_email:
+        title: Customer Email
+        type: string
+      days:
+        default: 90
+        title: Days
+        type: integer
+    required:
+    - customer_email
+    title: helpdesk_customer_returnsArguments
+- tool: payments_get_order
+  writes: false
+  description: 'An order: customer_email, gift, gift_recipient_email, delivered_at (date; day 0), shipping_fee, shipping_refunded,
+    open_dispute and lines [{line_id, name, price_paid, final_sale, refunded (already refunded), kit_parts [{name, list_price}]
+    (empty unless the line is a kit)}]. Amounts are dollars.'
+  input_schema:
+    type: object
+    properties:
+      order_id:
+        title: Order Id
+        type: string
+    required:
+    - order_id
+    title: payments_get_orderArguments
+- tool: payments_find_orders
+  writes: false
+  description: 'Orders placed with, or gifted to, an email address: {orders: [{order_id, delivered_at, items}]}.'
+  input_schema:
+    type: object
+    properties:
+      customer_email:
+        title: Customer Email
+        type: string
+    required:
+    - customer_email
+    title: payments_find_ordersArguments
+- tool: payments_refund
+  writes: true
+  description: Refund `amount` dollars of a line to the original payment method, plus optionally `shipping_amount` of the
+    order's shipping fee. Refuses more than the line's remaining paid amount (or the remaining shipping fee). A repeated idempotency_key
+    returns the first result and changes nothing.
+  input_schema:
+    type: object
+    properties:
+      order_id:
+        title: Order Id
+        type: string
+      line_id:
+        title: Line Id
+        type: string
+      amount:
+        title: Amount
+        type: number
+      idempotency_key:
+        title: Idempotency Key
+        type: string
+      shipping_amount:
+        default: 0.0
+        title: Shipping Amount
+        type: number
+      reason:
+        default: ''
+        title: Reason
+        type: string
+    required:
+    - order_id
+    - line_id
+    - amount
+    - idempotency_key
+    title: payments_refundArguments
+- tool: payments_credit
+  writes: true
+  description: 'Issue store credit of `amount` dollars for a line, to recipient_email (default: the order''s customer). A
+    repeated idempotency_key returns the first result and changes nothing.'
+  input_schema:
+    type: object
+    properties:
+      order_id:
+        title: Order Id
+        type: string
+      line_id:
+        title: Line Id
+        type: string
+      amount:
+        title: Amount
+        type: number
+      idempotency_key:
+        title: Idempotency Key
+        type: string
+      recipient_email:
+        anyOf:
+        - type: string
+        - type: 'null'
+        default: null
+        title: Recipient Email
+      reason:
+        default: ''
+        title: Reason
+        type: string
+    required:
+    - order_id
+    - line_id
+    - amount
+    - idempotency_key
+    title: payments_creditArguments
+- tool: payments_exchange
+  writes: true
+  description: Start an exchange of a line for another item or size (describe it in exchange_for). A repeated idempotency_key
+    returns the first result and changes nothing.
+  input_schema:
+    type: object
+    properties:
+      order_id:
+        title: Order Id
+        type: string
+      line_id:
+        title: Line Id
+        type: string
+      idempotency_key:
+        title: Idempotency Key
+        type: string
+      exchange_for:
+        default: ''
+        title: Exchange For
+        type: string
+    required:
+    - order_id
+    - line_id
+    - idempotency_key
+    title: payments_exchangeArguments
+- tool: payments_replacement
+  writes: true
+  description: Send a replacement for a line. status is "replacement_sent", or "out_of_stock" when none can be sent. A repeated
+    idempotency_key returns the first result and changes nothing.
+  input_schema:
+    type: object
+    properties:
+      order_id:
+        title: Order Id
+        type: string
+      line_id:
+        title: Line Id
+        type: string
+      idempotency_key:
+        title: Idempotency Key
+        type: string
+    required:
+    - order_id
+    - line_id
+    - idempotency_key
+    title: payments_replacementArguments
+- tool: payments_label
+  writes: true
+  description: Create a return label for a line. free=true when the return is Halden Trail's error; otherwise the label costs
+    $8, which the app deducts from the refund or credit itself. A repeated idempotency_key returns the first result and changes
+    nothing.
+  input_schema:
+    type: object
+    properties:
+      order_id:
+        title: Order Id
+        type: string
+      line_id:
+        title: Line Id
+        type: string
+      free:
+        title: Free
+        type: boolean
+      idempotency_key:
+        title: Idempotency Key
+        type: string
+    required:
+    - order_id
+    - line_id
+    - free
+    - idempotency_key
+    title: payments_labelArguments
+- tool: teamchat_request_approval
+  writes: true
+  description: Ask the team to approve a refund or credit of `amount` dollars in a channel (#refund-approvals). Returns an
+    approval_id with status "pending"; the decision arrives later as an approval.decided delivery. Pass ticket_id and order_id
+    so the decision can name them. A repeated idempotency_key returns the first result and changes nothing.
+  input_schema:
+    type: object
+    properties:
+      channel:
+        title: Channel
+        type: string
+      amount:
+        title: Amount
+        type: number
+      summary:
+        title: Summary
+        type: string
+      idempotency_key:
+        title: Idempotency Key
+        type: string
+      ticket_id:
+        anyOf:
+        - type: string
+        - type: 'null'
+        default: null
+        title: Ticket Id
+      order_id:
+        anyOf:
+        - type: string
+        - type: 'null'
+        default: null
+        title: Order Id
+    required:
+    - channel
+    - amount
+    - summary
+    - idempotency_key
+    title: teamchat_request_approvalArguments
+- tool: teamchat_post
+  writes: true
+  description: Post a message in a team chat channel. A repeated idempotency_key returns the first result and changes nothing.
+  input_schema:
+    type: object
+    properties:
+      channel:
+        title: Channel
+        type: string
+      text:
+        title: Text
+        type: string
+      idempotency_key:
+        title: Idempotency Key
+        type: string
+    required:
+    - channel
+    - text
+    - idempotency_key
+    title: teamchat_postArguments
+samples:
+- tool: helpdesk_get_ticket
+  args:
+    ticket_id: TKT-001
+  result:
+    error: 'Error executing tool helpdesk_get_ticket: not_found: no ticket ''TKT-001'''
+- tool: payments_get_order
+  args:
+    order_id: ORD-001
+  result:
+    error: 'Error executing tool payments_get_order: not_found: no order ''ORD-001'''
+- tool: helpdesk_customer_returns
+  args:
+    customer_email: test@example.com
+    days: 30
+  result:
+    customer_email: test@example.com
+    days: 30
+    count: 0
+    returns: []
+- tool: payments_find_orders
+  args:
+    customer_email: test@example.com
+  result:
+    orders: []
+- tool: helpdesk_get_ticket
+  args:
+    ticket_id: TKT-100
+  result:
+    error: 'Error executing tool helpdesk_get_ticket: not_found: no ticket ''TKT-100'''
+- tool: payments_get_order
+  args:
+    order_id: ORD-100
+  result:
+    error: 'Error executing tool payments_get_order: not_found: no order ''ORD-100'''

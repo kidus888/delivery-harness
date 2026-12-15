@@ -1,0 +1,8 @@
+.venv
+var
+.env
+.git
+**/__pycache__
+.pytest_cache
+fakeworld
+tests

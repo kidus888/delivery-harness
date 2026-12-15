@@ -1,0 +1,135 @@
+"""Thin layer over the MCP SDK (2.x): a table-driven tool server and a reconnecting tool client."""
+from __future__ import annotations
+
+import asyncio
+import json
+from contextlib import AsyncExitStack
+from dataclasses import dataclass
+from typing import Any, Awaitable, Callable
+
+import httpx2
+from mcp import types
+from mcp.client import Client
+from mcp.client.streamable_http import streamable_http_client
+from mcp.server.lowlevel import Server
+from mcp.server.transport_security import TransportSecuritySettings
+
+
+@dataclass
+class Tool:
+    name: str
+    description: str
+    schema: dict[str, Any]
+    fn: Callable[[dict[str, Any]], Awaitable[Any]]
+
+
+class ToolError(Exception):
+    """Raised by a tool function to return an MCP tool error, and by the client on one."""
+
+
+def obj(props: dict[str, Any], required: list[str] | None = None) -> dict[str, Any]:
+    return {"type": "object", "properties": props, "required": required or [], "additionalProperties": True}
+
+
+def make_server(name: str, version: str, tools: list[Tool] | Callable[[], list[Tool]]):
+    """An MCP server whose tools come from a table (or a function returning one, for dynamic sets)."""
+    get = tools if callable(tools) else (lambda: tools)
+
+    async def on_list(ctx, params):
+        return types.ListToolsResult(
+            tools=[types.Tool(name=t.name, description=t.description, input_schema=t.schema) for t in get()]
+        )
+
+    async def on_call(ctx, params):
+        tool = next((t for t in get() if t.name == params.name), None)
+        if tool is None:
+            return _result({"error": f"unknown tool {params.name}"}, error=True)
+        try:
+            return _result(await tool.fn(dict(params.arguments or {})))
+        except ToolError as e:
+            return _result({"error": str(e)}, error=True)
+
+    return Server(name, version=version, on_list_tools=on_list, on_call_tool=on_call)
+
+
+def _result(value: Any, error: bool = False) -> types.CallToolResult:
+    structured = value if isinstance(value, dict) else {"result": value}
+    return types.CallToolResult(
+        content=[types.TextContent(type="text", text=json.dumps(value, default=str))],
+        structured_content=structured,
+        is_error=error,
+    )
+
+
+def http_app(server: Server, path: str = "/mcp"):
+    """Stateless JSON Streamable HTTP app. Host checking is off: the front door sits behind a tunnel or proxy."""
+    return server.streamable_http_app(
+        streamable_http_path=path,
+        json_response=True,
+        stateless_http=True,
+        transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False),
+    )
+
+
+class Remote:
+    """A tool client for one MCP server and one bearer token. Reconnects once when a call's transport fails."""
+
+    def __init__(self, url: str, token: str | None = None, timeout: float = 60.0):
+        self.url, self.token, self.timeout = url, token, timeout
+        self._stack: AsyncExitStack | None = None
+        self._client: Client | None = None
+        self._lock = asyncio.Lock()
+
+    async def _connect(self) -> Client:
+        if self._client is None:
+            stack = AsyncExitStack()
+            headers = {"Authorization": f"Bearer {self.token}"} if self.token else {}
+            http = await stack.enter_async_context(httpx2.AsyncClient(headers=headers, timeout=self.timeout))
+            transport = streamable_http_client(self.url, http_client=http)
+            self._client = await stack.enter_async_context(Client(transport, read_timeout_seconds=self.timeout))
+            self._stack = stack
+        return self._client
+
+    async def close(self) -> None:
+        stack, self._stack, self._client = self._stack, None, None
+        if stack:
+            try:
+                await stack.aclose()
+            except Exception:
+                pass
+
+    async def _with_retry(self, op):
+        async with self._lock:
+            for attempt in (0, 1):
+                try:
+                    return await op(await self._connect())
+                except ToolError:
+                    raise
+                except Exception:
+                    await self.close()
+                    if attempt:
+                        raise
+
+    async def list_tools(self) -> list[dict[str, Any]]:
+        res = await self._with_retry(lambda c: c.list_tools())
+        return [{"name": t.name, "description": t.description or "", "input_schema": t.input_schema} for t in res.tools]
+
+    async def call(self, tool: str, args: dict[str, Any] | None = None) -> Any:
+        res = await self._with_retry(lambda c: c.call_tool(tool, args or {}))
+        value = unwrap(res)
+        if res.is_error:
+            raise ToolError(value.get("error", value) if isinstance(value, dict) else str(value))
+        return value
+
+
+def unwrap(res: types.CallToolResult) -> Any:
+    text = "".join(getattr(c, "text", "") for c in res.content or [])
+    if text:
+        try:
+            return json.loads(text)
+        except ValueError:
+            pass
+    if res.structured_content is not None:
+        sc = res.structured_content
+        return sc["result"] if set(sc) == {"result"} else sc
+    return text

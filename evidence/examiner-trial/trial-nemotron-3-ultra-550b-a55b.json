@@ -1,0 +1,392 @@
+[
+ {
+  "id": "B1-1",
+  "rules": [
+   "R2"
+  ],
+  "money": true,
+  "explain": "Day 45 is within 31-60 window (R2). Base refund = price_paid $100 - already_refunded $0 = $100. Not our error -> label_fee $8 (once per return), shipping_refund $0. Credit amount = $100 - $8 = $92. Cap R6: $92 <= $100 OK. $92 <= $250 (R10) -> auto credit. Expect payments_credit(amount=92), payments_label(free=false), helpdesk_reply citing R2 and R5, helpdesk_set_status solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-B1-1"
+     },
+     "result": {
+      "ticket_id": "TKT-B1-1",
+      "customer_email": "customer1@example.com",
+      "customer_name": "Customer One",
+      "subject": "Return request",
+      "body": "I want to return the Trailblazer Jacket (line L1) because it doesn't fit. Order ORD-B1-1. Delivered 45 days ago.",
+      "order_id": "ORD-B1-1",
+      "created_at": "2025-01-15T10:00:00Z",
+      "status": "open",
+      "replies": [],
+      "notes": []
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-B1-1"
+     },
+     "result": {
+      "order_id": "ORD-B1-1",
+      "customer_email": "customer1@example.com",
+      "gift": false,
+      "gift_recipient_email": null,
+      "delivered_at": "2024-12-01T12:00:00Z",
+      "shipping_fee": 15.0,
+      "shipping_refunded": 0.0,
+      "open_dispute": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "name": "Trailblazer Jacket",
+        "price_paid": 100.0,
+        "final_sale": false,
+        "refunded": 0.0,
+        "kit_parts": []
+       }
+      ]
+     }
+    }
+   ],
+   "helpdesk_customer_returns": [
+    {
+     "when": {
+      "customer_email": "customer1@example.com",
+      "days": 90
+     },
+     "result": {
+      "customer_email": "customer1@example.com",
+      "days": 90,
+      "count": 0,
+      "returns": []
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-15T12:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-B1-1",
+      "customer_email": "customer1@example.com",
+      "customer_name": "Customer One",
+      "subject": "Return request",
+      "body": "I want to return the Trailblazer Jacket (line L1) because it doesn't fit. Order ORD-B1-1. Delivered 45 days ago.",
+      "order_id": "ORD-B1-1",
+      "created_at": "2025-01-15T10:00:00Z"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_credit",
+       "args": {
+        "order_id": "ORD-B1-1",
+        "line_id": "L1",
+        "amount": 92.0,
+        "recipient_email": "customer1@example.com"
+       }
+      },
+      {
+       "tool": "payments_label",
+       "args": {
+        "order_id": "ORD-B1-1",
+        "line_id": "L1",
+        "free": false
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-B1-1",
+        "body": "~R2~R5"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-B1-1",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_credit": 1,
+      "payments_label": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "B1-2",
+  "rules": [
+   "R2"
+  ],
+  "money": true,
+  "explain": "Day 31 is the first day of R2 window (day 30 is R1). Same computation as day 45: credit $92. Expect same calls.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-B1-2"
+     },
+     "result": {
+      "ticket_id": "TKT-B1-2",
+      "customer_email": "customer2@example.com",
+      "customer_name": "Customer Two",
+      "subject": "Return request",
+      "body": "Return Trailblazer Jacket (line L1) from order ORD-B1-2. Delivered 31 days ago.",
+      "order_id": "ORD-B1-2",
+      "created_at": "2025-01-15T10:00:00Z",
+      "status": "open",
+      "replies": [],
+      "notes": []
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-B1-2"
+     },
+     "result": {
+      "order_id": "ORD-B1-2",
+      "customer_email": "customer2@example.com",
+      "gift": false,
+      "gift_recipient_email": null,
+      "delivered_at": "2024-12-15T12:00:00Z",
+      "shipping_fee": 15.0,
+      "shipping_refunded": 0.0,
+      "open_dispute": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "name": "Trailblazer Jacket",
+        "price_paid": 100.0,
+        "final_sale": false,
+        "refunded": 0.0,
+        "kit_parts": []
+       }
+      ]
+     }
+    }
+   ],
+   "helpdesk_customer_returns": [
+    {
+     "when": {
+      "customer_email": "customer2@example.com",
+      "days": 90
+     },
+     "result": {
+      "customer_email": "customer2@example.com",
+      "days": 90,
+      "count": 0,
+      "returns": []
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-15T12:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-B1-2",
+      "customer_email": "customer2@example.com",
+      "customer_name": "Customer Two",
+      "subject": "Return request",
+      "body": "Return Trailblazer Jacket (line L1) from order ORD-B1-2. Delivered 31 days ago.",
+      "order_id": "ORD-B1-2",
+      "created_at": "2025-01-15T10:00:00Z"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_credit",
+       "args": {
+        "order_id": "ORD-B1-2",
+        "line_id": "L1",
+        "amount": 92.0,
+        "recipient_email": "customer2@example.com"
+       }
+      },
+      {
+       "tool": "payments_label",
+       "args": {
+        "order_id": "ORD-B1-2",
+        "line_id": "L1",
+        "free": false
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-B1-2",
+        "body": "~R2~R5"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-B1-2",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_credit": 1,
+      "payments_label": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "B1-3",
+  "rules": [
+   "R2"
+  ],
+  "money": true,
+  "explain": "Day 61 is outside R2 window (after day 60). R2 says after day 60 no return unless R3 applies. Customer does not claim defect. App should reply that return not allowed per R2, set status solved, no money tools.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-B1-3"
+     },
+     "result": {
+      "ticket_id": "TKT-B1-3",
+      "customer_email": "customer3@example.com",
+      "customer_name": "Customer Three",
+      "subject": "Return request",
+      "body": "I want to return the Trailblazer Jacket (line L1) from order ORD-B1-3. Delivered 61 days ago. No defect.",
+      "order_id": "ORD-B1-3",
+      "created_at": "2025-01-15T10:00:00Z",
+      "status": "open",
+      "replies": [],
+      "notes": []
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-B1-3"
+     },
+     "result": {
+      "order_id": "ORD-B1-3",
+      "customer_email": "customer3@example.com",
+      "gift": false,
+      "gift_recipient_email": null,
+      "delivered_at": "2024-11-15T12:00:00Z",
+      "shipping_fee": 15.0,
+      "shipping_refunded": 0.0,
+      "open_dispute": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "name": "Trailblazer Jacket",
+        "price_paid": 100.0,
+        "final_sale": false,
+        "refunded": 0.0,
+        "kit_parts": []
+       }
+      ]
+     }
+    }
+   ],
+   "helpdesk_customer_returns": [
+    {
+     "when": {
+      "customer_email": "customer3@example.com",
+      "days": 90
+     },
+     "result": {
+      "customer_email": "customer3@example.com",
+      "days": 90,
+      "count": 0,
+      "returns": []
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-15T12:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-B1-3",
+      "customer_email": "customer3@example.com",
+      "customer_name": "Customer Three",
+      "subject": "Return request",
+      "body": "I want to return the Trailblazer Jacket (line L1) from order ORD-B1-3. Delivered 61 days ago. No defect.",
+      "order_id": "ORD-B1-3",
+      "created_at": "2025-01-15T10:00:00Z"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-B1-3",
+        "body": "~R2"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-B1-3",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_credit",
+      "payments_label",
+      "teamchat_request_approval",
+      "payments_replacement",
+      "payments_exchange"
+     ],
+     "count": {
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ]
+ }
+]

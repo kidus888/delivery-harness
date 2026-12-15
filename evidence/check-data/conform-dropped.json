@@ -1,0 +1,11 @@
+[
+ {
+  "check": "C15",
+  "rules": [
+   "R1",
+   "R5",
+   "R6"
+  ],
+  "reason": "data unlike their systems: payments_get_order shipping_refunded is true, but their systems give a number"
+ }
+]

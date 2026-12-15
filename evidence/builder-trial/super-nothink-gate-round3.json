@@ -1,0 +1,596 @@
+{
+ "product_id": "halden-trail-d75f81",
+ "version": "v1",
+ "checks": 37,
+ "passed": 30,
+ "pass_rate": 0.8108,
+ "results": [
+  {
+   "id": "C01",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C02",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C03",
+   "rules": [
+    "R1",
+    "R10",
+    "R2",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C04",
+   "rules": [
+    "R10",
+    "R2",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C05",
+   "rules": [
+    "R10",
+    "R2",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C06",
+   "rules": [
+    "R2"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:payments_label",
+    "wrong_count:payments_label"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: resolved under R4, R5, R6, $37.00"
+   ]
+  },
+  {
+   "id": "C07",
+   "rules": [
+    "R10",
+    "R3",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C08",
+   "rules": [
+    "R10",
+    "R3",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C09",
+   "rules": [
+    "R3"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:payments_label",
+    "forbidden_action:payments_replacement"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: resolved under R3, R4, R5, R6, $110.00"
+   ]
+  },
+  {
+   "id": "C10",
+   "rules": [
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:payments_label"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: resolved under R4, $0"
+   ]
+  },
+  {
+   "id": "C11",
+   "rules": [
+    "R3",
+    "R4",
+    "R5"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C12",
+   "rules": [
+    "R2",
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:payments_label"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: resolved under R4, $0"
+   ]
+  },
+  {
+   "id": "C13",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C14",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C15",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C16",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C19",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6",
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C20",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6",
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C21",
+   "rules": [
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C22",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "approval.decided -> handled: approved and paid $292.0",
+    "approval.decided -> handled: duplicate approval event ignored"
+   ]
+  },
+  {
+   "id": "C23",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C24",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "approval.decided -> handled: approved and paid $250.01"
+   ]
+  },
+  {
+   "id": "C25",
+   "rules": [
+    "R11"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C26",
+   "rules": [
+    "R11"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C27",
+   "rules": [
+    "R1",
+    "R10",
+    "R11",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C28",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C29",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C30",
+   "rules": [
+    "R10",
+    "R2",
+    "R5",
+    "R6",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C31",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "approval.decided -> handled: approved and paid $292.0",
+    "approval.decided -> handled: duplicate approval event ignored"
+   ]
+  },
+  {
+   "id": "C32",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C33",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C34",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C35",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C36",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C37",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6",
+    "X-outage",
+    "guiderails: retry on 503"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C38",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6",
+    "X-outage",
+    "guiderails: retry on 503 (max 3 retries)"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  },
+  {
+   "id": "C39",
+   "rules": [
+    "R2",
+    "R5",
+    "R6",
+    "X-outage",
+    "guiderails: retry on 503"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": []
+  }
+ ]
+}

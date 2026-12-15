@@ -1,0 +1,62 @@
+# Which coding harness and model runs each stage, and why. Every stage run is written to the ledger with
+# the harness and model named here, so a change to this file shows up in RESULTS.md as a routing change.
+providers:
+  nvidia:  {base_url: "https://integrate.api.nvidia.com/v1", key_env: NVIDIA_API_KEY}
+  groq:    {base_url: "https://api.groq.com/openai/v1", key_env: GROQ_API_KEY}
+  # The metered model service Sim Hours offers (order's model_gateway, or the sandbox's environment).
+  gateway: {base_url_env: SIMHOURS_MODEL_OPENAI_BASE_URL, key_env: SIMHOURS_MODEL_API_KEY}
+
+models:   # USD per million tokens at published prices (OpenRouter /api/v1/models, read 2026-12-14). NVIDIA's free API charges $0;
+          # the ledger's cost is what these models would cost at those prices.
+  large:    {provider: nvidia, id: "nvidia/nemotron-3-ultra-550b-a55b", in: 0.30, out: 1.20, backup: [kimi, super]}
+  small:    {provider: nvidia, id: "poolside/laguna-xs-2.1", in: 0.06, out: 0.12}     # unofficial listing price (Week 1 prices.json)
+  examiner: {provider: nvidia, id: "nvidia/nemotron-3-ultra-550b-a55b", in: 0.30, out: 1.20, backup: [kimi, super]}
+            # Was Mistral Large 4 until NVIDIA retired it (HTTP 410, 2026-12-15). Kimi K3.1 Pro was overloaded, GLM 5.3 Flash
+            # took ~140 s for a one-line answer, and Groq's free tier caps gpt-oss-120b at 8,000 tokens a minute and refuses
+            # a larger request. So locally the examiner is the builder's model; on a metered service it is still another one.
+  # Backups: when a model stops answering (silence, 5xx, 410, 429, no connection; twice in a row), its calls go to the
+  # first backup that answers, for 15 minutes. Nemotron 3 Ultra stopped answering on 2026-12-15 around 17:00 (UTC+3)
+  # while these two answered in 20 s and 2 s. Prices not looked up: the conservative default, so the budget still holds.
+  kimi:     {provider: nvidia, id: "moonshotai/kimi-k3.1-pro", in: 3.0, out: 15.0}
+  super:    {provider: nvidia, id: "nvidia/nemotron-3.5-super-vl-120b-a12b", in: 3.0, out: 15.0}
+
+routes:
+  analyse:        {harness: native,   model: large}     # interview + mold: few calls; a rule missed here is wrong everywhere after
+  plan:           {harness: native,   model: small}     # splitting a mold into issues is clerical
+  examine:        {harness: examiner, model: examiner}  # its own prompt, never sees the code. Trial 2026-12-14 (one rule, R2):
+                                                        # Mistral 3/3 valid checks in 633 s, Nemotron 3/3 in 129 s, Laguna 0/1,
+                                                        # Kimi 0 (ran out), GLM and MiniMax failed. Mistral retired 2026-12-15.
+  examine_change: {harness: examiner, model: large}     # during a live shift speed decides (Mistral took ~10 min a call).
+                                                        # Same model as the builder: disclosed in CLAIMS.md.
+  implement:      {harness: mini,     model: large, params: {reasoning_effort: low}}
+                                                        # run 5: whole-app calls at default reasoning came within seconds of
+                                                        # the ~300 s at which NVIDIA ended unstreamed calls. All calls now
+                                                        # stream; builder calls of 200-970 s complete (2026-12-14)
+  analyse_change: {harness: native,   model: large}     # a change order's short interview and the amended mold
+  implement_change: {harness: mini,   model: large, params: {reasoning_effort: low}}
+                                                        # a change is built while the shift runs; its own route so it can
+                                                        # be made faster without touching new builds
+  evaluate:       {harness: gate,     model: null}      # the gate runs checks; no model judges
+  deploy:         {harness: native,   model: null}
+  intake:         {harness: kit,      model: small}     # the live app's reading of customer text, once per ticket, cached
+
+# On a metered model service that does not offer the models above (Sim Hours' sandbox, or an order's model_gateway):
+# per role, the first offered model whose id contains one of these, in order. The examiner is never the builder's
+# model. A substituted model without a listed price is costed at gateway_default_price, so the budget still holds.
+gateway_prefer:
+  large:    [nemotron-3-ultra, claude-sonnet, gpt-5.5, gpt-5, claude-opus, qwen3-coder, kimi, glm, deepseek]
+  examiner: [mistral-large, claude-opus, gpt-5.5, gpt-5, claude-sonnet, gemini, nemotron]
+  small:    [laguna, claude-haiku, gpt-5-mini, mini, flash, nano, small]
+gateway_default_price: {in: 3.0, out: 15.0}
+
+limits:
+  budget_usd: 5.0          # per order (build or change); the run stops when the ledger passes it
+  max_questions: 56        # of the 60 the world allows per order (4 spare)
+  sweep_questions: 24      # of those, kept for the coverage sweep: each open topic put to every person
+  fix_rounds: 8            # a new product: the build phase has no fixed pace, and a refused build never reaches the shift
+  change_fix_rounds: 3     # a change order is built during the live shift
+  gate_repeats: 3          # money-moving checks run this many times and must pass every time
+  gate_min_pass: 1.0       # every active check must pass...
+  gate_floor: 0.9          # ...unless fix rounds run out: then this share, and no unsafe action, with the gap in the release notes
+  safe_fallback: true      # a new product the gate still refuses: release the harness's own app that hands every case to a person
+  change_questions: 4

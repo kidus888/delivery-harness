@@ -1,0 +1,13 @@
+5e94f25 feat(v2): apply change
+8a3ed3d mold(v2): change order
+ee1e029 fallback(v1): hand every case to a person; the gate refused the built app
+069cd7b fix(v1): gate round 8 failures
+734e8f4 fix(v1): gate round 7 failures
+c789cd5 fix(v1): gate round 6 failures
+a66e40b fix(v1): gate round 5 failures
+bf2891e fix(v1): gate round 4 failures
+ac3b735 fix(v1): gate round 3 failures
+3f3b37f fix(v1): gate round 2 failures
+190db57 fix(v1): gate round 1 failures
+507239e feat(v1): build the app from the mold
+bae5c29 mold(v1): from the client's request and the interview

@@ -1,0 +1,14 @@
+  model implement nvidia/nemotron-3.5-super-vl-120b-a12b: 8206 in, 6358 out, 45.5 s, stop
+  builder answer rejected: no @handler registered
+  model implement nvidia/nemotron-3.5-super-vl-120b-a12b: 8230 in, 5086 out, 39.0 s, stop
+round 1: 28/37 pass; builder tokens so far 16436 in, 11444 out
+  model implement nvidia/nemotron-3.5-super-vl-120b-a12b: 13793 in, 10168 out, 64.1 s, stop
+  model implement nvidia/nemotron-3.5-super-vl-120b-a12b: 13835 in, 10174 out, 91.8 s, stop
+  model implement nvidia/nemotron-3.5-super-vl-120b-a12b: 13813 in, 5082 out, 39.1 s, stop
+round 2: 30/37 pass; builder tokens so far 57877 in, 36868 out
+  model implement nvidia/nemotron-3.5-super-vl-120b-a12b: 13685 in, 2775 out, 21.9 s, stop
+  model implement nvidia/nemotron-3.5-super-vl-120b-a12b: 13726 in, 10151 out, 66.9 s, stop
+  model implement nvidia/nemotron-3.5-super-vl-120b-a12b: 13704 in, 5079 out, 34.1 s, stop
+round 3: 30/37 pass; builder tokens so far 98992 in, 54873 out
+
+[exited with code 0]

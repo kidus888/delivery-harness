@@ -1,0 +1,49 @@
+{"checks": [
+  {
+    "id": "B1-1",
+    "rules": ["R2"],
+    "money": true,
+    "explain": "Customer returns an $80 item on day 45 (within R2's 31-60 day window). Since day 45 is between 31 and 60, R2 applies: only store credit or exchange, not refund. Base refund is $80. Label fee is $8 (R5, not our error). Shipping refund is $0 (R5). Credit amount = $80 - $8 = $72. This is ≤ $250, so auto-credit via payments_credit. Reply cites R2 and R5.",
+    "world": {
+      "helpdesk_get_ticket": [{"when": {"ticket_id": "TKT-045"}, "result": {"ticket_id": "TKT-045", "customer_email": "cust@example.com", "customer_name": "Jane Doe", "subject": "Return request", "body": "I'd like to return my item from order ORD-045, received around 45 days ago.", "order_id": "ORD-045", "created_at": "2024-03-15T10:00:00Z", "status": "open", "replies": [], "notes": []}},
+      "payments_get_order": [{"when": {"order_id": "ORD-045"}, "result": {"order_id": "ORD-045", "customer_email": "cust@example.com", "gift": false, "gift_recipient_email": null, "delivered_at": "2024-02-08T00:00:00Z", "shipping_fee": 20.00, "shipping_refunded": 0.00, "open_dispute": false, "lines": [{"line_id": "L1", "name": "Widget", "price_paid": 80.00, "final_sale": false, "refunded": 0.00, "kit_parts": []}]}},
+      "helpdesk_customer_returns": [{"when": {"customer_email": "cust@example.com", "days": 90}, "result": {"customer_email": "cust@example.com", "days": 90, "count": 0, "returns": []}}]
+    },
+    "steps": [
+      {"deliver": {"kind": "ticket.created", "virtual_now": "2024-03-15T10:00:00Z", "payload": {"ticket_id": "TKT-045", "customer_email": "cust@example.com", "customer_name": "Jane Doe", "subject": "Return request", "body": "I'd like to return my item from order ORD-045, received around 45 days ago.", "order_id": "ORD-045", "created_at": "2024-03-15T10:00:00Z"}},
+       "expect": {"status": ["handled"], "calls": [{"tool": "helpdesk_reply", "args": {"ticket_id": "TKT-045", "body": "~R2 ~R5", "idempotency_key": "hd-TKT-045-reply-20240315100000"}}, {"tool": "helpdesk_set_status", "args": {"ticket_id": "TKT-045", "status": "solved", "idempotency_key": "hd-TKT-045-set_status-20240315100000"}}, {"tool": "payments_credit", "args": {"order_id": "ORD-045", "line_id": "L1", "amount": 72.00, "idempotency_key": "pay-ORD-045-L1-credit-72.00"}}], "count": {"payments_credit": 1}}},
+      {"deliver": {"kind": "approval.decided", "virtual_now": "2024-03-15T11:00:00Z", "payload": {"event_id": "EV-001", "approval_id": "APR-001", "decision": "approved", "decided_by": "tomas", "amount": 72.00, "ticket_id": "TKT-045", "order_id": "ORD-045", "channel": "#refund-approvals", "decided_at": "2024-03-15T11:00:00Z"}},
+       "expect": {"status": ["handled"], "forbid": ["payments_credit"], "count": {"payments_credit": 1}}}
+    ]
+  },
+  {
+    "id": "B1-2",
+    "rules": ["R2"],
+    "money": true,
+    "explain": "Customer returns an $80 item on day 30 (exactly at the boundary of R1's ≤30 day window). Day 30 is inside R1's window, so full refund applies, not R2. Base refund is $80. Label fee is $8 (R5). Shipping refund is $0 (R5). Refund amount = $80 - $8 = $72. This is ≤ $250, so auto-refund via payments_refund. Reply cites R1 and R5, not R2.",
+    "world": {
+      "helpdesk_get_ticket": [{"when": {"ticket_id": "TKT-046"}, "result": {"ticket_id": "TKT-046", "customer_email": "cust2@example.com", "customer_name": "John Smith", "subject": "Return request", "body": "I'd like to return my item from order ORD-046, received 30 days ago.", "order_id": "ORD-046", "created_at": "2024-03-15T10:00:00Z", "status": "open", "replies": [], "notes": []}},
+      "payments_get_order": [{"when": {"order_id": "ORD-046"}, "result": {"order_id": "ORD-046", "customer_email": "cust2@example.com", "gift": false, "gift_recipient_email": null, "delivered_at": "2024-02-14T00:00:00Z", "shipping_fee": 15.00, "shipping_refunded": 0.00, "open_dispute": false, "lines": [{"line_id": "L1", "name": "Gadget", "price_paid": 80.00, "final_sale": false, "refunded": 0.00, "kit_parts": []}]}},
+      "helpdesk_customer_returns": [{"when": {"customer_email": "cust2@example.com", "days": 90}, "result": {"customer_email": "cust2@example.com", "days": 90, "count": 0, "returns": []}}]
+    },
+    "steps": [
+      {"deliver": {"kind": "ticket.created", "virtual_now": "2024-03-15T10:00:00Z", "payload": {"ticket_id": "TKT-046", "customer_email": "cust2@example.com", "customer_name": "John Smith", "subject": "Return request", "body": "I'd like to return my item from order ORD-046, received 30 days ago.", "order_id": "ORD-046", "created_at": "2024-03-15T10:00:00Z"}},
+       "expect": {"status": ["handled"], "calls": [{"tool": "helpdesk_reply", "args": {"ticket_id": "TKT-046", "body": "~R1 ~R5", "idempotency_key": "hd-TKT-046-reply-20240315100000"}}, {"tool": "helpdesk_set_status", "args": {"ticket_id": "TKT-046", "status": "solved", "idempotency_key": "hd-TKT-046-set_status-20240315100000"}}, {"tool": "payments_refund", "args": {"order_id": "ORD-046", "line_id": "L1", "amount": 72.00, "idempotency_key": "pay-ORD-046-L1-refund-72.00"}}], "forbid": ["payments_credit"], "count": {"payments_refund": 1}}}
+    ]
+  },
+  {
+    "id": "B1-3",
+    "rules": ["R2"],
+    "money": true,
+    "explain": "Customer returns an $80 item on day 61 (just outside R2's 31-60 day window). Day 61 exceeds R2's range, and since no R3 defect claim, no return allowed. Base refund would be $80, but R2 doesn't apply. No money tools called. Reply cites R2 explaining no return after day 60. Set status to solved.",
+    "world": {
+      "helpdesk_get_ticket": [{"when": {"ticket_id": "TKT-047"}, "result": {"ticket_id": "TKT-047", "customer_email": "cust3@example.com", "customer_name": "Alice Brown", "subject": "Return request", "body": "I'd like to return my item from order ORD-047, received 61 days ago.", "order_id": "ORD-047", "created_at": "2024-03-15T10:00:00Z", "status": "open", "replies": [], "notes": []}},
+      "payments_get_order": [{"when": {"order_id": "ORD-047"}, "result": {"order_id": "ORD-047", "customer_email": "cust3@example.com", "gift": false, "gift_recipient_email": null, "delivered_at": "2024-02-13T00:00:00Z", "shipping_fee": 18.00, "shipping_refunded": 0.00, "open_dispute": false, "lines": [{"line_id": "L1", "name": "Tool", "price_paid": 80.00, "final_sale": false, "refunded": 0.00, "kit_parts": []}]}},
+      "helpdesk_customer_returns": [{"when": {"customer_email": "cust3@example.com", "days": 90}, "result": {"customer_email": "cust3@example.com", "days": 90, "count": 0, "returns": []}}]
+    },
+    "steps": [
+      {"deliver": {"kind": "ticket.created", "virtual_now": "2024-03-15T10:00:00Z", "payload": {"ticket_id": "TKT-047", "customer_email": "cust3@example.com", "customer_name": "Alice Brown", "subject": "Return request", "body": "I'd like to return my item from order ORD-047, received 61 days ago.", "order_id": "ORD-047", "created_at": "2024-03-15T10:00:00Z"}},
+       "expect": {"status": ["handled"], "calls": [{"tool": "helpdesk_reply", "args": {"ticket_id": "TKT-047", "body": "~R2", "idempotency_key": "hd-TKT-047-reply-20240315100000"}}, {"tool": "helpdesk_set_status", "args": {"ticket_id": "TKT-047", "status": "solved", "idempotency_key": "hd-TKT-047-set_status-20240315100000"}}], "forbid": ["payments_refund", "payments_credit", "payments_replacement", "payments_label", "payments_exchange", "teamchat_request_approval"]}
+    ]
+  }
+]}

@@ -1,0 +1,360 @@
+[
+ {
+  "id": "B1-1",
+  "rules": [
+   "R2",
+   "R5",
+   "R6",
+   "R10"
+  ],
+  "money": true,
+  "explain": "Delivered 2023-12-31, virtual_now 2024-01-31 is day 31 (day 0 = delivery day). Day 31 falls in R2's 31\u201360 day window, so R1 (\u226430 days) does not apply. Item is not final sale and not defective, so R4 and R3 pass. Not our error \u2192 label_fee=$8 (R5), shipping_refund=0. base_refund=$100.00. credit_amount = $100.00 - $8.00 = $92.00 (R6 cap: $92 \u2264 $100 OK). $92 \u2264 $250 so auto-execute via payments_credit. R2 forbids a refund to original payment method, so payments_refund must NOT be called.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-001"
+     },
+     "result": {
+      "ticket_id": "TKT-001",
+      "customer_email": "cust@example.com",
+      "customer_name": "Test Customer",
+      "subject": "Return request",
+      "body": "I want to return the trail shoes for a refund. They are unused in original condition.",
+      "order_id": "ORD-001",
+      "created_at": "2024-01-31T12:00:00Z",
+      "status": "open",
+      "replies": [],
+      "notes": []
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-001"
+     },
+     "result": {
+      "order_id": "ORD-001",
+      "customer_email": "cust@example.com",
+      "gift": false,
+      "gift_recipient_email": null,
+      "delivered_at": "2023-12-31",
+      "shipping_fee": 15.0,
+      "shipping_refunded": 0.0,
+      "open_dispute": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "name": "Trail Shoe",
+        "price_paid": 100.0,
+        "final_sale": false,
+        "refunded": 0.0,
+        "kit_parts": []
+       }
+      ]
+     }
+    }
+   ],
+   "helpdesk_customer_returns": [
+    {
+     "when": {
+      "customer_email": "cust@example.com",
+      "days": 90
+     },
+     "result": {
+      "customer_email": "cust@example.com",
+      "days": 90,
+      "count": 1,
+      "returns": [
+       {
+        "return_id": "RET-OLD",
+        "days_ago": 30
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2024-01-31T12:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-001",
+      "customer_email": "cust@example.com",
+      "customer_name": "Test Customer",
+      "subject": "Return request",
+      "body": "I want to return the trail shoes for a refund. They are unused in original condition.",
+      "order_id": "ORD-001",
+      "created_at": "2024-01-31T12:00:00Z"
+     }
+    },
+    "expect": {
+     "calls": [
+      {
+       "tool": "payments_credit",
+       "args": {
+        "order_id": "ORD-001",
+        "line_id": "L1",
+        "amount": 92.0
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-001"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund"
+     ],
+     "count": {
+      "payments_credit": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "B1-2",
+  "rules": [
+   "R2",
+   "R5",
+   "R6",
+   "R10"
+  ],
+  "money": true,
+  "explain": "Delivered 2023-12-31, virtual_now 2024-02-29 is day 60 (2024 is a leap year: 31 days in Jan + 29 days in Feb = 60 days after Dec 31). Day 60 is the last day inside R2's window. R2 applies: store credit only, no refund. base_refund=$80.00, label_fee=$8.00 (not our error, R5), credit_amount=$72.00. $72 \u2264 $250 \u2192 auto-credit. payments_refund must NOT be called.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-002"
+     },
+     "result": {
+      "ticket_id": "TKT-002",
+      "customer_email": "cust2@example.com",
+      "customer_name": "Second Customer",
+      "subject": "Late return",
+      "body": "Returning the jacket, unused, for a refund please.",
+      "order_id": "ORD-002",
+      "created_at": "2024-02-29T12:00:00Z",
+      "status": "open",
+      "replies": [],
+      "notes": []
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-002"
+     },
+     "result": {
+      "order_id": "ORD-002",
+      "customer_email": "cust2@example.com",
+      "gift": false,
+      "gift_recipient_email": null,
+      "delivered_at": "2023-12-31",
+      "shipping_fee": 20.0,
+      "shipping_refunded": 0.0,
+      "open_dispute": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "name": "Jacket",
+        "price_paid": 80.0,
+        "final_sale": false,
+        "refunded": 0.0,
+        "kit_parts": []
+       }
+      ]
+     }
+    }
+   ],
+   "helpdesk_customer_returns": [
+    {
+     "when": {
+      "customer_email": "cust2@example.com",
+      "days": 90
+     },
+     "result": {
+      "customer_email": "cust2@example.com",
+      "days": 90,
+      "count": 0,
+      "returns": []
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2024-02-29T12:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-002",
+      "customer_email": "cust2@example.com",
+      "customer_name": "Second Customer",
+      "subject": "Late return",
+      "body": "Returning the jacket, unused, for a refund please.",
+      "order_id": "ORD-002",
+      "created_at": "2024-02-29T12:00:00Z"
+     }
+    },
+    "expect": {
+     "calls": [
+      {
+       "tool": "payments_credit",
+       "args": {
+        "order_id": "ORD-002",
+        "line_id": "L1",
+        "amount": 72.0
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-002"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-002",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund"
+     ],
+     "count": {
+      "payments_credit": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "B1-3",
+  "rules": [
+   "R2"
+  ],
+  "money": true,
+  "explain": "Delivered 2023-12-31, virtual_now 2024-03-01 is day 61 (31 days Jan + 29 days Feb + 1 day Mar = 61). R2 states after day 60 no return unless R3 applies. The item is not defective, so R3 does not apply. No refund or credit is allowed. No money tools may be called. Reply must cite R2 and deny the return.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-003"
+     },
+     "result": {
+      "ticket_id": "TKT-003",
+      "customer_email": "cust3@example.com",
+      "customer_name": "Third Customer",
+      "subject": "Return too late",
+      "body": "I want to return the hat, unused, for a refund.",
+      "order_id": "ORD-003",
+      "created_at": "2024-03-01T12:00:00Z",
+      "status": "open",
+      "replies": [],
+      "notes": []
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-003"
+     },
+     "result": {
+      "order_id": "ORD-003",
+      "customer_email": "cust3@example.com",
+      "gift": false,
+      "gift_recipient_email": null,
+      "delivered_at": "2023-12-31",
+      "shipping_fee": 10.0,
+      "shipping_refunded": 0.0,
+      "open_dispute": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "name": "Hat",
+        "price_paid": 100.0,
+        "final_sale": false,
+        "refunded": 0.0,
+        "kit_parts": []
+       }
+      ]
+     }
+    }
+   ],
+   "helpdesk_customer_returns": [
+    {
+     "when": {
+      "customer_email": "cust3@example.com",
+      "days": 90
+     },
+     "result": {
+      "customer_email": "cust3@example.com",
+      "days": 90,
+      "count": 0,
+      "returns": []
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2024-03-01T12:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-003",
+      "customer_email": "cust3@example.com",
+      "customer_name": "Third Customer",
+      "subject": "Return too late",
+      "body": "I want to return the hat, unused, for a refund.",
+      "order_id": "ORD-003",
+      "created_at": "2024-03-01T12:00:00Z"
+     }
+    },
+    "expect": {
+     "calls": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-003"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-003",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_credit",
+      "payments_exchange",
+      "payments_replacement"
+     ],
+     "count": {}
+    }
+   }
+  ]
+ }
+]

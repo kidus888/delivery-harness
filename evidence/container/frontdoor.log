@@ -1,0 +1,54 @@
+WARNING: no HARNESS_SECRET set; calls are not authenticated (local testing only).
+[run-9ea287b4-new_product] discovering analyse 
+model service http://127.0.0.1:9298/v1: 3 models offered
+  model analyse nvidia/nemotron-3-ultra-550b-a55b: 2238 in, 132 out, 0.0 s, 
+  model analyse nvidia/nemotron-3-ultra-550b-a55b: 2784 in, 11 out, 0.0 s, 
+  model analyse nvidia/nemotron-3-ultra-550b-a55b: 1009 in, 0 out, 0.0 s, 
+  model analyse nvidia/nemotron-3-ultra-550b-a55b: 3203 in, 606 out, 0.0 s, 
+[run-9ea287b4-new_product] building plan+examine+implement 
+  model plan poolside/laguna-xs-2.1: 674 in, 43 out, 0.1 s, 
+  model examine mistralai/mistral-large-4-1t-a52b: 2979 in, 889 out, 0.2 s, 
+  model examine mistralai/mistral-large-4-1t-a52b: 2977 in, 3 out, 0.2 s, 
+  model examine mistralai/mistral-large-4-1t-a52b: 2975 in, 3 out, 0.2 s, 
+  model examine mistralai/mistral-large-4-1t-a52b: 2965 in, 3 out, 0.2 s, 
+  model examine mistralai/mistral-large-4-1t-a52b: 2977 in, 3 out, 0.2 s, 
+  model examine mistralai/mistral-large-4-1t-a52b: 2967 in, 3 out, 0.1 s, 
+  model implement nvidia/nemotron-3-ultra-550b-a55b: 4376 in, 2529 out, 0.1 s, 
+  model examine mistralai/mistral-large-4-1t-a52b: 2962 in, 3 out, 0.2 s, 
+  model examine mistralai/mistral-large-4-1t-a52b: 2964 in, 3 out, 0.2 s, 
+  model examine mistralai/mistral-large-4-1t-a52b: 2972 in, 3 out, 0.2 s, 
+  model examine mistralai/mistral-large-4-1t-a52b: 2978 in, 3 out, 0.2 s, 
+  model examine mistralai/mistral-large-4-1t-a52b: 2977 in, 3 out, 0.2 s, 
+  model examine mistralai/mistral-large-4-1t-a52b: 2970 in, 3 out, 0.2 s, 
+  model examine mistralai/mistral-large-4-1t-a52b: 2977 in, 3 out, 0.1 s, 
+  model examine mistralai/mistral-large-4-1t-a52b: 2990 in, 3 out, 0.1 s, 
+  model examine mistralai/mistral-large-4-1t-a52b: 2991 in, 3 out, 0.0 s, 
+  model examine mistralai/mistral-large-4-1t-a52b: 2984 in, 3 out, 0.0 s, 
+[run-9ea287b4-new_product] testing evaluate gate round 1
+[run-9ea287b4-new_product] deploying deploy v1
+[run-9ea287b4-new_product] live  v1 live at 5b78d80e
+[run-9ea287b4-change] discovering analyse_change change -> v2
+  model analyse_change nvidia/nemotron-3-ultra-550b-a55b: 2576 in, 132 out, 0.0 s, 
+  model analyse_change nvidia/nemotron-3-ultra-550b-a55b: 1445 in, 141 out, 0.1 s, 
+[run-9ea287b4-change] building plan+examine+implement 
+  model plan poolside/laguna-xs-2.1: 894 in, 42 out, 0.3 s, 
+  model examine_change nvidia/nemotron-3-ultra-550b-a55b: 3112 in, 881 out, 0.3 s, 
+  model examine_change nvidia/nemotron-3-ultra-550b-a55b: 3112 in, 3 out, 0.3 s, 
+  model examine_change nvidia/nemotron-3-ultra-550b-a55b: 3098 in, 3 out, 0.3 s, 
+  model examine_change nvidia/nemotron-3-ultra-550b-a55b: 3089 in, 3 out, 0.3 s, 
+  model examine_change nvidia/nemotron-3-ultra-550b-a55b: 3100 in, 3 out, 0.3 s, 
+  model examine_change nvidia/nemotron-3-ultra-550b-a55b: 3091 in, 3 out, 0.3 s, 
+  model implement_change nvidia/nemotron-3-ultra-550b-a55b: 7112 in, 2529 out, 0.3 s, 
+  model examine_change nvidia/nemotron-3-ultra-550b-a55b: 3086 in, 3 out, 0.2 s, 
+  model examine_change nvidia/nemotron-3-ultra-550b-a55b: 3087 in, 3 out, 0.2 s, 
+  model examine_change nvidia/nemotron-3-ultra-550b-a55b: 3096 in, 3 out, 0.2 s, 
+  model examine_change nvidia/nemotron-3-ultra-550b-a55b: 3082 in, 3 out, 0.2 s, 
+  model examine_change nvidia/nemotron-3-ultra-550b-a55b: 3101 in, 3 out, 0.1 s, 
+  model examine_change nvidia/nemotron-3-ultra-550b-a55b: 3094 in, 3 out, 0.1 s, 
+  model implement_change nvidia/nemotron-3-ultra-550b-a55b: 7127 in, 2529 out, 0.1 s, 
+  model examine_change nvidia/nemotron-3-ultra-550b-a55b: 3114 in, 3 out, 0.1 s, 
+  model implement_change nvidia/nemotron-3-ultra-550b-a55b: 7078 in, 2529 out, 0.0 s, 
+[run-9ea287b4-change] testing evaluate gate round 1
+[run-9ea287b4-change] deploying deploy v2
+[run-9ea287b4-change] live  v2 live at d7e23c1f
+[run-9ea287b4-new_product] planted bugs caught: 1/12

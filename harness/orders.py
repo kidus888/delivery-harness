@@ -212,8 +212,18 @@ class Factory:
         deadline = self._release_by(order, bool(change))
         gate_secs = 300.0                                    # until measured: one gate round
         try:
-            first = asyncio.gather(do_examine(), do_build())
-            checks, sha = await (asyncio.wait_for(first, deadline - time.time() - gate_secs) if deadline else first)
+            sides = [asyncio.ensure_future(do_examine()), asyncio.ensure_future(do_build())]
+            first = asyncio.gather(*sides)
+            try:
+                checks, sha = await (asyncio.wait_for(first, deadline - time.time() - gate_secs) if deadline else first)
+            except BaseException:
+                # one side stopped (budget, no valid file, deadline): stop the other before anything else writes the
+                # code, or a builder that finishes later overwrites the safe fallback with an app no gate has seen.
+                # A gather that already failed cancels nothing, so each side is cancelled itself.
+                for t in sides:
+                    t.cancel()
+                await asyncio.gather(*sides, return_exceptions=True)
+                raise
         except TimeoutError:
             late = f"no build was ready {gate_secs / 60:.0f} minutes before the release deadline (world.expires_at less the shift)"
             print(f"[{order['order_id']}] {late}", flush=True)
@@ -325,6 +335,8 @@ class Factory:
             raise RuntimeError(f"{refused}; the safe fallback failed its own check: {result['fails']}")
         if interim:
             sha = repo.commit(f"fallback({version}): hand every case to a person while change order {order['order_id']} is built", [], "", order["run_id"])
+            if repo.show(sha, "app/handlers.py").strip() != code.strip():
+                raise RuntimeError("the interim release's commit does not hold the fallback's code")
             notes = (f"INTERIM SAFE RELEASE for change order {order['order_id']}: the harness's own app, which hands every new case to a "
                      "person and moves no money, so no case after the change is decided under the rules it replaces. A case an "
                      "earlier version already decided is left as it is. The app under the new rules is built as the next version "
@@ -332,7 +344,9 @@ class Factory:
             print(f"[{order['order_id']}] {notes}", flush=True)
             return sha, notes
         sha = repo.commit(f"fallback({version}): hand every case to a person; the gate refused the built app", [], "", order["run_id"])
-        notes = (f"SAFE FALLBACK. {refused}{'' if 'deadline' in refused else ' after every fix round'}, so this release is the harness's own app: it hands every "
+        if repo.show(sha, "app/handlers.py").strip() != code.strip():
+            raise RuntimeError(f"{refused}; the safe fallback's commit does not hold the fallback's code")
+        notes = (f"SAFE FALLBACK. {refused}{'' if 'deadline' in refused or 'stopped' in refused else ' after every fix round'}, so this release is the harness's own app: it hands every "
                  "case to a person and moves no money. No rule is applied automatically.")
         print(f"[{order['order_id']}] {notes}", flush=True)
         return sha, notes
@@ -423,7 +437,15 @@ class Factory:
                 n = repo.issue("Mold v1 from discovery", f"{len(found['qa'])} questions asked; {len(mold.get('rules') or [])} rules; {len(mold.get('defaults') or [])} defaults marked.")
                 sr.commit_sha = repo.commit("mold(v1): from the client's request and the interview", [n], sr.id, order["run_id"])
         if not release:
-            sha, notes = await self._build(order, models, repo, mold, version, resume=resumed)
+            from .llm import BudgetExceeded, Refused
+            try:
+                sha, notes = await self._build(order, models, repo, mold, version, resume=resumed)
+            except (BudgetExceeded, Refused) as e:   # no model can be asked again: the fallback needs none
+                if not self.cfg["limits"].get("safe_fallback", True):
+                    raise
+                why = f"the build stopped: {type(e).__name__}: {e}"
+                print(f"[{order['order_id']}] {why}", flush=True)
+                sha, notes = await self._fallback(order, repo, mold, version, self._tools(mold), self._guard(mold), why)
             release = await self._release(order, models, repo, mold, version, sha, notes)
         sha = release["commit_sha"]
         await world.call("mark_build_complete", {"order_id": order["order_id"], "release": public_release(release, order["product_id"])})

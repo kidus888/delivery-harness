@@ -12,7 +12,7 @@ import yaml
 
 from . import config
 from .kit.mcpx import Remote, ToolError
-from .llm import Models
+from .llm import BudgetExceeded, Killed, Models
 from .store import StageRun, Store
 
 FACTORY_TOOLS = {"view", "ask_person", "mark_build_complete", "report_change_live", "practice_reset"}
@@ -270,6 +270,8 @@ async def coverage_sweep(models: Models, store: Store, order: dict, run: StageRu
             "QUESTIONS AND ANSWERS (a question marked as getting the same answer as before did not cover its topic):\n" + transcript(qa))
     try:
         topics = (await models.chat_json(run.stage, order, run, SWEEP, user, wrap="open", max_tokens=12000)).get("open") or []
+    except (BudgetExceeded, Killed):        # the order stops; dropping its checks would hide that
+        raise
     except Exception as e:
         print(f"  coverage sweep failed, no sweep questions asked: {type(e).__name__}: {str(e)[:160]}", flush=True)
         run.note = (getattr(run, "note", "") + " coverage sweep failed").strip()
@@ -463,6 +465,8 @@ async def examine(models: Models, order: dict, run: StageRun, mold: dict, focus:
         async with sem:
             try:
                 out = await models.chat_json(stage, order, run, EXAMINE, user, wrap="checks", max_tokens=12000)
+            except (BudgetExceeded, Killed):        # the order stops; dropping its checks would hide that
+                raise
             except Exception as e:
                 dropped.append({"rule": rule["id"], "reason": f"no answer: {e}"[:200]})
                 return []
@@ -488,6 +492,8 @@ async def examine(models: Models, order: dict, run: StageRun, mold: dict, focus:
         async with sem:
             try:
                 out = await models.chat_json(stage, order, run, EXAMINE, user, wrap="checks", max_tokens=12000)
+            except (BudgetExceeded, Killed):        # the order stops; dropping its checks would hide that
+                raise
             except Exception as e:
                 dropped.append({"examples": [e_["id"] for e_ in batch], "reason": f"no answer: {e}"[:200]})
                 return []
@@ -705,6 +711,8 @@ async def conform_fixtures(models: Models, order: dict, run: StageRun, stage: st
             for x in out.get("types") or []:
                 if isinstance(x, dict) and (x.get("tool"), x.get("field")) in open_ and x.get("type") in ("number", "bool", "string", "list", "object"):
                     types[(x["tool"], x["field"])] = x["type"]
+        except (BudgetExceeded, Killed):        # the order stops; dropping its checks would hide that
+            raise
         except Exception as e:
             print(f"  field types not decided: {e}", flush=True)
     kept, fixed = [], 0

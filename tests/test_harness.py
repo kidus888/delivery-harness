@@ -570,3 +570,25 @@ def test_a_failing_answer_shows_the_apps_own_model_reading(tmp_path):
     assert model_readings(db, seen) == ['{"items": ["I want to return the jacket, unused."]}']
     assert model_readings(db, seen) == []                                 # each reading is attached once
     assert model_readings(tmp_path / "missing.db", set()) == []
+
+
+def test_a_fix_that_changes_nothing_is_asked_again_of_another_model():
+    import asyncio
+    from harness import stages
+    current = "from kit import handler\n\n\n@handler('ticket.created')\nasync def on(ctx, payload):\n    return ctx.handled('a')\n"
+    better = current.replace("'a'", "'b'")
+    calls = []
+
+    class M:
+        edits_cut_off = {"fix"}                  # this route answers with whole files
+        last_model, last_finish = "", "stop"
+
+        async def chat(self, stage, order, run, system, user, avoid=frozenset(), **kw):
+            calls.append((set(avoid), "changed nothing" in user))
+            self.last_model = "builder-b" if "builder-a" in avoid else "builder-a"
+            return f"```python\n{better if self.last_model == 'builder-b' else current}```"
+
+    run = type("R", (), {"stage": "fix"})()
+    code = asyncio.run(stages.implement(M(), {"order_id": "o"}, run, {"rules": []}, [{"title": "t"}], current=current, verdict="1 of 2 fail"))
+    assert code.strip() == better.strip()
+    assert calls == [(set(), False), ({"builder-a"}, True)]   # told it changed nothing, and asked of another model

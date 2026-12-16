@@ -896,9 +896,25 @@ async def implement(models: Models, order: dict, run: StageRun, mold: dict, issu
     if verdict:
         user += f"\n\nTHE GATE'S VERDICT ON IT:\n{verdict}\n\nFind the cause in the rules and fix it."
     cut_before = run.stage in getattr(models, "edits_cut_off", set())
+    avoid: set[str] = set()                      # models whose answer changed nothing: the next try goes to another
+    unchanged = ("\n\n(Your last answer changed nothing: the file it gives is identical to the current one, so every "
+                 "failing check would fail again. Change the code that the verdict's failing deliveries point to.)")
+
+    async def ask(prompt: str, tokens: int) -> str:
+        kw = {"avoid": frozenset(avoid)} if avoid else {}
+        return await models.chat(run.stage, order, run, BUILD, prompt, max_tokens=tokens, **kw)
+
+    def same(code: str) -> bool:
+        if current and code.strip() == current.strip():
+            print(f"  builder answer changed nothing ({getattr(models, 'last_model', '') or 'model'}); asking again", flush=True)
+            if getattr(models, "last_model", ""):
+                avoid.add(models.last_model)
+            return True
+        return False
+
     if current and not cut_before:               # a fix or a change: ask for edits, which are short; fall back to the whole file
         for _ in range(2):
-            text = await models.chat(run.stage, order, run, BUILD, user + "\n\n" + EDITS, max_tokens=16000)
+            text = await ask(user + "\n\n" + EDITS, 16000)
             if getattr(models, "last_finish", "") == "length":     # cut off: never apply part of a fix; ask for the file
                 user += "\n\n(Your edits were cut off at the length limit.)"
                 if isinstance(getattr(models, "edits_cut_off", None), set):
@@ -907,18 +923,24 @@ async def implement(models: Models, order: dict, run: StageRun, mold: dict, issu
             try:
                 code = apply_edits(current, text)
                 check_code(code)
+                if same(code):
+                    user += unchanged
+                    continue
                 return code
             except (EditError, SyntaxError) as e:
                 user += f"\n\n(Your edits could not be applied: {e}.)"
         user += "\n\nReturn the complete corrected file instead."
     elif current:
         user += "\n\nReturn the complete corrected file in one ```python block."
-    err = ""
+    err, code = "", ""
     for _ in range(3):
-        text = await models.chat(run.stage, order, run, BUILD, user + err, max_tokens=24000)
+        text = await ask(user + err, 24000)
         code = extract_code(text)
         try:
             check_code(code)
+            if same(code):
+                err = unchanged
+                continue
             return code
         except SyntaxError as e:
             err = f"\n\nYour last answer was not a valid file ({e}). Return the complete file in one ```python block."
@@ -926,6 +948,8 @@ async def implement(models: Models, order: dict, run: StageRun, mold: dict, issu
             debug = config.WORK / "debug"
             debug.mkdir(parents=True, exist_ok=True)
             (debug / f"rejected-{order['order_id']}-{run.calls}.txt").write_text(text)
+    if code and current and code.strip() == current.strip():
+        return code                              # every model gave the file back unchanged: the gate decides what follows
     raise NoValidFile("the builder never produced a file that passes the code check")
 
 

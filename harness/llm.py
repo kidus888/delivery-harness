@@ -115,6 +115,7 @@ class Models:
     def __init__(self, cfg: dict, store: Store, gateway: dict | None = None):
         self.cfg, self.store, self.gateway = cfg, store, gateway or {}
         self.last_finish = ""              # how the last answer ended ("stop", "length", ...)
+        self.last_model = ""               # the model that gave the last answer
         self.edits_cut_off: set[str] = set()   # stages whose model ran out of tokens on an edit answer
 
     def route(self, stage: str) -> dict:
@@ -166,13 +167,17 @@ class Models:
             m.update(cat[m["id"]])
         return m
 
-    async def chat(self, stage: str, order: dict, run: StageRun, system: str, user: str, *, max_tokens: int = 6000, temperature: float = 0.2) -> str:
+    async def chat(self, stage: str, order: dict, run: StageRun, system: str, user: str, *, max_tokens: int = 6000, temperature: float = 0.2,
+                   avoid: frozenset[str] | set[str] = frozenset()) -> str:
+        """One answer from the stage's model, or a backup when it stops answering. `avoid`: model ids not to ask this
+        time unless no other is left (a builder whose last answer changed nothing)."""
         if self.store.one("SELECT killed FROM orders WHERE order_id=?", order["order_id"])["killed"] or os.path.exists(os.path.join(str(_work()), "KILL")):
             raise Killed("kill switch is on")
         budget = float(self.cfg["limits"]["budget_usd"])
         if self.store.spent(order["order_id"]) + run.cost_usd >= budget:
             raise BudgetExceeded(f"order {order['order_id']} reached its budget of ${budget}")
         chain = [self.model(stage)] + self.backups(stage)
+        chain = [c for c in chain if c["id"] not in avoid] or chain
         at = next((i for i, c in enumerate(chain) if _DOWN.get(c["id"], 0) <= time.monotonic()), 0)   # skip a model seen down lately
         m, misses, tries = chain[at], 0, 0
         last: Exception | None = None
@@ -189,6 +194,7 @@ class Models:
                 run.add(tin, tout, float(cost))
                 print(f"  model {stage} {m['id']}: {tin} in, {tout} out, {time.monotonic() - t0:.1f} s, {finish}", flush=True)
                 self.last_finish = finish
+                self.last_model = m["id"]
                 if at and m["id"] not in str(getattr(run, "model", "")):   # the ledger names the model that answered
                     run.model = f"{getattr(run, 'model', '')} (backup {m['id']}: {chain[0]['id']} was not answering)"
                 if text.strip():

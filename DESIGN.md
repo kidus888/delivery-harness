@@ -7,10 +7,13 @@ unfinished order resumes from its last checkpoint: answers logged, mold committe
 
 ## Front door
 
-An MCP server (Streamable HTTP, stateless, JSON responses) with the four tools of Factory contract v1. A POST needs
-`Authorization: Bearer <registration secret>` and an `X-SimHours-Signature` whose HMAC-SHA256 over `"<t>.<raw body>"`
-matches, with `t` within 5 minutes; anything else gets 401 before MCP sees it. `submit_order` stores the order and runs
-it in the background (the same `order_id` again returns the stored answer). `deliver` is idempotent on `request_id`: a
+An MCP server (Streamable HTTP, stateless, JSON responses) with the four tools of Factory contract v1. A POST must be
+signed the Standard Webhooks way with the registration secret (`webhook-id`, `webhook-timestamp` within 5 minutes,
+`webhook-signature: v1,<base64 HMAC-SHA256 of "id.timestamp.body">`, the key from `whsec_<base64>`); anything else gets
+401 before MCP sees it, and a repeated `webhook-id` gets its first answer again. `submit_order` stores the order and runs
+it in the background (the same `order_id` in the same run returns the stored answer). Sim Hours reuses a scenario's order
+ids (`halden-order-1`) and ticket ids (`TK-101`) in every run: an order from a new `run_id`, or a delivery for another
+product, files the earlier records under their old run or product and starts fresh. `deliver` is idempotent on `request_id`: a
 finished request returns its stored result, and a request still running is awaited, never run twice.
 
 ## Discovery and the mold
@@ -39,6 +42,7 @@ stage, harness, model, calls, tokens, cost, seconds, outcome, commit). Changes a
 | examine | examiner | Nemotron 3 Ultra (Mistral Large 4 until NVIDIA retired it on 2026-12-15) | 3 of 3 valid checks in the trial where Laguna gave 0 (`evidence/examiner-trial/`). Its own prompt; it never sees the code. On a metered service the examiner is always another model than the builder's; locally no other free model was usable (see `config/routing-changes.yaml`) |
 | examine_change | examiner | Nemotron 3 Ultra | During a live shift speed decides: Mistral took about 10 minutes a call |
 | implement | mini | Nemotron 3 Ultra, low reasoning | Strong enough to converge (37 of 37 in `evidence/gate-judge-fix/`) |
+| fix, fix_change | mini | Nemotron 3 Ultra, thinking off | A gate round's fix. Halden run 2's fix calls took 247 to 516 s at low reasoning, so 4 gate rounds fit before the release deadline; the same fix replayed with thinking off took 58 s and passed 20 of 33 checks against 19 (`config/routes.yaml`) |
 | analyse_change, implement_change | native, mini | Nemotron 3 Ultra | A change's own routes, so a change built during the shift can be given a faster model (`evidence/builder-trial/`) without touching new builds |
 | evaluate | gate | none | Runs checks; no model judges |
 | intake | kit | Laguna XS 2.1 | The live app's reading of customer text, once per ticket, cached |
@@ -112,8 +116,8 @@ records which ones the checks catch (`var/examiner/<product>/mutation-<version>.
 **Safe fallback:** if a new product is still refused, the harness releases its own app (`stages.fallback_app`, a
 fixed template filled from the mold): every case goes to a person and no money moves. It must pass a check of its own
 first. A run that stops at a refused gate never reaches the shift; this one reaches it with no policy broken and
-closes nothing by itself. A refused change order leaves the live version serving; a change on top of a fallback
-builds the whole app again.
+closes nothing by itself. The same template, run again on a case an earlier version already decided (a completed act
+on that case id in the shared state), changes nothing.
 
 ## Deployment and the traffic channel
 
@@ -124,13 +128,21 @@ the start of a request and records `served_by_version` in `deliveries/`.
 
 ## How a change goes live
 
-A change order amends the mold and builds version N+1 through the same stages, with one short interview round about the
+**First, within a minute: an interim release.** The harness releases the safe fallback as version N+1 and calls
+`report_change_live` with it, so no new case after the change is decided under the rules it replaces (the brief: a
+ticket opened after the change follows it; an app on the old rules would pay $172 without the new $150 approval). Cases
+an earlier version decided are left as they are. In Halden run 3 the change order arrived at 11:22:51 UTC and was
+reported live about 15 s later. The interim release decides nothing, so decisions after the change are not right yet;
+it only keeps them from being wrong under the old rules (`limits.change_interim_fallback`).
+
+**Then the app under the new rules, as N+2.** The change order amends the mold and builds the next version through the same stages, with one short interview round about the
 change, and N's checks carried over except those on changed rules (and money checks if the approval limit changed). New
 checks are written for changed and uncovered rules only.
 
-N+1 starts beside N and must answer `/health`. Then the pointer moves (blue-green): requests already in N finish there,
+The new version starts beside the live one and must answer `/health`. Then the pointer moves (blue-green): requests already in N finish there,
 and N stops once it has nothing in flight and no retry pending. The pointer always names a running version, so no
 delivery is refused during the switch. Both versions share one state file, so exactly-once keys and stored decisions
-carry over. The harness then calls `report_change_live` with N+1 and its commit.
+carry over. The harness then calls `report_change_live` again with the rebuilt version and its commit. If the gate
+refuses it, the interim release stays live (Halden run 3: refused at 5 of 34 with three unsafe checks).
 
 Known limits are listed in `CLAIMS.md`.

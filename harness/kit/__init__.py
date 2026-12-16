@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import re
 import os
 import sqlite3
 import threading
@@ -321,6 +322,35 @@ class Ctx:
         if out:
             self.rt.state.set(ck, out)
         return out if isinstance(out, dict) else {}
+
+    async def llm_pick(self, task: str, text: Any, options: list[dict], key: str) -> list[dict]:
+        """Which of `options` (things you know, such as an order's product lines) the customer's `text` means.
+
+        The model sees the options with their `key` ids and answers with ids, so nothing depends on how the
+        customer spelled a name. Returns the chosen options (the dicts you passed), [] when none fits. When the
+        model names none but there is exactly one option, that option is returned: the data settles it.
+        Leave out options the customer cannot mean (shipping lines, lines already fully returned) before calling.
+        """
+        options = [o for o in (options or []) if isinstance(o, dict) and o.get(key) is not None]
+        if not options:
+            return []
+        out = await self.llm_json(
+            task + f" Answer with the `{key}` values of the options the customer means.",
+            {"message": text, "options": options},
+            {"ids": f"list of the `{key}` values from options that the customer means; [] if the message names none of them",
+             "names_none": "boolean: true if the message does not say which item"},
+        )
+        ids = out.get("ids") if isinstance(out.get("ids"), list) else ([out["ids"]] if out.get("ids") else [])
+        norm = lambda v: re.sub(r"[\s_\-]+", "", str(v)).lower()
+        chosen: list[dict] = []
+        for i in ids:
+            for o in options:
+                hit = norm(o[key]) == norm(i) or any(norm(v) == norm(i) for v in o.values() if isinstance(v, str) and v)
+                if hit and o not in chosen:
+                    chosen.append(o)
+        if not chosen and len(options) == 1:
+            return list(options)
+        return chosen
 
 
 def is_transient(msg: str) -> bool:

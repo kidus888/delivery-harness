@@ -592,3 +592,41 @@ def test_a_fix_that_changes_nothing_is_asked_again_of_another_model():
     code = asyncio.run(stages.implement(M(), {"order_id": "o"}, run, {"rules": []}, [{"title": "t"}], current=current, verdict="1 of 2 fail"))
     assert code.strip() == better.strip()
     assert calls == [(set(), False), ({"builder-a"}, True)]   # told it changed nothing, and asked of another model
+
+
+def test_llm_pick_matches_ids_loosely_and_takes_the_only_option(tmp_path, monkeypatch):
+    import asyncio, sys
+    monkeypatch.setenv("KIT_WORLD_URL", "http://127.0.0.1:1/mcp")
+    monkeypatch.setenv("KIT_STATE", str(tmp_path / "s.db"))
+    sys.path.insert(0, "harness")
+    import kit
+    ctx = kit.Ctx(kit.Runtime(), "r", "ticket.created", "2026-12-14T09:00:00Z", {})
+    answers = []
+
+    async def fake(task, data, fields):
+        return answers.pop(0)
+    ctx.llm_json = fake
+    two = [{"line_id": "LINE-1", "name": "Rain Jacket"}, {"line_id": "LINE-2", "name": "Wool Socks"}]
+    pick = lambda opts: [o["line_id"] for o in asyncio.run(ctx.llm_pick("which?", "text", opts, "line_id"))]
+    answers += [{"ids": ["line_1"]}, {"ids": ["wool socks"]}, {"ids": []}, {}, {"ids": "LINE-2"}]
+    assert pick(two) == ["LINE-1"]          # an id spelled differently
+    assert pick(two) == ["LINE-2"]          # a name instead of an id
+    assert pick(two) == []                  # none named among two: nobody guesses
+    assert pick(two[:1]) == ["LINE-1"]      # the model gave nothing, one option: the data settles it
+    assert pick(two) == ["LINE-2"]          # one id as a plain string
+    assert pick([]) == []
+
+
+def test_check_data_takes_the_tools_usual_shape():
+    from harness import stages
+    flat = lambda i: {"ticket_id": i, "order_id": "O", "text": "x", "status": "open"}
+    checks = [{"id": f"C{i}", "world": {"helpdesk_get_ticket": [{"args": {}, "result": flat(i)}]}} for i in range(4)]
+    checks.append({"id": "W", "world": {"helpdesk_get_ticket": [{"args": {}, "result": {"ticket": flat("W")}}]}})
+    checks.append({"id": "E", "world": {"helpdesk_get_ticket": [{"args": {}, "result": {"error": "not found"}}]}})
+    assert stages.conform_shapes(checks, []) == 1
+    assert checks[4]["world"]["helpdesk_get_ticket"][0]["result"] == flat("W")       # unwrapped
+    assert checks[5]["world"]["helpdesk_get_ticket"][0]["result"] == {"error": "not found"}
+    # where the real system wraps its record, a flat made-up record is wrapped
+    real = [{"tool": "payments_get_order", "result": {"order": {"order_id": "O", "lines": []}}}]
+    c = [{"id": "F", "world": {"payments_get_order": [{"args": {}, "result": {"order_id": "O", "lines": []}}]}}]
+    assert stages.conform_shapes(c, real) == 1 and c[0]["world"]["payments_get_order"][0]["result"] == {"order": {"order_id": "O", "lines": []}}

@@ -110,6 +110,10 @@ class Repo:
         base = os.environ.get("SIMHOURS_GIT_REMOTE") or os.environ.get("HARNESS_GIT_REMOTE")
         if base:
             self._push = base if base.endswith(".git") else f"{base.rstrip('/')}/{self.product_id}.git"
+            local = Path(self._push[len("file://"):] if self._push.startswith("file://") else self._push)
+            if "://" not in self._push.replace("file://", "", 1) and ":" not in self._push.split("/")[0] and not local.exists():
+                local.parent.mkdir(parents=True, exist_ok=True)   # a remote that is a directory: a push needs a repository there
+                subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(local)], check=True)
             return self._push
         token, owner = gh_token(), os.environ.get("HARNESS_GH_OWNER")
         if token and owner:

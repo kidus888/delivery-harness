@@ -1,7 +1,8 @@
 # The harness as one image for the Sim Hours sandbox: serves the front door on $PORT, builds and runs products inside.
 FROM python:3.13-slim
 RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+# uv from PyPI at a fixed version (ghcr.io's uv:latest moves, and its download stalled on 2026-12-16)
+RUN pip install --no-cache-dir uv==0.13.5
 WORKDIR /harness
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev

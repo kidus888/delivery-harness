@@ -42,6 +42,11 @@ async def failed(ctx, payload, exc): ...
   `data` with their ids, e.g. `data={"message": body, "order_lines": [{"line_id": ..., "name": ...}]}`, and ask
   for the ids. Match what comes back loosely (ids first, then names ignoring case and spacing), never by
   exact text the model could not have seen.
+- `await ctx.llm_pick(task, text, options, key)`: which of `options` (dicts you know, such as an order's product
+  lines) the customer's `text` means. The model answers with the `key` ids (e.g. `key="line_id"`), so a customer
+  who writes "the jacket" or names no item at all still gets the right line. Returns the chosen option dicts, `[]`
+  when none fits, and the only option when there is exactly one. Filter the options first (no shipping lines, no
+  lines with nothing left to return). Use this, not name or substring matching, to find which items a message means.
 - `ctx.handled(summary)`, `ctx.deferred(summary)` (accepted, finishes later, e.g. waiting for an
   approval or a customer), `ctx.rejected(summary)`: what the handler returns.
 
@@ -61,5 +66,5 @@ Rules for handlers:
    string, textwrap, logging, time. Never touch `ctx.rt` or any name starting with `_`, and do not use
    getattr, setattr, eval, exec or open: a file that does is refused before it is tested. State keys
    starting with `kit:` belong to the kit. Money tools go through `ctx.act`; `ctx.call` refuses them.
-   Only `ctx.call`, `ctx.act`, `ctx.llm_json` and `ctx.lock` are async; `ctx.state.*`, `ctx.did`,
+   Only `ctx.call`, `ctx.act`, `ctx.llm_json`, `ctx.llm_pick` and `ctx.lock` are async; `ctx.state.*`, `ctx.did`,
    `ctx.approval_decided`, `ctx.handled`, `ctx.deferred` and `ctx.rejected` are plain calls.

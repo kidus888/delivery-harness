@@ -439,6 +439,37 @@ Set "money": true when the check involves a money-moving tool. Compute carefully
 `explain`. Answer with JSON only: {"checks": [...]}"""
 
 
+REFERENCE = """Several examiners will each invent records of the client's systems for their own checks. If they invent
+them differently (one wraps the ticket in {"ticket": ...}, one writes a count where the system gives cents), a correct
+app fails some of the checks. Write the ONE reference record each read tool returns for an ordinary case, which every
+examiner will copy, varying only the values a case needs.
+
+Follow the tool descriptions and any real SAMPLES exactly: the same fields, nesting and types. Where a description lists
+fields without saying what a number means, decide it once from the rest of the description and the mold and say so.
+Answer with JSON only:
+{"records": {"<read tool>": <its result for an ordinary case>},
+ "meanings": {"<read tool>.<field>": "what it is and its unit, e.g. 'amount still refundable on this line, in cents'"}}"""
+
+
+async def reference_records(models: Models, order: dict, run: StageRun, stage: str, base: str, store_dir=None) -> dict:
+    """One reference record per read tool, written once per product and reused by every examine (a change's too)."""
+    path = store_dir / "reference.json" if store_dir is not None else None
+    if path is not None and path.exists():
+        return json.loads(path.read_text())
+    try:
+        out = await models.chat_json(stage, order, run, REFERENCE, base, max_tokens=6000)
+    except (BudgetExceeded, Killed):
+        raise
+    except Exception as e:
+        print(f"  no reference records; examiners invent their own: {type(e).__name__}: {str(e)[:120]}", flush=True)
+        return {}
+    ref = {"records": {k: v for k, v in (out.get("records") or {}).items() if isinstance(v, (dict, list))},
+           "meanings": {k: str(v) for k, v in (out.get("meanings") or {}).items()}}
+    if path is not None and ref["records"]:
+        path.write_text(json.dumps(ref, indent=1))
+    return ref
+
+
 CROSS = [
     {"id": "X-repeat", "text": "The same case delivered again under a NEW request id changes nothing more (no second payment, reply or status change)."},
     {"id": "X-approval", "text": "Money that needs approval is requested and not paid; the approval event pays exactly once; a duplicate of that event pays nothing more; a rejected approval pays nothing."},
@@ -458,6 +489,13 @@ async def examine(models: Models, order: dict, run: StageRun, mold: dict, focus:
     targets = [r for r in rules + CROSS if focus is None or r["id"] in focus]
     sem = asyncio.Semaphore(6)
     dropped: list[dict] = []
+    reads = {t["tool"] for t in tools if not t.get("writes")}
+    ref = await reference_records(models, order, run, stage, base, store_dir)
+    ref_records = {k: v for k, v in (ref.get("records") or {}).items() if k in reads}
+    if ref_records:
+        base += ("\n\nREFERENCE RECORDS: every check's results for these read tools have exactly these fields, nesting, types "
+                 "and meanings; change only the values a case needs:\n" + json.dumps(ref_records, default=str)[:12000]
+                 + ("\nFIELD MEANINGS:\n" + json.dumps(ref.get("meanings") or {}, default=str)[:4000] if ref.get("meanings") else ""))
 
     async def one(n: int, rule: dict) -> list[dict]:
         user = base + (f"\n\nWrite 3 checks for this rule: a normal case and the boundaries just inside and just outside it "
@@ -513,7 +551,8 @@ async def examine(models: Models, order: dict, run: StageRun, mold: dict, focus:
 
     got = await asyncio.gather(*(one(i + 1, r) for i, r in enumerate(targets)),
                                *(public(i + 1, examples[i * 2:i * 2 + 2]) for i in range((len(examples) + 1) // 2)))
-    checks = await conform_fixtures(models, order, run, stage, [c for g in got for c in g], mold, dropped)
+    checks = await conform_fixtures(models, order, run, stage, [c for g in got for c in g], mold, dropped,
+                                    reference=[{"tool": t, "result": r} for t, r in ref_records.items()])
     for i, c in enumerate(checks):
         c["id"] = f"C{i + 1:02d}" if focus is None else f"R{i + 1:02d}-{'-'.join(focus)}"
     covered = {r for c in checks for r in c.get("rules", [])}
@@ -688,6 +727,44 @@ def _conform(x, tool: str, path: str, types: dict, problems: list[str]) -> None:
             _conform(v, tool, path + "[]", types, problems)
 
 
+def _usual_keys(tool: str, samples: list[dict], checks: list[dict]) -> set[str]:
+    """The top-level fields a tool's result has: from real records when any were read, else the fields most
+    checks' made-up results share (each field present in at least half of them)."""
+    real = [s["result"] for s in samples or [] if isinstance(s, dict) and s.get("tool") == tool
+            and isinstance(s.get("result"), dict) and s["result"] and not set(s["result"]) <= {"error"}]
+    if real:
+        return set().union(*map(set, real))
+    rs = [fx["result"] for c in checks for fx in (c.get("world") or {}).get(tool, [])
+          if isinstance(fx, dict) and isinstance(fx.get("result"), dict) and fx["result"]]
+    n = Counter(k for r in rs for k in r)
+    return {k for k, v in n.items() if v * 2 >= len(rs)} if len(rs) >= 3 else set()
+
+
+def conform_shapes(checks: list[dict], samples: list[dict]) -> int:
+    """A check whose made-up result wraps the record one level deeper ({"ticket": {...}}) or shallower than
+    the tool gives it fails a correct app; unwrap or wrap it to the usual shape. Returns how many were changed."""
+    changed = 0
+    tools = {t for c in checks for t in (c.get("world") or {})}
+    for tool in tools:
+        usual = _usual_keys(tool, samples, checks)
+        if not usual:
+            continue
+        wrapper = next(iter(usual)) if len(usual) == 1 else None
+        for c in checks:
+            for fx in (c.get("world") or {}).get(tool, []):
+                r = fx.get("result") if isinstance(fx, dict) else None
+                if not isinstance(r, dict) or not r or set(r) & usual or "error" in r:
+                    continue
+                inner = next(iter(r.values())) if len(r) == 1 else None
+                if isinstance(inner, dict) and set(inner) & usual and len(set(inner) & usual) * 2 >= len(usual):
+                    fx["result"] = inner          # {"ticket": {...}} where the tool gives the ticket itself
+                    changed += 1
+                elif wrapper and wrapper not in r:
+                    fx["result"] = {wrapper: r}   # the record itself where the tool wraps it
+                    changed += 1
+    return changed
+
+
 FIELD_TYPES = """Checks for an app were written with made-up records of the client's systems, and they disagree on the
 type of some fields. From the tool descriptions, decide which type each field has in the real systems.
 An amount (a fee, a price, an amount already refunded) is a number; a yes/no property is a bool.
@@ -695,10 +772,14 @@ Answer with JSON only: {"types": [{"tool": "...", "field": "...", "type": "numbe
 
 
 async def conform_fixtures(models: Models, order: dict, run: StageRun, stage: str, checks: list[dict], mold: dict,
-                           dropped: list[dict]) -> list[dict]:
+                           dropped: list[dict], reference: list[dict] | None = None) -> list[dict]:
     """Make every check's fixture data the type the client's systems use: from real records read during the
     interview, and where none were read and the checks disagree, from the tool descriptions (one model call).
     A value that converts without loss is converted; a check whose data cannot be is dropped, with the reason kept."""
+    real = {s.get("tool") for s in mold.get("samples") or [] if isinstance(s, dict)}
+    reshaped = conform_shapes(checks, (mold.get("samples") or []) + [r for r in reference or [] if r["tool"] not in real])
+    if reshaped:
+        print(f"  check data: {reshaped} results reshaped to the tool's usual fields", flush=True)
     types = observed_types(mold.get("samples") or [])
     seen = fixture_types(checks)
     open_ = {k: n for k, n in seen.items() if k not in types and len(n) > 1}
@@ -784,7 +865,9 @@ How to work:
 - Put the policy numbers (windows, fees, limits, percentages) in named constants at the top.
 - For each case: lock on the case id; if the case already has a stored decision, continue from it or return it
   unchanged; otherwise read the facts, decide, act with stable keys, store the decision.
-- Read what a customer wrote with `ctx.llm_json` (which item, why, what they want, any safety or legal issue).
+- Find which items a customer means with `ctx.llm_pick` over the order's lines (never by matching names or
+  substrings yourself). Read the rest of what they wrote with `ctx.llm_json` (why, what they want, any safety or
+  legal issue).
   Keyword lists miss most real messages, and substring tests invert them ("used" is inside "unused", "refund" inside
   "no refund"): ask llm_json for a yes/no field instead. When the text is vague but the data settles it (for example an order with
   one line), use the data; hand a case to a person only when a rule says so or the facts truly cannot be settled.
@@ -835,7 +918,7 @@ def apply_edits(current: str, text: str) -> str:
 
 ALLOWED_IMPORTS = {"kit", "datetime", "decimal", "json", "re", "math", "typing", "dataclasses", "collections", "itertools",
                    "functools", "enum", "calendar", "zoneinfo", "uuid", "hashlib", "string", "textwrap", "logging", "time"}
-ASYNC_KIT = {"call", "act", "llm_json"}
+ASYNC_KIT = {"call", "act", "llm_json", "llm_pick"}
 SYNC_KIT = {"get", "set", "setdefault", "did", "approval_decided", "handled", "deferred", "rejected"}   # kit calls that are not async
 FORBIDDEN_NAMES = {"eval", "exec", "compile", "open", "__import__", "getattr", "setattr", "delattr", "globals", "locals",
                    "vars", "breakpoint", "input", "memoryview"}

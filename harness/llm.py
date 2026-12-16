@@ -22,6 +22,8 @@ async def stream_chat(m: dict, system: str, user: str, max_tokens: int, temperat
     Returns (text, usage, finish_reason). Usage is what the service reports, or zeros when it reports none."""
     body = {"model": m["id"], "temperature": temperature, "max_tokens": max_tokens, "stream": True, "stream_options": {"include_usage": True},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}], **(m.get("params") or {})}
+    if not str(m.get("key") or "").strip():      # retrying cannot help: say so at once
+        raise Refused(f"no API key for {m['id']} (is .env loaded, or SIMHOURS_MODEL_API_KEY set?)")
     text, usage, finish = [], {}, ""
     async with httpx2.AsyncClient(timeout=httpx2.Timeout(180, connect=15)) as http:      # 180 s is the longest silence allowed between chunks
         async with http.stream("POST", m["base_url"].rstrip("/") + "/chat/completions", headers={"Authorization": f"Bearer {m['key']}"}, json=body) as r:

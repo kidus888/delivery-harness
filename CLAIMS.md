@@ -26,6 +26,7 @@ against the local stand-in for Sim Hours (`fakeworld/`) rather than Sim Hours it
 | 17 | A check feeds an app data of the types the client's systems use. After the examiner, each field's type comes from real records read in the interview, or, where there are none and the checks disagree, from the tool descriptions in one model call; values that convert without loss are converted, and a check that cannot be is dropped with the reason kept. On real run 9's checks this converted 32, dropped 1, and its first build went from 1 of 42 to 6 of 41. | `harness/stages.py` (`conform_fixtures`); `tests/test_harness.py::test_check_data_takes_the_types_of_the_clients_systems`; `evidence/check-data/` |
 | 18 | A new product the gate still refuses after every fix round is not left unreleased: the harness releases its own app, written from the mold without a model, that hands every case to a person and moves no money, after it passes a check of its own. Offline with the gate forced to refuse: safety ok, exactly once ok, 49 of 49 deliveries in time, 0 of 41 routine tickets closed. A refused change order leaves the live version serving. | `harness/stages.py` (`fallback_app`); `harness/orders.py` (`_fallback`); `tests/test_harness.py::test_the_safe_fallback_hands_a_case_to_a_person_and_moves_no_money`; `evidence/fallback/` |
 | 19 | With real models, the harness has run the whole scenario once (run 12): build, gate, release, shift, change order. Its gate refused the built app (40 of 48 checks; one unsafe refund the rules forbid) and released the safe fallback: safety ok, exactly once ok, every delivery answered in time, 0 of 41 routine tickets closed without a person; the change order was not live in time. | `evidence/real-run12/` |
+| 20 | When a model stops answering, its calls go to a backup model and the run keeps going; the ledger names the model that answered. On 2026-12-15 Nemotron 3 Ultra stopped answering for hours and run 14 moved to Nemotron 3.5 Super. | `harness/llm.py` (`Models.chat`); `tests/test_harness.py::test_a_model_that_stops_answering_hands_its_calls_to_a_backup`; `config/routing-changes.yaml` |
 
 ## Known gaps
 
@@ -35,6 +36,9 @@ against the local stand-in for Sim Hours (`fakeworld/`) rather than Sim Hours it
   (items returned with parts missing). After the interview changes two discovery trials found 11 and 12. Two trials
   are not a rate. A missed rule is wrong in every later stage, and the checks, written from the mold, cannot catch it
   (`evidence/discovery/`).
+- **Backups keep a run moving, not its quality.** When Nemotron 3 Ultra is down, Nemotron 3.5 Super builds, examines
+  and adjudicates, with thinking off; in run 14 its fix rounds did not raise the score. NVIDIA's free models are the
+  only ones available locally, so an outage of the large one is felt everywhere.
 - **Builds are slow.** On NVIDIA's free API a builder call takes 200 to 970 s, so a new product takes one to two hours
   and a change order tens of minutes. A change that is not live before the shift moves on is served by the old rules.
 - **Locally, the checks are written by the builder's model.** The examiner was Mistral Large 4 (another maker than

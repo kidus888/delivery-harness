@@ -119,7 +119,23 @@ class Remote:
         value = unwrap(res)
         if res.is_error:
             raise ToolError(value.get("error", value) if isinstance(value, dict) else str(value))
+        if is_envelope(value):                   # Sim Hours wraps every result as {ok, data, error, grade}
+            if value.get("ok") is False:
+                raise ToolError(value.get("error") or value)
+            value = value.get("data")
+        if is_service_result(value):             # and a service call's inside that as {replayed, response, status, tool}
+            if value.get("error") or str(value.get("status", "")).lower() in ("error", "failed", "fault", "unavailable"):
+                raise ToolError({"status": value.get("status"), "error": value.get("error"), "response": value.get("response")})
+            return value.get("response")
         return value
+
+
+def is_envelope(v: Any) -> bool:
+    return isinstance(v, dict) and "ok" in v and "data" in v and set(v) <= {"ok", "data", "error", "grade", "meta"}
+
+
+def is_service_result(v: Any) -> bool:
+    return isinstance(v, dict) and {"response", "status", "tool"} <= set(v) and set(v) <= {"replayed", "response", "status", "tool", "error", "seq"}
 
 
 def unwrap(res: types.CallToolResult) -> Any:

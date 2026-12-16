@@ -56,7 +56,7 @@ def read_ticket(user: str) -> dict:
 
 
 def answer(system: str, user: str) -> str:
-    v2 = "holiday" in user.lower() and ("version: v2" in user or "THE CHANGE" in user or "ONLY PLAN" in user)
+    v2 = "holiday" in user.lower() and (bool(re.search(r"version: v[2-9]", user)) or "THE CHANGE" in user or "ONLY PLAN" in user)
     if system.startswith("You read text"):
         return json.dumps(read_ticket(user))
     if system.startswith("You are the analyst"):

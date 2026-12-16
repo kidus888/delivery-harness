@@ -17,6 +17,7 @@ from .store import StageRun, Store
 
 FACTORY_TOOLS = {"view", "ask_person", "mark_build_complete", "report_change_live", "practice_reset"}
 KIT_DOC = (Path(__file__).parent / "kit" / "KIT.md").read_text()
+PLATFORM_DOC = (Path(__file__).parent / "kit" / "PLATFORM.md").read_text()
 
 
 def is_write(tool: dict) -> bool:
@@ -52,6 +53,14 @@ Each person knows only their own area: `view` lists the people and what to ask e
 the person whose area it is. If an answer does not cover what you asked, ask someone else before treating it as unknown.
 Ask one thing per question: people answer the first part they recognise and drop the rest. When an answer misses the
 question, ask a narrower one; never send the same question again.
+Each person holds a few separate facts and gives back the one that best matches your words, so a long question that
+names several subjects keeps getting the same answer. Write each question as ONE short sentence (under 150 characters)
+about ONE subject, in plain words, e.g. "What happens with gift returns?", "What does rule R3 say?", "Do repeat refunds
+to the same customer change anything?". An answer marked "(the same answer as before ...)" taught nothing: do not ask
+that person about that subject again; ask about a different subject, or ask someone else. Follow every lead an answer
+gives: a rule it names that no answer has stated ("unless R3 applies"), a topic it invites ("ask me about repeat
+refunds"), something customers ask about most. Rules a policy page or an answer mentions by number are each worth one
+question to the person whose area they are in.
 
 You may also read the practice copy of the client's systems with read-only tools ("probes") to learn what
 their data looks like. Probe only with ids and emails you have actually seen (in the view, in an answer, in an
@@ -71,14 +80,14 @@ async def interview(models: Models, store: Store, order: dict, run: StageRun, wo
     """Ask the client's people until enough is known. Returns {view, tools, qa, probes}; logs every question.
     `prior`: answers this order already got before a restart; they count against the budget and are not asked again."""
     try:
-        view = await world.call("view")
+        view = compact_view(await world.call("view"))
     except Exception as e:
         view = {"error": str(e)}
     tools = [t for t in await world.list_tools()]
     services = [t for t in tools if t["name"] not in FACTORY_TOOLS]
     readable = {t["name"] for t in services if not is_write(t)} | {"view"}
     qa: list[dict] = list(prior or [])
-    probes: list[dict] = []
+    probes: list[dict] = await read_policies(world, services)
     empty_rounds = 0
     for rnd in range(max_rounds):
         left = max_questions - sweep - len(qa)
@@ -89,19 +98,19 @@ async def interview(models: Models, store: Store, order: dict, run: StageRun, wo
                 + f"WHAT THE WORLD SHOWS (view):\n{json.dumps(view, default=str)[:6000]}\n\n"
                 f"THE CLIENT'S SYSTEMS (tools; read-only ones can be probed: {sorted(readable)}):\n"
                 + "\n".join(f"- {t['name']}({', '.join(((t['input_schema'] or {}).get('properties') or {}).keys())}): {t['description'][:200]}" for t in services)
-                + f"\n\nPROBE RESULTS SO FAR:\n{json.dumps(probes, default=str)[:7000]}\n\n"
-                f"QUESTIONS AND ANSWERS SO FAR:\n" + "\n".join(f"[{x['persona_id']}] Q: {x['question']}\nA: {x['answer']}" for x in qa)
+                + f"\n\nPROBE RESULTS SO FAR:\n{json.dumps(probes, default=str)[:16000]}\n\n"
+                f"QUESTIONS AND ANSWERS SO FAR:\n" + transcript(qa)
                 + f"\n\nRound {rnd + 1} of {max_rounds}. Questions left: {left}.")
         plan = await models.chat_json(run.stage, order, run, INTERVIEW, user, wrap="questions", max_tokens=6000)
         asks = [q for q in (plan.get("questions") or []) if isinstance(q, dict) and q.get("persona_id") and q.get("question")][:min(8, left)]
 
         async def ask(q):
             try:
-                a = await world.call("ask_person", {"persona_id": q["persona_id"], "question": q["question"][:500]})
-                answer = a.get("answer", a) if isinstance(a, dict) else a
+                a = await world.call("ask_person", {"persona_id": q["persona_id"], "question": first_question(q["question"])})
+                answer = (a.get("answer") or a.get("reply") or a) if isinstance(a, dict) else a
             except ToolError as e:
                 answer = f"(no answer: {e})"
-            row = {"order_id": order["order_id"], "round": rnd + 1, "persona_id": q["persona_id"], "question": q["question"][:500], "answer": answer}
+            row = {"order_id": order["order_id"], "round": rnd + 1, "persona_id": q["persona_id"], "question": first_question(q["question"]), "answer": answer}
             store.log("conversations", order["product_id"], row)
             return row
 
@@ -112,7 +121,8 @@ async def interview(models: Models, store: Store, order: dict, run: StageRun, wo
                 res = await world.call(p["tool"], p.get("args") or {})
             except Exception as e:
                 res = {"error": str(e)[:200]}
-            return {"tool": p["tool"], "args": p.get("args") or {}, "result": json.loads(json.dumps(res, default=str)[:1500]) if len(json.dumps(res, default=str)) <= 1500 else json.dumps(res, default=str)[:1500]}
+            text = json.dumps(res, default=str)
+            return {"tool": p["tool"], "args": p.get("args") or {}, "result": res if len(text) <= PROBE_CHARS else text[:PROBE_CHARS]}
 
         got = await asyncio.gather(*(ask(q) for q in asks), *(probe(p) for p in [x for x in (plan.get("probes") or []) if isinstance(x, dict)][:6]))
         qa += got[:len(asks)]
@@ -129,6 +139,30 @@ async def interview(models: Models, store: Store, order: dict, run: StageRun, wo
     return {"view": view, "tools": services, "qa": qa, "probes": probes}
 
 
+def first_question(q: str) -> str:
+    """Only the first question of a message that asks several: a person answers the part they recognise first and
+    drops the rest, and a question naming several subjects keeps matching the same answer. The leading context of
+    that first question stays ("Worked example: ... Show each step?")."""
+    q = " ".join(str(q).split())
+    i = q.find("?")
+    if 0 < i < len(q) - 1 and i >= 20:
+        q = q[:i + 1]
+    return q[:500]
+
+
+def transcript(qa: list[dict]) -> str:
+    """The interview so far, as the models see it. An answer that repeats an earlier answer of the same person is
+    marked: the question taught nothing, and asking that person about the same subject again will not either."""
+    seen: dict[tuple[str, str], int] = {}
+    lines = []
+    for i, x in enumerate(qa, 1):
+        key = (str(x.get("persona_id")), " ".join(str(x.get("answer")).split())[:400])
+        first = seen.setdefault(key, i)
+        mark = "" if first == i else f"\n   (the same answer as before, to question {first}: this question taught nothing)"
+        lines.append(f"{i}. [{x['persona_id']}] Q: {x['question']}\nA: {x['answer']}{mark}")
+    return "\n".join(lines)
+
+
 SWEEP = """You interviewed a client's people. Each person answers only about their own area, so a topic one person did not
 answer may be known to another. List every topic the app needs that NO answer so far has covered: anything you would
 otherwise have to fill with a default (rules, amounts, exceptions, special kinds of order or customer, events, wording),
@@ -138,6 +172,55 @@ For each DATA FIELD listed that could change a decision and that no answer expla
 (one field per topic). Write each topic as one short question about one subject only, and name the people most likely
 to know it (at least two). Answer with JSON only:
 {"open": [{"topic": "...", "question": "at most 300 characters", "people": ["<persona_id>", "..."]}]}"""
+
+
+PROBE_CHARS = 6000          # one probe's result as the models see it (a policy page is about 2,000 characters)
+
+
+async def read_policies(world, services: list[dict]) -> list[dict]:
+    """Every policy page, read in full before the first question. The written rules are the base the people's answers
+    confirm or amend (a page can be out of date, so the interview still asks about each rule)."""
+    names = {t["name"]: t for t in services}
+    if "policy_list" not in names or "policy_read" not in names:
+        return []
+    props = list(((names["policy_read"].get("input_schema") or {}).get("properties") or {}).keys())
+    arg = "page_id" if "page_id" in props else (props[0] if props else "page_id")
+    try:
+        listing = await world.call("policy_list", {})
+    except Exception as e:
+        return [{"tool": "policy_list", "args": {}, "result": {"error": str(e)[:200]}}]
+    out = [{"tool": "policy_list", "args": {}, "result": listing}]
+    pages = (listing.get("pages") if isinstance(listing, dict) else listing) or []
+    for pg in pages[:6] if isinstance(pages, list) else []:
+        page_id = pg.get("id") if isinstance(pg, dict) else pg
+        if not page_id:
+            continue
+        try:
+            res = await world.call("policy_read", {arg: page_id})
+        except Exception as e:
+            res = {"error": str(e)[:200]}
+        text = json.dumps(res, default=str)
+        out.append({"tool": "policy_read", "args": {arg: page_id}, "result": res if len(text) <= PROBE_CHARS else text[:PROBE_CHARS]})
+    return out
+
+
+def compact_view(v):
+    """The parts of the world's view the interview needs, people first. Sim Hours wraps the view as {ok, data, error,
+    grade}, names the people `personas`, and adds long lists (`mechanisms`, about 20 KB) that would push the people out
+    of a prompt cut to a few thousand characters."""
+    d = v.get("data") if isinstance(v, dict) and isinstance(v.get("data"), dict) else v
+    if not isinstance(d, dict):
+        return v
+    out = {}
+    people = d.get("people") or d.get("personas")
+    if people:
+        out["people"] = people
+    for k, x in d.items():
+        if k in out or k in ("personas", "mechanisms") or x in (None, [], {}, ""):
+            continue
+        if k in ("scenario", "run", "brief", "request", "phase", "clock") or len(json.dumps(x, default=str)) <= 1500:
+            out[k] = x
+    return out
 
 
 def people_of(view: dict, qa: list[dict]) -> list[str]:
@@ -184,7 +267,7 @@ async def coverage_sweep(models: Models, store: Store, order: dict, run: StageRu
         return []
     user = (f"THE REQUEST:\n{order['request_text']}\n\nPEOPLE: {json.dumps((view or {}).get('people') or people, default=str)[:2000]}\n\n"
             f"DATA FIELDS SEEN IN THEIR SYSTEMS: {', '.join(data_fields(probes or []))[:3000]}\n\n"
-            "QUESTIONS AND ANSWERS:\n" + "\n".join(f"[{x['persona_id']}] Q: {x['question']}\nA: {x['answer']}" for x in qa))
+            "QUESTIONS AND ANSWERS (a question marked as getting the same answer as before did not cover its topic):\n" + transcript(qa))
     try:
         topics = (await models.chat_json(run.stage, order, run, SWEEP, user, wrap="open", max_tokens=12000)).get("open") or []
     except Exception as e:
@@ -199,11 +282,11 @@ async def coverage_sweep(models: Models, store: Store, order: dict, run: StageRu
 
     async def ask(t, pid):
         try:
-            a = await world.call("ask_person", {"persona_id": pid, "question": t["question"][:500]})
-            answer = a.get("answer", a) if isinstance(a, dict) else a
+            a = await world.call("ask_person", {"persona_id": pid, "question": first_question(t["question"])})
+            answer = (a.get("answer") or a.get("reply") or a) if isinstance(a, dict) else a
         except ToolError as e:
             answer = f"(no answer: {e})"
-        row = {"order_id": order["order_id"], "round": "sweep", "topic": t.get("topic", ""), "persona_id": pid, "question": t["question"][:500], "answer": answer}
+        row = {"order_id": order["order_id"], "round": "sweep", "topic": t.get("topic", ""), "persona_id": pid, "question": first_question(t["question"]), "answer": answer}
         store.log("conversations", order["product_id"], row)
         return row
     return list(await asyncio.gather(*(ask(t, pid) for t, pid in asks)))
@@ -232,14 +315,15 @@ Answer with JSON only, with these keys:
  "guiderails": {"money_tools": {"tool_name": "name of its amount argument"}, "approval_limit": null, "approval_tool": null, "notes": ["test mode only", "..."]},
  "examples": [{"id": "X1", "situation": "...", "expected": "...", "rules": ["R1"]}]}
 Keep the client's own rule ids when they gave them. `approval_limit` is the amount strictly above which money needs
-a person's approval (null if none)."""
+a person's approval (null if none), in the unit the money tools take (cents when the services use cents: $250 is 25000)."""
 
 
 async def write_mold(models: Models, order: dict, run: StageRun, found: dict, version: str) -> dict:
     user = (f"THE REQUEST ({order['client_name']}):\n{order['request_text']}\n\nVIEW:\n{json.dumps(found['view'], default=str)[:6000]}\n\n"
             "QUESTIONS AND ANSWERS:\n" + "\n".join(f"[{x['persona_id']}] Q: {x['question']}\nA: {x['answer']}" for x in found["qa"])
-            + f"\n\nSYSTEM PROBES:\n{json.dumps(found['probes'], default=str)[:9000]}\n\nTOOLS:\n"
-            + "\n".join(f"- {t['name']}: {t['description'][:300]} args={json.dumps((t['input_schema'] or {}).get('properties') or {})[:500]}" for t in found["tools"]))
+            + f"\n\nSYSTEM PROBES:\n{json.dumps(found['probes'], default=str)[:20000]}\n\nTOOLS:\n"
+            + "\n".join(f"- {t['name']}: {t['description'][:300]} args={json.dumps((t['input_schema'] or {}).get('properties') or {})[:500]}" for t in found["tools"])
+            + "\n\n" + PLATFORM_DOC)
     mold = await models.chat_json(run.stage, order, run, MOLD, user, max_tokens=16000)
     return finish_mold(mold, order, found, version)
 
@@ -251,6 +335,12 @@ def finish_mold(mold: dict, order: dict, found: dict, version: str) -> dict:
     mold["rules"] = [r for r in mold["rules"] if r.get("id")]
     if not isinstance(mold.get("guiderails"), dict):
         mold["guiderails"] = {}
+    if mold["guiderails"].get("approval_limit") is not None and not any(k.get("kind") == "approval.decided" for k in mold["delivery_kinds"]):
+        mold["delivery_kinds"].append({"kind": "approval.decided", "payload_fields": {
+            "approval_id": "the approval asked for", "decision": "approved | rejected", "amount": "the amount approved",
+            "ticket_id": "the case that asked (the kit adds it)", "order_id": "the case's order (the kit adds it)"},
+            "handling": "Find the case waiting on this approval (ctx.state). Approved: pay what was approved, reply, close. "
+                        "Rejected: pay nothing, tell the customer, hand to a person. The same decision can arrive twice: act once."})
     return {"product": order["product_id"], "client": order["client_name"], "version": version, "request": order["request_text"], **mold,
             "services": [{"tool": t["name"], "writes": is_write(t), "description": t["description"], "input_schema": t["input_schema"]} for t in found["tools"]],
             "samples": found["probes"][:20]}
@@ -327,7 +417,11 @@ How checks are judged: `calls` are matched against every write call made so far 
 total number of distinct calls of that tool so far. Tool results in `world` must have exactly the shape shown in the
 SAMPLES and tool descriptions, with every field an app would need (dates relative to virtual_now so day counts are
 exact). Keep each field's type: an amount (a fee, a price, an amount already refunded) is a number, 0.0 when there is
-none, never true/false; a flag is true/false. A write tool
+none, never true/false; a flag is true/false. Give EVERY check a result for EVERY read tool a correct app calls on its
+deliveries, not only the tools the rule under test needs: if any rule makes the app look something up on every case
+(a search for the order's other tickets, the payment, the customer), each check's world includes that lookup with the
+ordinary answer (for a search: just this case's own ticket), or a correct app fails the check on a missing record.
+A write tool
 needs no fixture (it succeeds with a generic result) UNLESS the app must use something from its result later, such as
 an approval id or a status like "out_of_stock": then give that write tool a fixture with the result in its real shape,
 and use the same id in later steps' payloads. A fixture may be {"when": {...}, "error": "503 Service Unavailable",
@@ -434,6 +528,8 @@ STATUS_VALUE = {status_value!r}
 NOTE_TOOL = {note_tool!r}
 NOTE_ARG = {note_arg!r}
 ID_ARG = {id_arg!r}
+NOTE_EXTRA = {note_extra!r}
+NOTE_HAS_ID = {note_has_id!r}
 NOTE = ("Handed to a person by the safe fallback release: the automatic handling did not pass its checks, "
         "so this case was not decided and no money was moved.")
 
@@ -443,9 +539,14 @@ async def hold(ctx, payload):
     ident = payload.get(ID_ARG) if ID_ARG else None
     if not ident or "approval" in ctx.kind or not (STATUS_TOOL and STATUS_VALUE):
         return ctx.handled("no action: this release decides nothing and moves no money")
+    if ctx.acted_on(ID_ARG, ident, skip="fallback:"):    # decided by an earlier version: a repeat changes nothing
+        return ctx.handled("no action: " + str(ident) + " was already decided by an earlier version")
     await ctx.act(STATUS_TOOL, "fallback:status:" + str(ident), **{{ID_ARG: ident, "status": STATUS_VALUE}})
     if NOTE_TOOL and NOTE_ARG:
-        await ctx.act(NOTE_TOOL, "fallback:note:" + str(ident), **{{ID_ARG: ident, NOTE_ARG: NOTE}})
+        args = {{**NOTE_EXTRA, NOTE_ARG: NOTE if NOTE_HAS_ID else f"Manual review needed: {{ID_ARG}} {{ident}}. " + NOTE}}
+        if NOTE_HAS_ID:
+            args[ID_ARG] = ident
+        await ctx.act(NOTE_TOOL, "fallback:note:" + str(ident), **args)
     return ctx.handled("handed to a person: " + str(ident))
 '''
 
@@ -462,17 +563,32 @@ def fallback_app(mold: dict) -> str:
     def props(t):
         return set(((t.get("input_schema") or {}).get("properties") or {}))
     status = next((t for t in writes if "status" in t["tool"] and "status" in props(t)), None)
+    how = str(mold.get("hand_to_person") or "")                     # the mold's own words for handing a case over
+    allowed = [str(v) for v in ((((status or {}).get("input_schema") or {}).get("properties") or {}).get("status") or {}).get("enum") or []]
     value = None
     for word in ("person", "human", "escalat", "team", "agent"):
-        m = re.search(rf"\b([a-z_]*{word}[a-z_]*)\b", (status or {}).get("description", ""))
-        if m:
+        m = re.search(rf"\b([a-z_]*{word}[a-z_]*)\b", (status or {}).get("description", "") + " " + " ".join(allowed))
+        if m and (not allowed or m.group(1) in allowed):
             value = m.group(1)
             break
+    if value is None and allowed:                                    # no person-like status: the one the mold names, else pending
+        named = [v for v in allowed if re.search(rf"\b{re.escape(v)}\b", how)]
+        value = next((v for v in named if v not in ("solved", "closed")), None) or \
+            next((v for v in ("pending", "on_hold", "hold", "open") if v in allowed), None)
     id_arg = next((a for a in sorted(props(status)) if a.endswith("_id")), None) if status else None
     note = next((t for t in writes if "note" in t["tool"] and id_arg in props(t)), None)
+    channel = None
+    if not note:                                                     # no ticket note: a team chat post, to the mold's channel
+        note = next((t for t in writes if t["tool"] in how and "channel" in props(t) and "approv" not in t["tool"]), None) or \
+            next((t for t in writes if "channel" in props(t) and re.search(r"chat|post|message", t["tool"]) and "approv" not in t["tool"]), None)
+        m = re.search(r"channel\W{0,4}#?([A-Za-z0-9][\w.-]*)", how)
+        channel = m.group(1) if note and m else None
+        if note and not channel:
+            note = None
     note_arg = next((a for a in ("body", "text", "note", "message") if note and a in props(note)), None)
     code = FALLBACK.format(status_tool=status and status["tool"], status_value=value, note_tool=note and note["tool"],
-                           note_arg=note_arg, id_arg=id_arg)
+                           note_arg=note_arg, id_arg=id_arg, note_extra={"channel": channel} if channel else {},
+                           note_has_id=bool(note and id_arg in props(note)))
     check_code(code)
     return code
 
@@ -653,7 +769,7 @@ BUILD = """You are a builder in a software factory. You write one Python file, a
 by a mold. Nobody will read your code; it is released only if hidden checks written by an independent examiner pass.
 You cannot see those checks. Guessing at them does not work; applying every rule in the mold exactly does.
 
-""" + KIT_DOC + """
+""" + KIT_DOC + "\n" + PLATFORM_DOC + """
 
 How to work:
 - Implement every delivery kind and every rule in the mold. Follow the mold's `computation` order exactly.
@@ -661,13 +777,16 @@ How to work:
 - For each case: lock on the case id; if the case already has a stored decision, continue from it or return it
   unchanged; otherwise read the facts, decide, act with stable keys, store the decision.
 - Read what a customer wrote with `ctx.llm_json` (which item, why, what they want, any safety or legal issue).
-  Keyword lists miss most real messages. When the text is vague but the data settles it (for example an order with
+  Keyword lists miss most real messages, and substring tests invert them ("used" is inside "unused", "refund" inside
+  "no refund"): ask llm_json for a yes/no field instead. When the text is vague but the data settles it (for example an order with
   one line), use the data; hand a case to a person only when a rule says so or the facts truly cannot be settled.
 - Tool results have the shapes shown under `samples` and the tool descriptions. Use the argument names in each
   tool's input_schema exactly.
 - Before paying anything above the approval limit: request approval (once, keyed by the case), store what is
   waiting, return ctx.deferred(...). When the approval event arrives: ctx.approval_decided(...), then pay with
   approval_id=..., reply, close. A rejected approval pays nothing.
+- Answers that are rejected unread (each costs a whole attempt): `await` outside an `async def`; `locals()`,
+  `globals()`, `eval`, `exec`; any kit name starting with `_` (only the API above); names used but never defined.
 - Answer with the complete file in one ```python block and nothing else."""
 
 
@@ -737,6 +856,14 @@ def check_code(code: str) -> None:
             raise SyntaxError(f"line {node.lineno}: .{node.attr} is not part of the kit's API")
         if isinstance(node, ast.Name) and node.id in FORBIDDEN_NAMES:
             raise SyntaxError(f"line {node.lineno}: {node.id}() is not allowed in handlers")
+        if isinstance(node, ast.Compare) and isinstance(node.left, ast.Constant) and isinstance(node.left.value, str) \
+                and node.left.value.strip().isalpha() and any(isinstance(op, (ast.In, ast.NotIn)) for op in node.ops) \
+                and any(isinstance(c, ast.Call) and isinstance(c.func, ast.Attribute) and c.func.attr in ("lower", "casefold", "upper")
+                        for c in node.comparators):
+            # a keyword test on free text misreads it: "used" is inside "unused" (Halden runs 1 and 2, 2026-12-15/16)
+            raise SyntaxError(f"line {node.lineno}: {node.left.value!r} in <text>.lower() is a keyword test on free text and misreads it "
+                              f"(\"used\" is inside \"unused\", \"refund\" inside \"no refund please\"). Read what the customer means "
+                              f"with await ctx.llm_json(...) and branch on its fields, or compare a known field with ==")
         if isinstance(node, ast.Await) and isinstance(node.value, ast.Call) and isinstance(node.value.func, ast.Name) \
                 and node.value.func.id in plain_defs:
             raise SyntaxError(f"line {node.lineno}: {node.value.func.id}() is a plain def, not async def; call it without await")
@@ -799,7 +926,11 @@ async def implement(models: Models, order: dict, run: StageRun, mold: dict, issu
             debug = config.WORK / "debug"
             debug.mkdir(parents=True, exist_ok=True)
             (debug / f"rejected-{order['order_id']}-{run.calls}.txt").write_text(text)
-    raise RuntimeError("builder never produced a valid file")
+    raise NoValidFile("the builder never produced a file that passes the code check")
+
+
+class NoValidFile(RuntimeError):
+    """Every answer of one builder turn failed check_code."""
 
 
 def extract_code(text: str) -> str:

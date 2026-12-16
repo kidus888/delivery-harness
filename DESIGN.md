@@ -48,6 +48,14 @@ we do not choose (the sandbox, or an order's `model_gateway`), the harness reads
 per role by `gateway_prefer` in `config/routes.yaml`, never giving the examiner the builder's model when another fits.
 A substituted model gets no model-specific settings and, without a listed price, a conservative default price.
 
+Backups (`backup` in `config/routes.yaml`): when a model fails twice in a row for want of service (silence, 5xx, 410,
+429, no connection), its calls go to the first backup, and calls in the next 15 minutes go there directly; a backup
+that thinks until its token limit with no answer passes the call to the next one. The ledger names the model that
+answered. Nemotron 3 Ultra stopped answering on 2026-12-15 from about 17:00 (UTC+3) for hours; its backups are
+Nemotron 3.5 Super (thinking off: with thinking on it spent all 16,000 tokens of a fix round thinking) and Kimi K3.1
+Pro (overloaded most of that day). A backup keeps a run moving; it is weaker: in run 14 Super's fix rounds did not
+raise the score. Not on a metered service, where the service's own models are chosen per role.
+
 `mini` is the harness's own builder: model calls that return `app/handlers.py`. Its input is the mold, `KIT.md` (the
 chassis API) and the issues; on a fix round, the current file and the gate's verdict, and it answers with
 search/replace edits (the whole file if edits fail twice, and for the rest of the order once an edit answer is cut off

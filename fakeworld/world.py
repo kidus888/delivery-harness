@@ -112,11 +112,14 @@ class World:
 
 # ---- run tools -------------------------------------------------------------------------------------------------
 class Release(BaseModel):
-    product_id: str
+    """As Sim Hours' Factory contract v1 guide has it: only version is required (product_id defaults to the order)."""
     version: str
-    repo_url: str
-    commit_sha: str
+    product_id: str | None = None
+    repo_url: str | None = None
+    commit_sha: str | None = None
     image_digest: str | None = None
+    webhook_url: str | None = None
+    endpoints: dict | None = None
     notes: str = ""
 
 

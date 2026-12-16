@@ -85,6 +85,20 @@ class State:
             row = self.db.execute("SELECT result, done FROM acts WHERE k=?", (key,)).fetchone()
         return (json.loads(row[0]) if row[0] else None, bool(row[1])) if row else None
 
+    def acted_on(self, prefix: str, field: str, value: Any, skip: str = "") -> bool:
+        """Whether a completed act whose key starts with `prefix` (and not `prefix + skip`) took `field` = `value`."""
+        with self.lock:
+            rows = self.db.execute("SELECT k, args FROM acts WHERE done=1 AND substr(k, 1, ?) = ?", (len(prefix), prefix)).fetchall()
+        for k, args in rows:
+            if skip and k.startswith(prefix + skip):
+                continue
+            try:
+                if str((json.loads(args) or {}).get(field)) == str(value):
+                    return True
+            except (ValueError, AttributeError):
+                continue
+        return False
+
     def act_put(self, key: str, tool: str, args: dict, result: Any, done: bool) -> None:
         with self.lock:
             self.db.execute(
@@ -138,8 +152,13 @@ class Ctx:
 
     def __init__(self, rt: Runtime, request_id: str, kind: str, virtual_now: str, payload: dict):
         self.rt, self.request_id, self.kind, self.payload = rt, request_id, kind, payload
+        try:
+            self.now = parse_time(virtual_now)
+            rt.state.set("kit:last_now", str(virtual_now))
+        except ValueError:                    # no usable virtual time (a webhook): the latest one this product saw
+            virtual_now = rt.state.get("kit:last_now") or "1970-01-01T00:00:00+00:00"
+            self.now = parse_time(virtual_now)
         self.virtual_now = virtual_now
-        self.now = parse_time(virtual_now)
         self.state = AppState(rt.state)       # the app's view; the chassis itself uses rt.state
         self.version = rt.version
         self.usage = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
@@ -180,7 +199,30 @@ class Ctx:
         self.rt.state.act_put(full, tool, args, None, False)
         result = await self._call(tool, {**args, "idempotency_key": full})
         self.rt.state.act_put(full, tool, args, result, True)
+        if tool == "teamchat_request_approval":
+            self._remember_approval_case(result, args)
         return result
+
+    def _remember_approval_case(self, result: Any, args: dict) -> None:
+        """Which case asked for this approval. A decision may carry only the approval id (Sim Hours sends
+        approval_id, subject, amount, decision, by); the kit adds the case's ids to it before the handler runs."""
+        found = result if isinstance(result, dict) else {}
+        nested = found.get("approval") if isinstance(found.get("approval"), dict) else {}
+        aid = found.get("approval_id") or nested.get("approval_id") or found.get("id")
+        if not aid:
+            return
+        case = {k: v for k in ("ticket_id", "order_id") if (v := self.payload.get(k) or args.get(k))}
+        if case:
+            self.rt.state.setdefault(f"kit:approval_case:{aid}", case)
+
+    def approval_case(self, approval_id: str) -> dict:
+        """The ids of the case that asked for `approval_id` ({} when unknown)."""
+        return self.rt.state.get(f"kit:approval_case:{approval_id}", {}) or {}
+
+    def acted_on(self, field: str, value: Any, skip: str = "") -> bool:
+        """Whether any version of this product already completed an act with `field` = `value` (a case it decided).
+        Acts whose key starts with `skip` do not count."""
+        return self.rt.state.acted_on(f"{self.rt.product}:", field, value, skip)
 
     def did(self, key: str) -> Any:
         """The stored result of act(key), or None if it has not completed."""

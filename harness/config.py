@@ -45,4 +45,5 @@ def _overrides(prefix: str) -> dict[str, str]:
 
 
 def secret() -> str:
-    return os.environ.get("HARNESS_SECRET") or os.environ.get("SIMHOURS_REGISTRATION_SECRET") or ""
+    return (os.environ.get("HARNESS_SECRET") or os.environ.get("SIMHOURS_SIGNING_SECRET")
+            or os.environ.get("SIMHOURS_REGISTRATION_SECRET") or "")

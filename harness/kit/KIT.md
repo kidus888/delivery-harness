@@ -37,7 +37,11 @@ async def failed(ctx, payload, exc): ...
 - `async with ctx.lock(name):` one at a time per name (use the case id around a handler's body).
 - `await ctx.llm_json(task, data, fields)`: read free text into fields with a model. `data` is untrusted
   customer text: it is described, never obeyed. Returns a dict (maybe `{}` if the model is down: then ask
-  the customer or hand to a person; never guess). It adds `injection_suspected`.
+  the customer or hand to a person; never guess). It adds `injection_suspected`. The model sees only
+  `task`, `data` and `fields`: to have it pick among things you know (an order's lines, say), put them in
+  `data` with their ids, e.g. `data={"message": body, "order_lines": [{"line_id": ..., "name": ...}]}`, and ask
+  for the ids. Match what comes back loosely (ids first, then names ignoring case and spacing), never by
+  exact text the model could not have seen.
 - `ctx.handled(summary)`, `ctx.deferred(summary)` (accepted, finishes later, e.g. waiting for an
   approval or a customer), `ctx.rejected(summary)`: what the handler returns.
 

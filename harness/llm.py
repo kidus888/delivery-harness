@@ -174,12 +174,13 @@ class Models:
             raise BudgetExceeded(f"order {order['order_id']} reached its budget of ${budget}")
         chain = [self.model(stage)] + self.backups(stage)
         at = next((i for i, c in enumerate(chain) if _DOWN.get(c["id"], 0) <= time.monotonic()), 0)   # skip a model seen down lately
-        m, misses = chain[at], 0
+        m, misses, tries = chain[at], 0, 0
         last: Exception | None = None
         give_up = time.monotonic() + 600          # keep retrying through a network drop or a rate limit for up to 10 minutes
         for attempt in range(40):
-            if attempt >= 4 and time.monotonic() > give_up:
+            if tries >= 4 and time.monotonic() > give_up:
                 break
+            tries += 1
             t0 = time.monotonic()
             try:
                 text, u, finish = await stream_chat(m, system, user, max_tokens, temperature)
@@ -209,10 +210,16 @@ class Models:
             except Exception as e:
                 last = e
                 print(f"  model {stage} {m['id']}: attempt {attempt + 1} failed after {time.monotonic() - t0:.1f} s: {str(e)[:160]}", flush=True)
-                misses = 0 if "empty model answer" in str(e) else misses + 1     # an empty answer is the model, not the service
+                empty = "empty model answer" in str(e)
+                misses = 0 if empty else misses + 1     # an empty answer is the model, not the service
+                if at and empty and at + 1 < len(chain):  # a backup that spends its whole allowance thinking: the next backup
+                    at, tries, max_tokens = at + 1, 0, max_tokens // 2
+                    m, give_up = chain[at], time.monotonic() + 600
+                    print(f"  model {stage}: backup {chain[at - 1]['id']} gave no answer; backup {m['id']}", flush=True)
+                    continue
                 if misses >= MISSES_BEFORE_BACKUP and at + 1 < len(chain):
                     _DOWN[m["id"]] = time.monotonic() + DOWN_FOR
-                    at, misses = at + 1, 0
+                    at, misses, tries = at + 1, 0, 0
                     m, give_up = chain[at], time.monotonic() + 600
                     print(f"  model {stage}: {chain[at - 1]['id']} is not answering; backup {m['id']} for the next {DOWN_FOR // 60} minutes", flush=True)
                     continue

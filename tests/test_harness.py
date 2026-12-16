@@ -1,5 +1,3 @@
-import hashlib
-import hmac
 import sys
 import time
 from pathlib import Path
@@ -65,15 +63,54 @@ def test_verdict_shows_a_public_example_in_full_and_never_a_hidden_check(tmp_pat
 
 
 def test_signature_check():
-    s = Signed(None, "secret")
+    import asyncio
+    import base64
+    from harness.frontdoor import webhook_keys, webhook_signature
+    # the Standard Webhooks specification's own example
+    key = webhook_keys("whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw")[0]
+    assert webhook_signature(key, "msg_p5jXN8AQM9LWM0D4loKWxJek", "1614265330", b'{"test": 2432232314}') == \
+        "g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE="
+    secret = "whsec_" + base64.b64encode(b"k" * 32).decode()
     body, t = b'{"a":1}', str(int(time.time()))
-    sig = hmac.new(b"secret", t.encode() + b"." + body, hashlib.sha256).hexdigest()
-    ok = {"authorization": "Bearer secret", "x-simhours-signature": f"t={t},v1={sig}"}
-    assert s.valid(ok, body)
-    assert not s.valid(ok, body + b" ")
-    assert not s.valid({**ok, "authorization": "Bearer other"}, body)
-    old = str(int(time.time()) - 3600)
-    assert not s.valid({"authorization": "Bearer secret", "x-simhours-signature": f"t={old},v1={hmac.new(b'secret', old.encode() + b'.' + body, hashlib.sha256).hexdigest()}"}, body)
+
+    def headers(msg_id="msg_1", ts=t, b=body, sec=secret):
+        sig = webhook_signature(webhook_keys(sec)[0], msg_id, ts, b)
+        return {"webhook-id": msg_id, "webhook-timestamp": ts, "webhook-signature": f"v1,bm90IHRoaXM= v1,{sig}"}
+    s = Signed(None, secret)
+    assert s.valid(headers(), body)                                          # one of several signatures matches
+    assert not s.valid(headers(), body + b" ")                               # body changed
+    assert not s.valid(headers(sec="whsec_" + base64.b64encode(b"x" * 32).decode()), body)
+    assert not s.valid(headers(ts=str(int(time.time()) - 301)), body)        # more than 5 minutes off
+    assert not s.valid(headers(ts=str(int(time.time()) + 301)), body)
+    assert not s.valid({k: v for k, v in headers().items() if k != "webhook-id"}, body)
+
+    runs = []                                                                # a repeated webhook-id is not run again
+
+    async def app(scope, receive, send):
+        runs.append((await receive())["body"])
+        status = 500 if b"fail" in runs[-1] else 200
+        await send({"type": "http.response.start", "status": status, "headers": []})
+        await send({"type": "http.response.body", "body": b"answer %d" % len(runs)})
+
+    async def post(gate, msg_id, b):
+        h = headers(msg_id, str(int(time.time())), b)
+        scope = {"type": "http", "method": "POST", "headers": [(k.encode(), v.encode()) for k, v in h.items()]}
+        out = []
+
+        async def receive():
+            return {"type": "http.request", "body": b, "more_body": False}
+
+        async def send(m):
+            out.append(m)
+        await gate(scope, receive, send)
+        return out[0]["status"], out[-1]["body"]
+    gate = Signed(app, secret)
+    assert asyncio.run(post(gate, "msg_a", body)) == (200, b"answer 1")
+    assert asyncio.run(post(gate, "msg_a", body)) == (200, b"answer 1")      # the first answer, not run again
+    assert asyncio.run(post(gate, "msg_b", body)) == (200, b"answer 2")
+    assert asyncio.run(post(gate, "msg_c", b"fail")) == (500, b"answer 3")
+    assert asyncio.run(post(gate, "msg_c", b"fail")) == (500, b"answer 4")   # a failed first try is run again
+    assert len(runs) == 4
 
 
 def test_model_answer_parsing():
@@ -268,6 +305,19 @@ def test_a_model_that_stops_answering_hands_its_calls_to_a_backup(monkeypatch):
     calls.clear()
     asyncio.run(models.chat("implement", {"order_id": "o"}, Run(), "s", "u"))
     assert [c[0] for c in calls] == ["big", "big", "spare"]
+    calls.clear()                                              # a backup that thinks until it runs out: the next backup
+
+    async def thinks(m, system, user, max_tokens, temperature):
+        calls.append((m["id"], max_tokens))
+        if m["id"] == "big":
+            raise RuntimeError("model http 503: Service Unavailable")
+        return ("", {}, "length") if m["id"] == "spare" else ("answer", {}, "stop")
+
+    monkeypatch.setattr(llm, "stream_chat", thinks)
+    llm._DOWN.clear()
+    assert asyncio.run(models.chat("implement", {"order_id": "o"}, Run(), "s", "u", max_tokens=1000)) == "answer"
+    assert [c[0] for c in calls] == ["big", "big", "spare", "last"]
+    assert calls[3][1] == 1000                                 # not the doubled allowance meant for the same model
     models.gateway = {"base_url": "http://gw", "key": "k"}     # on a metered service none of ours are reachable
     monkeypatch.setattr(llm, "_gateway", lambda g: g)
     assert models.backups("implement") == []
@@ -450,3 +500,73 @@ def test_the_safe_fallback_hands_a_case_to_a_person_and_moves_no_money(tmp_path)
          "expect": {"count": {"helpdesk_set_status": 1, "helpdesk_note": 1}}}]}
     result = asyncio.run(gate.run_check(check, tree, tools, {}, None, ns="f"))
     assert result["passed"], result
+
+
+def test_an_undone_fix_is_named_by_what_it_broke():
+    from harness.orders import broke_note
+    better = {"results": [{"id": "C1", "passed": True}, {"id": "C2", "passed": True}, {"id": "C3", "passed": False, "answers": ["old"]}]}
+    worse = {"results": [{"id": "C1", "passed": False, "answers": ["crash A"]}, {"id": "C2", "passed": False, "answers": ["crash A"]},
+                         {"id": "C3", "passed": False, "answers": ["still old"]}]}
+    note = broke_note(better, worse)
+    assert "2x crash A" in note and "still old" not in note         # only what newly broke, most common first
+    assert broke_note(better, better) == ""                         # nothing newly broken: no note
+
+
+def test_a_repeated_answer_is_marked_in_the_interview_transcript():
+    from harness.stages import transcript
+    qa = [{"persona_id": "ivy", "question": "window?", "answer": "R1. 30 days."},
+          {"persona_id": "ivy", "question": "gifts?", "answer": "R1.  30 days."},     # same words, other spacing
+          {"persona_id": "tomas", "question": "limit?", "answer": "R1. 30 days."}]   # another person: not a repeat of theirs
+    t = transcript(qa)
+    assert t.count("the same answer as before") == 1 and "to question 1" in t
+
+
+def test_only_the_first_question_of_a_long_message_is_asked():
+    from harness.stages import first_question
+    assert first_question("What are the rules for final sale items? Are they only returnable if defective?") == \
+        "What are the rules for final sale items?"
+    assert first_question("Is it per line, per ticket, or per order?") == "Is it per line, per ticket, or per order?"
+    assert first_question("R3?  What else?") == "R3?  What else?".replace("  ", " ")   # too short a first part: kept whole
+    assert first_question("Worked example: $100 item, day 15. Show each step? And fees?") == "Worked example: $100 item, day 15. Show each step?"
+
+
+def test_the_fallback_leaves_a_case_an_earlier_version_decided(tmp_path):
+    from harness.kit import State
+    from harness.stages import FALLBACK
+    st = State(str(tmp_path / "state.db"))
+    st.act_put("shop-1:fallback:status:T2", "helpdesk_set_status", {"ticket_id": "T2", "status": "with_person"}, {}, True)
+    st.act_put("shop-1:refund:T1", "payments_refund", {"ticket_id": "T1", "amount": 50}, {}, True)
+    st.act_put("shop-1:reply:T3", "helpdesk_reply", {"ticket_id": "T3"}, None, False)          # never completed
+    st.act_put("shop-10:reply:T4", "helpdesk_reply", {"ticket_id": "T4"}, {}, True)            # another product
+    assert st.acted_on("shop-1:", "ticket_id", "T1", skip="fallback:")           # a decision by an earlier app version
+    assert not st.acted_on("shop-1:", "ticket_id", "T2", skip="fallback:")       # the fallback's own act: it may finish its work
+    assert not st.acted_on("shop-1:", "ticket_id", "T3", skip="fallback:")       # an act that did not complete
+    assert not st.acted_on("shop-1:", "ticket_id", "T4", skip="fallback:")       # shop-10 is not shop-1
+    assert "ctx.acted_on(ID_ARG, ident, skip=\"fallback:\")" in FALLBACK
+
+
+def test_a_change_takes_the_version_after_every_release(tmp_path):
+    from types import SimpleNamespace
+    from harness.orders import Factory, semver
+    from harness.store import Store
+    store = Store(tmp_path / "h.db")
+    me = SimpleNamespace(store=store)
+    assert Factory._next_version(me, "p1") == "v2"                    # nothing released yet: the first change is v2
+    for v in ("v1", "v2"):                                             # v1, then an interim release v2
+        store.put("releases", product_id="p1", version=v, commit_sha="abc", order_id="o", run_id="r", time="t", notes="")
+    assert Factory._next_version(me, "p1") == "v3" and semver("v3") == "1.2.0"
+
+
+def test_a_failing_answer_shows_the_apps_own_model_reading(tmp_path):
+    import sqlite3
+    from harness.gate import model_readings
+    db = tmp_path / "state.db"
+    con = sqlite3.connect(db)
+    con.execute("CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT)")
+    con.execute("INSERT INTO kv VALUES ('kit:llm:r0:abc', '{\"items\": [\"I want to return the jacket, unused.\"]}')")
+    con.execute("INSERT INTO kv VALUES ('kit:approval:A1', '{}')")          # the kit's other records are not readings
+    con.commit(); con.close()
+    seen: set = set()
+    assert model_readings(db, seen) == ['{"items": ["I want to return the jacket, unused."]}']
+    assert model_readings(db, seen) == []                                 # each reading is attached once
+    assert model_readings(tmp_path / "missing.db", set()) == []

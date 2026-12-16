@@ -15,6 +15,7 @@ import asyncio
 import json
 import re
 import shutil
+import sqlite3
 import tempfile
 from pathlib import Path
 
@@ -44,8 +45,8 @@ def save_checks(product_id: str, version: str, checks: list[dict]) -> None:
 class MockWorld:
     """The client's services as one check describes them. Records every call; honours idempotency keys."""
 
-    def __init__(self, tools: list[dict], fixtures: dict):
-        self.tools, self.fixtures = tools, fixtures
+    def __init__(self, tools: list[dict], fixtures: dict, wrap: bool = False):
+        self.tools, self.fixtures, self.wrap = tools, fixtures, wrap
         self.calls: list[dict] = []
         self.by_key: dict[str, dict] = {}
         self.fails: dict[int, int] = {}
@@ -55,6 +56,9 @@ class MockWorld:
 
     def _fn(self, name: str):
         async def fn(args: dict):
+            return self._shape(name, await raw(args))
+
+        async def raw(args: dict):
             key = args.get("idempotency_key")
             if key and key in self.by_key:
                 self.by_key[key]["repeats"] += 1
@@ -71,6 +75,16 @@ class MockWorld:
                 raise ToolError(f"not_found: {name} has nothing for {json.dumps(args)[:120]}")
             return self._record(name, args, key, {"ok": True, "id": f"{name}-{len(self.calls) + 1}", "status": "ok"})
         return fn
+
+    def _shape(self, name: str, result):
+        """Answer in the shape the real world showed: wrapped as {replayed, response, status, tool} when the samples were
+        (`wrap`), else bare. A fixture written in the other shape is converted, so every answer has one shape."""
+        wrapped = isinstance(result, dict) and {"response", "status", "tool"} <= set(result)
+        if self.wrap and not wrapped:
+            return {"replayed": False, "response": result, "status": "ok", "tool": name}
+        if not self.wrap and wrapped:
+            return result["response"]
+        return result
 
     def _record(self, name: str, args: dict, key: str | None, result):
         rec = {"tool": name, "args": {k: v for k, v in args.items() if k != "idempotency_key"}, "result": result, "repeats": 0, "write": key is not None}
@@ -153,9 +167,15 @@ def judge(expect: dict, status: str, calls: list[dict], step_calls: list[dict] |
     return fails
 
 
-async def run_check(check: dict, tree: Path, tools: list[dict], guard: dict, llm: dict | None, ns: str) -> dict:
+def wrapped_world(mold: dict) -> bool:
+    """The real world's service results came wrapped as {replayed, response, status, tool} (the samples show it)."""
+    return any(isinstance(x.get("result"), dict) and {"response", "status", "tool"} <= set(x["result"])
+               for x in mold.get("samples") or [] if isinstance(x, dict))
+
+
+async def run_check(check: dict, tree: Path, tools: list[dict], guard: dict, llm: dict | None, ns: str, wrap: bool = False) -> dict:
     """Run one check against a fresh copy of the app, a fresh state and its own mock world."""
-    world = MockWorld(tools, check.get("world") or {})
+    world = MockWorld(tools, check.get("world") or {}, wrap)
     port = free_port()
     server = uvicorn.Server(uvicorn.Config(http_app(make_server("mock-world", "1", world.server_tools)), host="127.0.0.1", port=port, log_level="error"))
     serving = asyncio.create_task(server.serve())
@@ -164,6 +184,7 @@ async def run_check(check: dict, tree: Path, tools: list[dict], guard: dict, llm
     fails: list[str] = []
     answers: list[str] = []      # the app's own answers on failing steps: its output, never the check's content
     shown: list[dict] = []       # public checks only (the client's own worked examples): expected next to what the app did
+    read_seen: set[str] = set()  # the app's model readings already attached to an answer
     try:
         await asyncio.sleep(0.3)
         app = start_app(tree, product="check", version="candidate", world_url=f"http://127.0.0.1:{port}/mcp", world_token="check",
@@ -185,8 +206,10 @@ async def run_check(check: dict, tree: Path, tools: list[dict], guard: dict, llm
                 step_fails = judge(step.get("expect") or {}, out.get("status", ""), world.calls, world.calls[before:])
                 fails += step_fails
                 if step_fails:
+                    read = model_readings(tmp / "state.db", read_seen)
                     answers.append(f"{d['kind']} -> {out.get('status')}: {str(out.get('summary', ''))[:160]}"
-                                   + own_writes(world.calls[before:]))
+                                   + own_writes(world.calls[before:])
+                                   + (f"; its model (ctx.llm_json) answered: {' | '.join(read[:2])}" if read else ""))
                     if check.get("public"):
                         e = step.get("expect") or {}
                         shown.append({"step": i + 1, "kind": d["kind"], "fails": step_fails,
@@ -206,8 +229,28 @@ async def run_check(check: dict, tree: Path, tools: list[dict], guard: dict, llm
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def model_readings(state: Path, seen: set[str]) -> list[str]:
+    """The app's own model readings (ctx.llm_json answers, cached by the kit) not attached to an answer yet. A builder
+    sees only "No matching items" otherwise, not that its model read the item as the customer's whole sentence
+    (Halden run 3, 2026-12-16: 19 of 36 checks, three fix rounds that never touched the matching)."""
+    try:
+        con = sqlite3.connect(f"file:{state}?mode=ro", uri=True, timeout=2)
+        try:
+            rows = con.execute("SELECT k, v FROM kv WHERE substr(k, 1, 8) = 'kit:llm:' ORDER BY rowid").fetchall()
+        finally:
+            con.close()
+    except sqlite3.Error:
+        return []
+    out = []
+    for k, v in rows:
+        if k not in seen:
+            seen.add(k)
+            out.append(str(v)[:240])
+    return out
+
+
 async def run_gate(product_id: str, version: str, tree: Path, tools: list[dict], guard: dict, llm: dict | None,
-                   repeats: int = 3, only: list[str] | None = None, parallel: int = 4) -> dict:
+                   repeats: int = 3, only: list[str] | None = None, parallel: int = 4, wrap: bool = False) -> dict:
     """Run every active check (money-moving ones `repeats` times; all runs must pass). Returns the gate record."""
     checks = [c for c in load_checks(product_id, version) if not c.get("quarantined") and (only is None or c["id"] in only)]
     sem = asyncio.Semaphore(parallel)
@@ -216,7 +259,7 @@ async def run_gate(product_id: str, version: str, tree: Path, tools: list[dict],
         runs = []
         for k in range(repeats if c.get("money") else 1):
             async with sem:
-                runs.append(await run_check(c, tree, tools, guard, llm, ns=f"r{k}:"))
+                runs.append(await run_check(c, tree, tools, guard, llm, ns=f"r{k}:", wrap=wrap))
             if not runs[-1]["passed"]:
                 break
         bad = next((r for r in runs if not r["passed"]), None)
@@ -308,7 +351,7 @@ def mutants(source: str, limit: int = 12) -> list[tuple[str, str]]:
     return out[::step][:limit]
 
 
-async def mutation_report(product_id: str, version: str, tree: Path, tools: list[dict], guard: dict, llm: dict | None) -> dict:
+async def mutation_report(product_id: str, version: str, tree: Path, tools: list[dict], guard: dict, llm: dict | None, wrap: bool = False) -> dict:
     """Plant bugs in a copy of the released code and record which ones the checks catch."""
     src = (tree / "app" / "handlers.py").read_text()
     rows = []
@@ -317,7 +360,7 @@ async def mutation_report(product_id: str, version: str, tree: Path, tools: list
         try:
             shutil.copytree(tree, tmp / "t", ignore=shutil.ignore_patterns(".git", "__pycache__"))
             (tmp / "t" / "app" / "handlers.py").write_text(mutated)
-            rec = await run_gate(product_id, version, tmp / "t", tools, guard, llm, repeats=1)
+            rec = await run_gate(product_id, version, tmp / "t", tools, guard, llm, repeats=1, wrap=wrap)
             rows.append({"mutant": label, "caught": rec["passed"] < rec["checks"], "caught_by": [r["id"] for r in rec["results"] if not r["passed"]][:6]})
         finally:
             shutil.rmtree(tmp, ignore_errors=True)

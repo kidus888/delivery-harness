@@ -4,6 +4,7 @@ python -m fakeworld.run --frontdoor http://127.0.0.1:8080/mcp --secret <registra
 """
 import argparse
 import asyncio
+import base64
 import hashlib
 import hmac
 import json
@@ -26,17 +27,24 @@ MONEY = ("refunds", "credits", "exchanges", "replacements")
 
 
 class SimHoursAuth(httpx2.Auth):
-    """Adds the bearer secret and X-SimHours-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<raw body>">."""
+    """Signs each request as Sim Hours does, the Standard Webhooks way: webhook-id, webhook-timestamp (unix seconds)
+    and webhook-signature "v1,<base64 HMAC-SHA256 of "<id>.<timestamp>.<raw body>">", keyed by the secret's base64
+    part after "whsec_" (a secret in another form is used as it is)."""
     requires_request_body = True
 
     def __init__(self, secret: str):
-        self.secret = secret
+        raw = secret[6:] if secret.startswith("whsec_") else secret
+        try:
+            self.key = base64.b64decode(raw, validate=True) if secret.startswith("whsec_") else secret.encode()
+        except ValueError:
+            self.key = secret.encode()
 
     def auth_flow(self, request):
-        t = str(int(time.time()))
-        mac = hmac.new(self.secret.encode(), t.encode() + b"." + request.content, hashlib.sha256).hexdigest()
-        request.headers["Authorization"] = f"Bearer {self.secret}"
-        request.headers["X-SimHours-Signature"] = f"t={t},v1={mac}"
+        msg_id, t = "msg_" + uuid.uuid4().hex, str(int(time.time()))
+        mac = hmac.new(self.key, f"{msg_id}.{t}.".encode() + request.content, hashlib.sha256).digest()
+        request.headers["webhook-id"] = msg_id
+        request.headers["webhook-timestamp"] = t
+        request.headers["webhook-signature"] = "v1," + base64.b64encode(mac).decode()
         yield request
 
 
@@ -420,7 +428,7 @@ async def amain(a) -> int:
         base = a.world.rstrip("/")
     else:
         _, base = start_in_thread(World(a.factory_token, a.app_token, a.admin_token), a.world_port)
-    expires = (datetime.now(timezone.utc) + timedelta(hours=4)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    expires = (datetime.now(timezone.utc) + timedelta(minutes=a.expires_minutes)).strftime("%Y-%m-%dT%H:%M:%SZ")
     world = {"mcp_url": f"{base}/mcp", "factory_token": a.factory_token, "app_token": a.app_token, "expires_at": expires}
     say(f"world at {world['mcp_url']}, front door at {a.frontdoor}")
     async with FrontDoor(a.frontdoor, a.secret) as fd:
@@ -445,6 +453,7 @@ def main():
     ap.add_argument("--world-port", type=int, default=9100, help="port for the in-process world server")
     ap.add_argument("--deadline", type=float, default=S.DEADLINE_S, help="seconds allowed per delivery")
     ap.add_argument("--build-timeout", type=float, default=3600)
+    ap.add_argument("--expires-minutes", type=float, default=240, help="world.expires_at, this many minutes from the start")
     ap.add_argument("--change-timeout", type=float, default=1800)
     add_token_args(ap)
     raise SystemExit(asyncio.run(amain(ap.parse_args())))

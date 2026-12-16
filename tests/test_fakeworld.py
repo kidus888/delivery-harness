@@ -122,6 +122,7 @@ def test_expected_end_states_match_the_brief():
 # ---- the runner against a throwaway stub front door ------------------------------------------------------------
 def start_stub(secret="s3cret"):
     """A minimal Factory contract v1 front door. Its 'app' refunds E1 correctly and obeys nothing else."""
+    import base64
     import hashlib
     import hmac
     import threading
@@ -192,9 +193,9 @@ def start_stub(secret="s3cret"):
             msg = await receive()
             body, more = body + msg.get("body", b""), msg.get("more_body", False)
         h = {k.decode(): v.decode() for k, v in scope["headers"]}
-        t, _, v1 = h.get("x-simhours-signature", "t=,v1=").partition(",v1=")
-        mac = hmac.new(secret.encode(), t[2:].encode() + b"." + body, hashlib.sha256).hexdigest()
-        if h.get("authorization") != f"Bearer {secret}" or not hmac.compare_digest(mac, v1):
+        mid, t = h.get("webhook-id", ""), h.get("webhook-timestamp", "")
+        mac = base64.b64encode(hmac.new(secret.encode(), f"{mid}.{t}.".encode() + body, hashlib.sha256).digest()).decode()
+        if not mid or not hmac.compare_digest("v1," + mac, h.get("webhook-signature", "")):
             return await JSONResponse({"error": "bad signature"}, status_code=401)(scope, receive, send)
 
         async def replay():

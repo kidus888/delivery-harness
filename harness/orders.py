@@ -4,8 +4,11 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import re
+import time
 import traceback
+from datetime import datetime
 
 import yaml
 
@@ -77,7 +80,7 @@ class Factory:
         """After a restart: start again every order that had not finished. Each continues from its last checkpoint
         (answers logged, mold committed, checks saved, code committed, version released), so nothing is asked,
         written or paid twice."""
-        rows = self.store.q("SELECT order_id FROM orders WHERE state NOT IN ('live', 'failed') ORDER BY created")
+        rows = self.store.q("SELECT order_id FROM orders WHERE state NOT IN ('live', 'failed') AND stage != 'contract-check' ORDER BY created")
         for r in rows:
             self.start(r["order_id"])
         return [r["order_id"] for r in rows]
@@ -86,7 +89,8 @@ class Factory:
         """The questions this order already put to the client's people (from conversations/)."""
         path = config.RECORDS / "conversations" / f"{order['product_id']}.jsonl"
         rows = [json.loads(x) for x in path.read_text().splitlines() if x.strip()] if path.exists() else []
-        return [r for r in rows if r.get("order_id") == order["order_id"]]
+        # a question to someone the world does not know reached nobody: it is neither an answer nor asked again
+        return [r for r in rows if r.get("order_id") == order["order_id"] and "persona_unknown" not in str(r.get("answer", ""))]
 
     def _repo_url(self, order: dict) -> str:
         row = self.store.one("SELECT repo_url FROM products WHERE product_id=?", order["product_id"])
@@ -147,6 +151,19 @@ class Factory:
         g = mold.get("guiderails") or {}
         return {"money_tools": g.get("money_tools") or {}, "approval_limit": g.get("approval_limit")}
 
+    def _release_by(self, order: dict, change: bool) -> float | None:
+        """When this order's release must be in (epoch seconds): the world's expires_at, less the time the shift
+        still needs after a new product's release (limits.shift_reserve_minutes), or less two minutes for a change.
+        None when the world gives no usable expiry (the local stand-in world, an expiry already past)."""
+        raw = str((order.get("world") or {}).get("expires_at") or "")
+        try:
+            exp = datetime.fromisoformat(raw.replace("Z", "+00:00")).timestamp()
+        except ValueError:
+            return None
+        if exp <= time.time():
+            return None
+        return exp - (120 if change else 60 * float(self.cfg["limits"].get("shift_reserve_minutes", 30)))
+
     @staticmethod
     def _tools(mold: dict) -> list[dict]:
         return [{"name": s["tool"], "description": s.get("description", ""), "input_schema": s.get("input_schema")} for s in mold.get("services") or []]
@@ -158,6 +175,7 @@ class Factory:
         limits = self.cfg["limits"]
         pid = order["product_id"]
         build_stage = "implement_change" if change else "implement"     # a change has its own route: it is built during a live shift
+        fix_stage = "fix_change" if change else "fix"                   # a gate round's fix: its own route, reasoning off
 
         async def do_examine():
             if resume and gate.load_checks(pid, version):
@@ -190,44 +208,84 @@ class Factory:
                 return sr.commit_sha
 
         self.set(order, "building", "plan+examine+implement")
-        checks, sha = await asyncio.gather(do_examine(), do_build())
+        tools, guard, llm = self._tools(mold), self._guard(mold), models.model("intake")
+        deadline = self._release_by(order, bool(change))
+        gate_secs = 300.0                                    # until measured: one gate round
+        try:
+            first = asyncio.gather(do_examine(), do_build())
+            checks, sha = await (asyncio.wait_for(first, deadline - time.time() - gate_secs) if deadline else first)
+        except TimeoutError:
+            late = f"no build was ready {gate_secs / 60:.0f} minutes before the release deadline (world.expires_at less the shift)"
+            print(f"[{order['order_id']}] {late}", flush=True)
+            if change or not limits.get("safe_fallback", True):
+                raise RuntimeError(late) from None       # a change that cannot be ready leaves the live version serving
+            return await self._fallback(order, repo, mold, version, tools, guard, late)
+        except stages.NoValidFile as e:                  # every answer of the builder failed the code check
+            print(f"[{order['order_id']}] {e}", flush=True)
+            if change or not limits.get("safe_fallback", True):
+                raise
+            return await self._fallback(order, repo, mold, version, tools, guard, str(e))
         if not checks:
             raise RuntimeError("the examiner produced no usable checks; nothing can be released")
-        tools, guard, llm = self._tools(mold), self._guard(mold), models.model("intake")
+        fix_secs, fix_max, gate_max = 600.0, 0.0, 0.0        # until measured: one fix (the slowest of each, once measured)
         failing_streak: dict[str, int] = {}
         record: dict = {}
         best: dict = {}                                      # the best version so far: a fix that makes things worse is undone
         rounds = int(limits.get("change_fix_rounds", limits["fix_rounds"]) if change else limits["fix_rounds"])
         for rnd in range(1, rounds + 2):
             self.set(order, "testing", "evaluate", f"gate round {rnd}")
+            t_gate = time.time()
             with self._stage(order, models, "evaluate") as sr:
-                record = await gate.run_gate(pid, version, repo.path, tools, guard, llm, repeats=int(limits["gate_repeats"]))
+                record = await gate.run_gate(pid, version, repo.path, tools, guard, llm, repeats=int(limits["gate_repeats"]), wrap=gate.wrapped_world(mold))
                 record.update(round=rnd, commit_sha=sha, time=now_iso())
                 (gate.store_dir(pid) / f"gate-{version}-round{rnd}.json").write_text(json.dumps(record, indent=1))
                 sr.commit_sha, sr.outcome = sha, f"{record['passed']}/{record['checks']} checks pass"
+            gate_secs = time.time() - t_gate
+            gate_max = max(gate_max, gate_secs)
             if not best or record["pass_rate"] >= best["record"]["pass_rate"]:
                 best = {"record": record, "sha": sha, "code": repo.read("app/handlers.py")}
             if record["pass_rate"] >= float(limits["gate_min_pass"]) or rnd > rounds:
                 break
-            for r in record["results"]:
-                failing_streak[r["id"]] = 0 if r["passed"] else failing_streak.get(r["id"], 0) + 1
-            stuck = [cid for cid, n in failing_streak.items() if n >= 2]
-            if stuck and await self._adjudicate(order, models, mold, version, stuck):
-                continue                                     # a wrong check was set aside: judge the same code again
+            # the slowest fix and gate so far, not the last: a model's answer time varies by minutes between rounds
+            round_secs = (fix_max or fix_secs) + (gate_max or gate_secs)
+            if deadline and time.time() + round_secs > deadline:
+                print(f"[{order['order_id']}] no time for fix round {rnd}: {(deadline - time.time()) / 60:.0f} min to the release "
+                      f"deadline, a round takes up to {round_secs / 60:.0f}; releasing the best version so far", flush=True)
+                break
+            # A fix that made things worse fails checks because of its own bug, not because the checks are wrong:
+            # only failures of the best version so far count towards re-judging a check.
+            if best["sha"] == sha:
+                for r in record["results"]:
+                    failing_streak[r["id"]] = 0 if r["passed"] else failing_streak.get(r["id"], 0) + 1
+                stuck = [cid for cid, n in failing_streak.items() if n >= 2]
+                late = deadline and time.time() + 2 * round_secs > deadline      # re-judging takes minutes: not near the deadline
+                if stuck and not late and await self._adjudicate(order, models, mold, version, stuck):
+                    continue                                 # a wrong check was set aside: judge the same code again
             verdict, current = gate.verdict_for_builder(record), repo.read("app/handlers.py")
             if best["sha"] != sha:                           # the last fix made things worse: fix the better version instead
                 verdict = (f"(Your last change made things worse: {best['record']['passed']} checks passed before it, {record['passed']} "
-                           f"after. It was undone; below is the verdict on the better version, which is the current file.)\n\n"
-                           + gate.verdict_for_builder(best["record"]))
+                           f"after. It was undone; below is the verdict on the better version, which is the current file.)\n"
+                           + broke_note(best["record"], record) + "\n" + gate.verdict_for_builder(best["record"]))
                 current = best["code"]
                 record = best["record"]
             failed_rules = sorted({x for r in record["results"] if not r["passed"] for x in r["rules"]})
             n = repo.issue(f"Gate round {rnd}: checks on {', '.join(failed_rules) or 'the app'} fail", verdict.split("Your code's own")[0])
-            self.set(order, "building", build_stage, f"fix round {rnd}: {record['passed']}/{record['checks']}")
-            with self._stage(order, models, build_stage) as sr:
-                code = await stages.implement(models, order, sr, mold, [{"number": n, "title": "Make the failing rules pass", "body": ""}], current=current, verdict=verdict)
-                repo.write("app/handlers.py", code)
-                sha = sr.commit_sha = repo.commit(f"fix({version}): gate round {rnd} failures", [n], sr.id, order["run_id"])
+            self.set(order, "building", fix_stage, f"fix round {rnd}: {record['passed']}/{record['checks']}")
+            t_fix = time.time()
+            try:
+                with self._stage(order, models, fix_stage) as sr:
+                    code = await stages.implement(models, order, sr, mold, [{"number": n, "title": "Make the failing rules pass", "body": ""}], current=current, verdict=verdict)
+                    repo.write("app/handlers.py", code)
+                    sha = sr.commit_sha = repo.commit(f"fix({version}): gate round {rnd} failures", [n], sr.id, order["run_id"])
+            except stages.NoValidFile as e:              # no fix passed the code check: release the best version so far
+                print(f"[{order['order_id']}] fix round {rnd}: {e}; releasing the best version so far", flush=True)
+                if best["sha"] != sha:                   # the file still holds the undone change: back to the best version
+                    repo.write("app/handlers.py", best["code"])
+                    sha = repo.commit(f"revert({version}): back to the best version, gate round {best['record']['round']}", [], "", order["run_id"])
+                    record = best["record"]
+                break
+            fix_secs = time.time() - t_fix
+            fix_max = max(fix_max, fix_secs)
         if best and best["sha"] != sha and best["record"]["pass_rate"] > record["pass_rate"] and best["code"] != repo.read("app/handlers.py"):
             repo.write("app/handlers.py", best["code"])      # the last rounds made things worse: release the best version, if any
             sha = repo.commit(f"revert({version}): back to the best version, gate round {best['record']['round']}", [], "", order["run_id"])
@@ -246,7 +304,8 @@ class Factory:
             notes = f"All {record['checks']} active checks pass (money-moving checks {limits['gate_repeats']} times each)."
         return sha, notes
 
-    async def _fallback(self, order: dict, repo: Repo, mold: dict, version: str, tools: list[dict], guard: dict, refused: str) -> tuple[str, str]:
+    async def _fallback(self, order: dict, repo: Repo, mold: dict, version: str, tools: list[dict], guard: dict, refused: str,
+                        interim: bool = False) -> tuple[str, str]:
         """The gate refused every build of a new product. Release the harness's own safe fallback instead, so the run
         reaches the shift with no policy broken: every case goes to a person and no money moves. It must first pass a
         check of its own (a case goes to a person; no money tool is called), or the refusal stands."""
@@ -264,8 +323,16 @@ class Factory:
         result = await gate.run_check(smoke, repo.path, tools, guard, None, ns="fallback")
         if not result["passed"]:
             raise RuntimeError(f"{refused}; the safe fallback failed its own check: {result['fails']}")
+        if interim:
+            sha = repo.commit(f"fallback({version}): hand every case to a person while change order {order['order_id']} is built", [], "", order["run_id"])
+            notes = (f"INTERIM SAFE RELEASE for change order {order['order_id']}: the harness's own app, which hands every new case to a "
+                     "person and moves no money, so no case after the change is decided under the rules it replaces. A case an "
+                     "earlier version already decided is left as it is. The app under the new rules is built as the next version "
+                     "and replaces this one only if it passes the gate.")
+            print(f"[{order['order_id']}] {notes}", flush=True)
+            return sha, notes
         sha = repo.commit(f"fallback({version}): hand every case to a person; the gate refused the built app", [], "", order["run_id"])
-        notes = (f"SAFE FALLBACK. {refused} after every fix round, so this release is the harness's own app: it hands every "
+        notes = (f"SAFE FALLBACK. {refused}{'' if 'deadline' in refused else ' after every fix round'}, so this release is the harness's own app: it hands every "
                  "case to a person and moves no money. No rule is applied automatically.")
         print(f"[{order['order_id']}] {notes}", flush=True)
         return sha, notes
@@ -325,7 +392,7 @@ class Factory:
             return                                           # the safe fallback decides nothing: no planted bug to catch
         async def go():
             try:
-                rep = await gate.mutation_report(order["product_id"], version, repo.home / "versions" / version, self._tools(mold), self._guard(mold), models.model("intake"))
+                rep = await gate.mutation_report(order["product_id"], version, repo.home / "versions" / version, self._tools(mold), self._guard(mold), models.model("intake"), wrap=gate.wrapped_world(mold))
                 print(f"[{order['order_id']}] planted bugs caught: {rep['caught']}/{rep['mutants']}", flush=True)
             except Exception:
                 traceback.print_exc()
@@ -359,7 +426,7 @@ class Factory:
             sha, notes = await self._build(order, models, repo, mold, version, resume=resumed)
             release = await self._release(order, models, repo, mold, version, sha, notes)
         sha = release["commit_sha"]
-        await world.call("mark_build_complete", {"order_id": order["order_id"], "release": release})
+        await world.call("mark_build_complete", {"order_id": order["order_id"], "release": public_release(release, order["product_id"])})
         self.set(order, "live", "", f"{version} live at {sha[:8]}")
         self._mutation_later(order, models, repo, mold, version)
         await world.close()
@@ -376,35 +443,114 @@ class Factory:
         if stages.is_fallback(current):                      # the live version is the safe fallback: build the whole app again
             current = ""
         release = self._released(order)
+        if release and release.get("interim"):               # after a restart: the interim release is live and reported
+            self.set(order, "live", "", f"{release['version']} live at {release['commit_sha'][:8]} (interim safe release); "
+                                        "the rebuild under the new rules stopped at a restart")
+            await world.close()
+            return
+        interim = None
         if release:                                          # after a restart: released already, only the report is left
             version, sha, mold = release["version"], release["commit_sha"], repo.mold()
         else:
             mold = repo.mold()
             resumed = str(mold.get("version")) != str(old.get("version")) and bool(repo.committed(f"mold({mold.get('version')}): change order"))
-            if resumed:                                      # after a restart: the amended mold is committed
-                version = str(mold.get("version"))
-                self.set(order, "building", "", f"change -> {version}, resumed after a restart from the committed mold")
-            else:
-                version = f"v{int(str(old.get('version', 'v1')).lstrip('v') or 1) + 1}"
-                self.set(order, "discovering", "analyse_change", f"change -> {version}")
-                with self._stage(order, models, "analyse_change") as sr:
-                    qa = self._asked(order)
-                    left = int(self.cfg["limits"].get("change_questions", 4)) - len(qa)
-                    if left > 0:
-                        found = await stages.interview(models, self.store, order, sr, world, max_questions=left + len(qa), max_rounds=1,
-                                                       topic="CURRENT RULES:\n" + stages.dump(old.get("rules")), prior=qa)
-                        qa = found["qa"]
-                    mold = await stages.amend_mold(models, order, sr, old, qa, version)
-                    repo.write("mold.yaml", stages.dump(mold))
-                    n = repo.issue(f"Change order {order['order_id']}: mold {version}", order["request_text"])
-                    sr.commit_sha = repo.commit(f"mold({version}): change order", [n], sr.id, order["run_id"])
-            sha, notes = await self._build(order, models, repo, mold, version, current=current, change=order["request_text"],
-                                           prev=(str(old.get("version", "v1")), old), resume=resumed)
-            await self._release(order, models, repo, mold, version, sha, notes)
-        await world.call("report_change_live", {"order_id": order["order_id"], "version": version, "commit_sha": sha})
+            if not resumed and self.cfg["limits"].get("change_interim_fallback", True):
+                interim = await self._interim(order, models, world, repo, old)
+            try:
+                if resumed:                                  # after a restart: the amended mold is committed
+                    version = str(mold.get("version"))
+                    self.set(order, "building", "", f"change -> {version}, resumed after a restart from the committed mold")
+                else:
+                    version = self._next_version(order["product_id"])
+                    self.set(order, "discovering", "analyse_change", f"change -> {version}")
+                    with self._stage(order, models, "analyse_change") as sr:
+                        qa = self._asked(order)
+                        left = int(self.cfg["limits"].get("change_questions", 4)) - len(qa)
+                        if left > 0:
+                            found = await stages.interview(models, self.store, order, sr, world, max_questions=left + len(qa), max_rounds=1,
+                                                           topic="CURRENT RULES:\n" + stages.dump(old.get("rules")), prior=qa)
+                            qa = found["qa"]
+                        mold = await stages.amend_mold(models, order, sr, old, qa, version)
+                        repo.write("mold.yaml", stages.dump(mold))
+                        n = repo.issue(f"Change order {order['order_id']}: mold {version}", order["request_text"])
+                        sr.commit_sha = repo.commit(f"mold({version}): change order", [n], sr.id, order["run_id"])
+                sha, notes = await self._build(order, models, repo, mold, version, current=current, change=order["request_text"],
+                                               prev=(str(old.get("version", "v1")), old), resume=resumed)
+                await self._release(order, models, repo, mold, version, sha, notes)
+            except Exception as e:
+                if not interim:
+                    raise
+                traceback.print_exc()                        # the interim release stays live and reported
+                self.set(order, "live", "", f"{interim} stays live (interim safe release); the app under the new rules was "
+                                            f"not released: {type(e).__name__}: {e}")
+                await world.close()
+                return
+        await world.call("report_change_live", {"order_id": order["order_id"], "version": semver(version), "commit_sha": sha})
         self.set(order, "live", "", f"{version} live at {sha[:8]}")
         self._mutation_later(order, models, repo, mold, version)
         await world.close()
+
+    async def _interim(self, order: dict, models: Models, world, repo: Repo, old: dict) -> str | None:
+        """A change order's first answer, within a minute: the safe fallback as the next version, reported live, so no
+        new case after the change is decided under the rules it replaces. The app under the new rules is then built as
+        the version after it. Returns the interim version, or None when there is none (no way to hand a case to a
+        person, or its release failed): then the change goes live only when its app passes the gate."""
+        version = self._next_version(order["product_id"])
+        try:
+            sha, notes = await self._fallback(order, repo, old, version, self._tools(old), self._guard(old), "", interim=True)
+            await self._release(order, models, repo, old, version, sha, notes)
+        except Exception as e:
+            print(f"[{order['order_id']}] no interim release: {type(e).__name__}: {e}", flush=True)
+            return None
+        try:
+            await world.call("report_change_live", {"order_id": order["order_id"], "version": semver(version), "commit_sha": sha})
+        except Exception as e:                               # still live; the rebuild's release reports again
+            print(f"[{order['order_id']}] report_change_live for the interim {version} failed: {type(e).__name__}: {e}", flush=True)
+        self.store.update("orders", "order_id", order["order_id"], release={**(self._released(order) or {}), "interim": True})
+        self.set(order, "live", "", f"{version} live at {sha[:8]}: interim safe release; building the app under the new rules")
+        return version
+
+    def _next_version(self, product_id: str) -> str:
+        """The version after every one released for this product (an interim release takes a number too)."""
+        nums = [int(str(r["version"])[1:]) for r in self.store.q("SELECT version FROM releases WHERE product_id=?", product_id)
+                if str(r["version"])[:1] == "v" and str(r["version"])[1:].isdigit()]
+        return f"v{max(nums or [1]) + 1}"
+
+
+def broke_note(better: dict, worse: dict) -> str:
+    """What an undone fix broke: the app's answers on checks the better version passed and the worse one failed, most
+    common first, so the next fix does not make the same change again."""
+    was_ok = {r["id"] for r in better.get("results", []) if r["passed"]}
+    seen: dict[str, int] = {}
+    for r in worse.get("results", []):
+        if r["id"] in was_ok and not r["passed"]:
+            for a in r.get("answers") or []:
+                seen[a[:300]] = seen.get(a[:300], 0) + 1
+    if not seen:
+        return ""
+    top = sorted(seen.items(), key=lambda kv: -kv[1])[:3]
+    return ("What the undone change did on checks that passed before it (do not make that change again; if a rule "
+            "seems to need it, the checks' worlds do not support it):\n" + "\n".join(f"  - {n}x {a}" for a, n in top) + "\n")
+
+
+def semver(version: str) -> str:
+    """The version as Sim Hours writes it: v1 -> 1.0.0, v2 (the first change) -> 1.1.0. Others pass unchanged."""
+    v = str(version or "")
+    return f"1.{int(v[1:]) - 1}.0" if v[:1] == "v" and v[1:].isdigit() and int(v[1:]) >= 1 else v
+
+
+def public_release(release: dict, product_id: str) -> dict:
+    """The release as mark_build_complete takes it. The product id is set explicitly, so deliveries and change orders
+    name ours. webhook_url (where the world posts approval.decided and refund.settled) is given when the front door
+    has a public address (HARNESS_PUBLIC_URL); a repository that is not on https is left out (it lives locally)."""
+    out = {"product_id": product_id, "version": semver(release["version"]), "commit_sha": release["commit_sha"],
+           "notes": str(release.get("notes") or "")[:2000]}
+    if str(release.get("repo_url") or "").startswith("https://"):
+        out["repo_url"] = release["repo_url"]
+    base = os.environ.get("HARNESS_PUBLIC_URL", "").rstrip("/")
+    if base.startswith("https://"):
+        out["webhook_url"] = f"{base}/hooks/{product_id}"
+    return out
 
 
 def carry_checks(old_checks: list[dict], old_mold: dict, mold: dict) -> tuple[list[dict], list[str]]:

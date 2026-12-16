@@ -24,6 +24,9 @@ async def run_once(body: dict) -> dict:
     fn = find_handler(ctx.kind)
     if fn is None:
         return {"status": "rejected", "summary": f"no handler for kind {ctx.kind}", "usage": ctx.usage}
+    if ctx.kind == "approval.decided" and ctx.payload.get("approval_id"):
+        for k, v in ctx.approval_case(str(ctx.payload["approval_id"])).items():
+            ctx.payload.setdefault(k, v)               # the case that asked, when the decision names only the approval
     if ctx.kind == "approval.decided" and ctx.payload.get("approval_id") and ctx.payload.get("decision"):
         # the decision on record before the handler runs: the money guard reads it, and an app that never records
         # it itself still pays after an approval (a duplicate event under a new request id still reads as one)

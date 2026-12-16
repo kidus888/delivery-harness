@@ -7,6 +7,7 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
 COPY config ./config
 COPY harness ./harness
-ENV PATH="/harness/.venv/bin:$PATH" HARNESS_ROOT=/harness PYTHONUNBUFFERED=1
+ENV PATH="/harness/.venv/bin:$PATH" HARNESS_ROOT=/harness PYTHONUNBUFFERED=1 \
+    HARNESS_REPO_URL=https://github.com/kidus888/delivery-harness
 # SIMHOURS_WORKDIR, SIMHOURS_GIT_REMOTE, SIMHOURS_MODEL_*_BASE_URL, SIMHOURS_MODEL_API_KEY and SIMHOURS_BUDGET_USD are read at start.
 ENTRYPOINT ["python", "-m", "harness.frontdoor"]

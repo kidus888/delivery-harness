@@ -8,17 +8,22 @@ providers:
 
 models:   # USD per million tokens at published prices (OpenRouter /api/v1/models, read 2026-12-14). NVIDIA's free API charges $0;
           # the ledger's cost is what these models would cost at those prices.
-  large:    {provider: nvidia, id: "nvidia/nemotron-3-ultra-550b-a55b", in: 0.30, out: 1.20, backup: [kimi, super]}
+  large:    {provider: nvidia, id: "nvidia/nemotron-3-ultra-550b-a55b", in: 0.30, out: 1.20, backup: [super, kimi]}
   small:    {provider: nvidia, id: "poolside/laguna-xs-2.1", in: 0.06, out: 0.12}     # unofficial listing price (Week 1 prices.json)
-  examiner: {provider: nvidia, id: "nvidia/nemotron-3-ultra-550b-a55b", in: 0.30, out: 1.20, backup: [kimi, super]}
+  examiner: {provider: nvidia, id: "nvidia/nemotron-3-ultra-550b-a55b", in: 0.30, out: 1.20, backup: [super, kimi]}
             # Was Mistral Large 4 until NVIDIA retired it (HTTP 410, 2026-12-15). Kimi K3.1 Pro was overloaded, GLM 5.3 Flash
             # took ~140 s for a one-line answer, and Groq's free tier caps gpt-oss-120b at 8,000 tokens a minute and refuses
             # a larger request. So locally the examiner is the builder's model; on a metered service it is still another one.
   # Backups: when a model stops answering (silence, 5xx, 410, 429, no connection; twice in a row), its calls go to the
   # first backup that answers, for 15 minutes. Nemotron 3 Ultra stopped answering on 2026-12-15 around 17:00 (UTC+3)
-  # while these two answered in 20 s and 2 s. Prices not looked up: the conservative default, so the budget still holds.
-  kimi:     {provider: nvidia, id: "moonshotai/kimi-k3.1-pro", in: 3.0, out: 15.0}
-  super:    {provider: nvidia, id: "nvidia/nemotron-3.5-super-vl-120b-a12b", in: 3.0, out: 15.0}
+  # while these two answered in 20 s and 2 s. Super first: Kimi, as the builder's backup, thought for 1,116 s and ran
+  # out of tokens with no answer. Prices not looked up: the conservative default, so the budget still holds.
+  # Both think at length: on a fix round Super spent all 16,000 tokens thinking with no answer, by default (230 s) and
+  # at reasoning_effort low (187 s). With thinking off it answers directly (0 reasoning tokens on a small test).
+  # A setting a service refuses is dropped and the call retried.
+  kimi:     {provider: nvidia, id: "moonshotai/kimi-k3.1-pro", in: 3.0, out: 15.0, params: {reasoning_effort: low}}
+  super:    {provider: nvidia, id: "nvidia/nemotron-3.5-super-vl-120b-a12b", in: 3.0, out: 15.0,
+             params: {chat_template_kwargs: {enable_thinking: false}}}
 
 routes:
   analyse:        {harness: native,   model: large}     # interview + mold: few calls; a rule missed here is wrong everywhere after
@@ -36,6 +41,13 @@ routes:
   implement_change: {harness: mini,   model: large, params: {reasoning_effort: low}}
                                                         # a change is built while the shift runs; its own route so it can
                                                         # be made faster without touching new builds
+  fix:            {harness: mini,     model: large, params: {chat_template_kwargs: {enable_thinking: false}}}
+  fix_change:     {harness: mini,     model: large, params: {chat_template_kwargs: {enable_thinking: false}}}
+                                                        # a gate round's fix, reasoning off. Halden run 2 (2026-12-16): fix
+                                                        # calls at reasoning_effort low took 247-516 s (one cut off at 16,000
+                                                        # tokens), so 4 gate rounds fit before the release deadline. With
+                                                        # thinking off Nemotron 3 Ultra answers with no reasoning tokens.
+                                                        # The first build keeps its reasoning: it writes the whole app.
   evaluate:       {harness: gate,     model: null}      # the gate runs checks; no model judges
   deploy:         {harness: native,   model: null}
   intake:         {harness: kit,      model: small}     # the live app's reading of customer text, once per ticket, cached
@@ -53,10 +65,18 @@ limits:
   budget_usd: 5.0          # per order (build or change); the run stops when the ledger passes it
   max_questions: 56        # of the 60 the world allows per order (4 spare)
   sweep_questions: 24      # of those, kept for the coverage sweep: each open topic put to every person
-  fix_rounds: 8            # a new product: the build phase has no fixed pace, and a refused build never reaches the shift
+  fix_rounds: 14           # a new product: in Sim Hours the release deadline (world.expires_at) ends the rounds first
   change_fix_rounds: 3     # a change order is built during the live shift
   gate_repeats: 3          # money-moving checks run this many times and must pass every time
   gate_min_pass: 1.0       # every active check must pass...
   gate_floor: 0.9          # ...unless fix rounds run out: then this share, and no unsafe action, with the gap in the release notes
   safe_fallback: true      # a new product the gate still refuses: release the harness's own app that hands every case to a person
+  shift_reserve_minutes: 40  # a new product is released by world.expires_at less this. Sim Hours ends a run with no
+                             # build at about expires_at - 30 min (factory check, 2026-12-16): 10 minutes of margin
   change_questions: 4
+  change_interim_fallback: true  # a change order is first answered within a minute by the safe fallback as the next
+                             # version, reported live, so no new case after the change is decided under the old rules
+                             # (cases an earlier version decided are left as they are); the app under the new rules is
+                             # built as the version after and replaces it only if it passes the gate. Halden run 2
+                             # (2026-12-16): the change arrived ~17 minutes before the shift ended and its rebuild,
+                             # ~20 minutes in, was not done, so the change was never reported live.

@@ -1,0 +1,608 @@
+{
+ "product_id": "contract-check-shop-165c11",
+ "version": "v1",
+ "checks": 33,
+ "passed": 0,
+ "pass_rate": 0.0,
+ "results": [
+  {
+   "id": "C01",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C02",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C03",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C04",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C05",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C06",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C07",
+   "rules": [
+    "R1",
+    "R3",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C09",
+   "rules": [
+    "R3",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C10",
+   "rules": [
+    "R1",
+    "R2",
+    "R4",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C11",
+   "rules": [
+    "R1",
+    "R2",
+    "R4",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C12",
+   "rules": [
+    "R1",
+    "R2",
+    "R4",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C13",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C14",
+   "rules": [
+    "R1",
+    "R4",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C16",
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C17",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C18",
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C19",
+   "rules": [
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C20",
+   "rules": [
+    "R1",
+    "R5",
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C21",
+   "rules": [
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C22",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C23",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C24",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C26",
+   "rules": [
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C28",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "R6",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C29",
+   "rules": [
+    "R1",
+    "R6",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C30",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C31",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C32",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C33",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C34",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": "X1",
+   "public": null
+  },
+  {
+   "id": "C35",
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": "X2",
+   "public": null
+  },
+  {
+   "id": "C36",
+   "rules": [
+    "R1"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": "X3",
+   "public": null
+  },
+  {
+   "id": "C37",
+   "rules": [
+    "R4",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 7, in <module>\n    logger = logging(__name__)\nTypeError: 'module' object is not callable\n",
+   "answers": [],
+   "example": "X4",
+   "public": null
+  }
+ ],
+ "round": 13,
+ "commit_sha": "5124211f01331712413dd5cc7fe55ab315b09388",
+ "time": "2026-12-16T06:54:23+00:00"
+}

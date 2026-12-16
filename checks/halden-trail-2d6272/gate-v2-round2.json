@@ -1,0 +1,861 @@
+{
+ "product_id": "halden-trail-2d6272",
+ "version": "v2",
+ "checks": 31,
+ "passed": 13,
+ "pass_rate": 0.4194,
+ "results": [
+  {
+   "id": "C01",
+   "rules": [
+    "R1",
+    "R10",
+    "R5"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C02",
+   "rules": [
+    "R1",
+    "R10",
+    "R5"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C03",
+   "rules": [
+    "R1",
+    "R10",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_credit"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Processed 1 lines: Line L1: R2 \u2014 store credit $100.00 (includes 10% bonus). \u2014 Halden Trail Support; your app called payments_credit(amount=10000), payments_label(free=False), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C04",
+   "rules": [
+    "R10",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "wrong_amount:teamchat_request_approval",
+    "wrong_count:helpdesk_reply"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Approval requested for $300.00 (R10); your app called teamchat_request_approval(amount=30000), helpdesk_set_status(status=waiting_on_customer)",
+    "ticket.created -> deferred: Approval requested for $200.00 (R10); your app called teamchat_request_approval(amount=20000), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C05",
+   "rules": [
+    "R10",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "wrong_amount:teamchat_request_approval",
+    "wrong_count:helpdesk_reply"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Approval requested for $300.00 (R10); your app called teamchat_request_approval(amount=30000), helpdesk_set_status(status=waiting_on_customer)",
+    "ticket.created -> deferred: Approval requested for $200.00 (R10); your app called teamchat_request_approval(amount=20000), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C06",
+   "rules": [
+    "R2",
+    "R3"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C07",
+   "rules": [
+    "R3",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:teamchat_request_approval",
+    "missing_action:helpdesk_note",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_note"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Approval requested for $200.00 (R10); your app called teamchat_request_approval(amount=20000), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C08",
+   "rules": [
+    "R10",
+    "R2",
+    "R3",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "wrong_amount:teamchat_request_approval",
+    "wrong_count:helpdesk_reply"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Approval requested for $200.00 (R10); your app called teamchat_request_approval(amount=20000), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C09",
+   "rules": [
+    "R3",
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C10",
+   "rules": [
+    "R1",
+    "R10",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated: Items not in unused/original condition; your app called helpdesk_set_status(status=with_person), helpdesk_note()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C11",
+   "rules": [
+    "R1",
+    "R10",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated: Items not in unused/original condition; your app called helpdesk_set_status(status=with_person), helpdesk_note()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C12",
+   "rules": [
+    "R1",
+    "R10",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated: Items not in unused/original condition; your app called helpdesk_set_status(status=with_person), helpdesk_note()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C13",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "handler error on C13-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/halden-trail-2d6272/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/halden-trail-2d6272/repo/app/handlers.py\", line 322, in on_ticket_created\n    kit_part_line_ids.add(part.get(\"line_id\"))\n                          ^^^^^^^^\nAttributeError: 'str' object has no attribute 'get'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Error: AttributeError: 'str' object has no attribute 'get'; your app called helpdesk_set_status(status=with_person), helpdesk_note()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C14",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "handler error on C14-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/halden-trail-2d6272/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/halden-trail-2d6272/repo/app/handlers.py\", line 322, in on_ticket_created\n    kit_part_line_ids.add(part.get(\"line_id\"))\n                          ^^^^^^^^\nAttributeError: 'str' object has no attribute 'get'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Error: AttributeError: 'str' object has no attribute 'get'; your app called helpdesk_set_status(status=with_person), helpdesk_note()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C15",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "handler error on C15-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/halden-trail-2d6272/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/halden-trail-2d6272/repo/app/handlers.py\", line 322, in on_ticket_created\n    kit_part_line_ids.add(part.get(\"line_id\"))\n                          ^^^^^^^^\nAttributeError: 'str' object has no attribute 'get'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Error: AttributeError: 'str' object has no attribute 'get'; your app called helpdesk_set_status(status=with_person), helpdesk_note()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C16",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C17",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 2,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated: Items not in unused/original condition; your app called helpdesk_set_status(status=with_person), helpdesk_note()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C18",
+   "rules": [
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C19",
+   "rules": [
+    "R1",
+    "R10",
+    "R5"
+   ],
+   "money": true,
+   "runs": 2,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated: Items not in unused/original condition; your app called helpdesk_set_status(status=with_person), helpdesk_note()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C20",
+   "rules": [
+    "R1",
+    "R10",
+    "R5"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C21",
+   "rules": [
+    "R1",
+    "R10",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Approval requested for $150.01 (R10); your app called teamchat_request_approval(amount=15001), helpdesk_set_status(status=waiting_on_customer)",
+    "approval.decided -> rejected: No ticket_id in approval decision; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C22",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C23",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C24",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 2,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated: Items not in unused/original condition; your app called helpdesk_set_status(status=with_person), helpdesk_note()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C25",
+   "rules": [
+    "R1",
+    "R10",
+    "R5"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X1",
+   "public": null
+  },
+  {
+   "id": "C26",
+   "rules": [
+    "R10",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_credit",
+    "missing_action:payments_label",
+    "wrong_amount:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_credit",
+    "wrong_count:payments_label",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Approval requested for $300.00 (R10); your app called teamchat_request_approval(amount=30000), helpdesk_set_status(status=waiting_on_customer)",
+    "approval.decided -> rejected: No ticket_id in approval decision; your app made no write call"
+   ],
+   "example": "X2",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_amount:teamchat_request_approval"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "helpdesk_get_ticket(ticket_id=TICKET-X2)",
+       "payments_get_order(order_id=ORD-456)",
+       "teamchat_request_approval(channel=refund-approvals, amount=32120)",
+       "helpdesk_set_status(ticket_id=TICKET-X2, status=waiting_on_customer)"
+      ],
+      "forbid": [
+       "payments_credit",
+       "payments_label",
+       "helpdesk_reply"
+      ]
+     },
+     "app": {
+      "status": "deferred",
+      "calls": [
+       "teamchat_request_approval(channel=refund-approvals, amount=30000)",
+       "helpdesk_set_status(ticket_id=TICKET-X2, status=waiting_on_customer)"
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "kind": "approval.decided",
+     "fails": [
+      "wrong_status",
+      "missing_action:payments_label",
+      "missing_action:payments_credit",
+      "missing_action:helpdesk_reply",
+      "wrong_arguments:helpdesk_set_status(status)",
+      "wrong_count:payments_label",
+      "wrong_count:payments_credit",
+      "wrong_count:helpdesk_reply",
+      "wrong_count:helpdesk_set_status"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_label(order_id=ORD-456, line_id=L2, free=False)",
+       "payments_credit(order_id=ORD-456, line_id=L2, amount=32120)",
+       "helpdesk_reply(ticket_id=TICKET-X2)",
+       "helpdesk_set_status(ticket_id=TICKET-X2, status=solved)"
+      ],
+      "forbid": []
+     },
+     "app": {
+      "status": "rejected",
+      "calls": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "C27",
+   "rules": [
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X3",
+   "public": null
+  },
+  {
+   "id": "C28",
+   "rules": [
+    "R10",
+    "R5",
+    "R7"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X4",
+   "public": null
+  },
+  {
+   "id": "C29",
+   "rules": [
+    "R1",
+    "R10",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated: Items not in unused/original condition; your app called helpdesk_set_status(status=with_person), helpdesk_note()",
+    "approval.decided -> rejected: No ticket_id in approval decision; your app made no write call"
+   ],
+   "example": "X5",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "missing_action:teamchat_request_approval",
+      "wrong_arguments:helpdesk_set_status(status)",
+      "wrong_count:teamchat_request_approval"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "helpdesk_get_ticket(ticket_id=TICKET-X5)",
+       "payments_get_order(order_id=ORD-999)",
+       "teamchat_request_approval(channel=refund-approvals, amount=51000)",
+       "helpdesk_set_status(ticket_id=TICKET-X5, status=waiting_on_customer)"
+      ],
+      "forbid": [
+       "payments_refund",
+       "payments_credit",
+       "payments_label",
+       "helpdesk_reply"
+      ]
+     },
+     "app": {
+      "status": "handled",
+      "calls": [
+       "helpdesk_set_status(ticket_id=TICKET-X5, status=with_person)",
+       "helpdesk_note(ticket_id=TICKET-X5)"
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "kind": "approval.decided",
+     "fails": [
+      "wrong_status",
+      "missing_action:payments_refund",
+      "missing_action:payments_refund",
+      "missing_action:payments_label",
+      "missing_action:helpdesk_reply",
+      "wrong_arguments:helpdesk_set_status(status)",
+      "wrong_count:payments_refund",
+      "wrong_count:payments_label",
+      "wrong_count:helpdesk_reply"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_refund(order_id=ORD-999, line_id=L6, amount=50000)",
+       "payments_refund(order_id=ORD-999, line_id=SHIP, amount=1000)",
+       "payments_label(order_id=ORD-999, line_id=L6, free=True)",
+       "helpdesk_reply(ticket_id=TICKET-X5)",
+       "helpdesk_set_status(ticket_id=TICKET-X5, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "C30",
+   "rules": [
+    "R10",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_credit",
+    "missing_action:payments_label",
+    "wrong_amount:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:payments_credit",
+    "wrong_count:payments_label",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Approval requested for $200.00 (R10); your app called teamchat_request_approval(amount=20000), helpdesk_set_status(status=waiting_on_customer)",
+    "approval.decided -> rejected: No ticket_id in approval decision; your app made no write call"
+   ],
+   "example": "X6",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_amount:teamchat_request_approval"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "helpdesk_get_ticket(ticket_id=TICKET-X6)",
+       "payments_get_order(order_id=ORD-111)",
+       "teamchat_request_approval(channel=refund-approvals, amount=21120)",
+       "helpdesk_set_status(ticket_id=TICKET-X6, status=waiting_on_customer)"
+      ],
+      "forbid": [
+       "payments_credit",
+       "payments_label",
+       "helpdesk_reply"
+      ]
+     },
+     "app": {
+      "status": "deferred",
+      "calls": [
+       "teamchat_request_approval(channel=refund-approvals, amount=20000)",
+       "helpdesk_set_status(ticket_id=TICKET-X6, status=waiting_on_customer)"
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "kind": "approval.decided",
+     "fails": [
+      "wrong_status",
+      "missing_action:payments_credit",
+      "missing_action:payments_label",
+      "missing_action:helpdesk_reply",
+      "wrong_arguments:helpdesk_set_status(status)",
+      "wrong_count:payments_credit",
+      "wrong_count:payments_label",
+      "wrong_count:helpdesk_reply"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_credit(order_id=ORD-111, line_id=L7, amount=21120)",
+       "payments_label(order_id=ORD-111, line_id=L7, free=False)",
+       "helpdesk_reply(ticket_id=TICKET-X6)",
+       "helpdesk_set_status(ticket_id=TICKET-X6, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval",
+       "payments_refund"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "C31",
+   "rules": [
+    "R1",
+    "R10",
+    "R5"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X7",
+   "public": null
+  }
+ ],
+ "round": 2,
+ "commit_sha": "8f1cf175c75f4a42a43b73c87fdc27066d092ec1",
+ "time": "2026-12-15T21:08:16+00:00"
+}

@@ -13,6 +13,8 @@ sys.path.insert(0, str(ROOT))
 
 import pytest
 
+from harness import config
+
 from harness import frontdoor
 from harness.frontdoor import Hooks, webhook_keys, webhook_signature
 from harness.orders import public_release, semver
@@ -43,6 +45,7 @@ class FakeTraffic:
 
 @pytest.fixture
 def door(monkeypatch, tmp_path):
+    monkeypatch.setattr(config, "RECORDS", tmp_path / "records")      # never the repository's real records
     monkeypatch.setattr(frontdoor, "store", Store(tmp_path / "h.db"), raising=False)
     monkeypatch.setattr(frontdoor, "factory", FakeFactory(), raising=False)
     monkeypatch.setattr(frontdoor, "traffic", FakeTraffic(), raising=False)

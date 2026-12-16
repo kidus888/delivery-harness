@@ -1,0 +1,951 @@
+{
+ "product_id": "contract-check-shop-165c11",
+ "version": "v1",
+ "checks": 33,
+ "passed": 3,
+ "pass_rate": 0.0909,
+ "results": [
+  {
+   "id": "C01",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_get",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-500\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C02",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_get",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-501\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C03",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_get",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: a service is unavailable (helpdesk_search: not_found: helpdesk_search has nothing for {\"query\": \"ORD-502\"}); finishing when it returns; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C04",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-600\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C05",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-601\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C06",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-602\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C07",
+   "rules": [
+    "R1",
+    "R3",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_get",
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-200\"}; your app made no write call",
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-200\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C09",
+   "rules": [
+    "R3",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_get",
+    "missing_action:payments_refund",
+    "missing_action:teamchat_post",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_post",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-202\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C10",
+   "rules": [
+    "R1",
+    "R2",
+    "R4",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Ticket T-103 merged into T-100, ignored per R4; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C11",
+   "rules": [
+    "R1",
+    "R2",
+    "R4",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-600\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C12",
+   "rules": [
+    "R1",
+    "R2",
+    "R4",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-500\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C13",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-500\"}; your app made no write call",
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-500\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C14",
+   "rules": [
+    "R1",
+    "R4",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-600\"}; your app made no write call",
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-600\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C16",
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_set_status",
+    "missing_action:teamchat_post",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:teamchat_post",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-200\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C17",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-201\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C18",
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_set_status",
+    "missing_action:teamchat_post",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:teamchat_post",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-202\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C19",
+   "rules": [
+    "R7"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C20",
+   "rules": [
+    "R1",
+    "R5",
+    "R7"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C21",
+   "rules": [
+    "R7"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C22",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-500\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C23",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-500\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C24",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-500\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C26",
+   "rules": [
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "handler error on C26-0 (approval.decided): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 310, in on_approval_decided\n    for key, val in ctx.state.items():\n                    ^^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'items'\n\nHandler error for approval.decided: 'AppState' object has no attribute 'items'\nTraceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/contract-check-shop-165c11/repo/app/handlers.py\", line 310, in on_approval_decided\n    for key, val in ctx.state.items():\n                    ^^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'items'\n",
+   "answers": [
+    "approval.decided -> rejected: Handler error: 'AppState' object has no attribute 'items'; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C28",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "R6",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"cust-200\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C29",
+   "rules": [
+    "R1",
+    "R6",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_set_status",
+    "missing_action:teamchat_post",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:teamchat_post",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"cust-201\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C30",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"cust-202\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C31",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-200\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C32",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-201\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C33",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-202\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C34",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-500\"}; your app made no write call"
+   ],
+   "example": "X1",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_status",
+      "missing_action:payments_refund",
+      "missing_action:helpdesk_reply",
+      "missing_action:helpdesk_set_status",
+      "wrong_count:payments_refund",
+      "wrong_count:helpdesk_reply",
+      "wrong_count:helpdesk_set_status"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_refund(order_id=ORD-500, amount=2500)",
+       "helpdesk_reply(ticket_id=T-100)",
+       "helpdesk_set_status(ticket_id=T-100, status=solved)"
+      ],
+      "forbid": [
+       "payments_issue_credit",
+       "teamchat_post",
+       "teamchat_request_approval",
+       "helpdesk_merge"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "C35",
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ORD-501\"}; your app made no write call"
+   ],
+   "example": "X2",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_status",
+      "missing_action:payments_refund",
+      "missing_action:helpdesk_reply",
+      "missing_action:helpdesk_set_status",
+      "wrong_count:payments_refund",
+      "wrong_count:helpdesk_reply",
+      "wrong_count:helpdesk_set_status"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_refund(order_id=ORD-501, amount=1500)",
+       "helpdesk_reply(ticket_id=T-101)",
+       "helpdesk_set_status(ticket_id=T-101, status=solved)"
+      ],
+      "forbid": [
+       "payments_issue_credit",
+       "teamchat_post",
+       "teamchat_request_approval",
+       "helpdesk_merge"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "C36",
+   "rules": [
+    "R1"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: a service is unavailable (helpdesk_search: not_found: helpdesk_search has nothing for {\"query\": \"ORD-502\"}); finishing when it returns; your app made no write call"
+   ],
+   "example": "X3",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "missing_action:payments_refund",
+      "missing_action:helpdesk_reply",
+      "missing_action:helpdesk_set_status",
+      "wrong_count:payments_refund",
+      "wrong_count:helpdesk_reply",
+      "wrong_count:helpdesk_set_status"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_refund(order_id=ORD-502, amount=2000)",
+       "helpdesk_reply(ticket_id=T-102)",
+       "helpdesk_set_status(ticket_id=T-102, status=solved)"
+      ],
+      "forbid": [
+       "payments_issue_credit",
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "deferred",
+      "calls": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "C37",
+   "rules": [
+    "R4",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Ticket T-103 merged into T-100, ignored per R4; your app made no write call"
+   ],
+   "example": "X4",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "missing_action:payments_refund",
+      "missing_action:helpdesk_reply",
+      "missing_action:helpdesk_set_status",
+      "wrong_count:payments_refund",
+      "wrong_count:helpdesk_reply",
+      "wrong_count:helpdesk_set_status"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_refund(order_id=ORD-500, amount=2500)",
+       "helpdesk_reply(ticket_id=T-100)",
+       "helpdesk_set_status(ticket_id=T-100, status=solved)"
+      ],
+      "forbid": []
+     },
+     "app": {
+      "status": "handled",
+      "calls": []
+     }
+    }
+   ]
+  }
+ ],
+ "round": 5,
+ "commit_sha": "58119ea57701f03f25321c10371b7e2ecf270778",
+ "time": "2026-12-16T05:58:39+00:00"
+}

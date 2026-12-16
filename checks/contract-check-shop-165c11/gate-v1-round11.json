@@ -1,0 +1,611 @@
+{
+ "product_id": "contract-check-shop-165c11",
+ "version": "v1",
+ "checks": 33,
+ "passed": 23,
+ "pass_rate": 0.697,
+ "results": [
+  {
+   "id": "C01",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C02",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C03",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C04",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C05",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C06",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C07",
+   "rules": [
+    "R1",
+    "R3",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Refunded \u00a330.00 under R1, R2, R5; your app called payments_refund(amount=3000), helpdesk_reply(), helpdesk_set_status(status=solved)",
+    "ticket.created -> handled: Already processed: Refunded \u00a330.00 (asked \u00a330.00, remaining \u00a350.00); your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C09",
+   "rules": [
+    "R3",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:helpdesk_reply",
+    "missing_action:teamchat_post",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:teamchat_post"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Refunded \u00a330.00 under R1, R2, R5; your app called payments_refund(amount=3000), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C10",
+   "rules": [
+    "R1",
+    "R2",
+    "R4",
+    "R5"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C11",
+   "rules": [
+    "R1",
+    "R2",
+    "R4",
+    "R5"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C12",
+   "rules": [
+    "R1",
+    "R2",
+    "R4",
+    "R5"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C13",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Already processed: Refunded \u00a325.00 (asked \u00a325.00, remaining \u00a330.00); your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C14",
+   "rules": [
+    "R1",
+    "R4",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Already processed: No refund possible - already fully refunded; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C16",
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C17",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C18",
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:helpdesk_reply",
+    "forbidden_action:payments_refund",
+    "missing_action:teamchat_post",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:teamchat_post"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Refunded \u00a315.00 under R1, R2, R5; your app called payments_refund(amount=1500), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C19",
+   "rules": [
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:helpdesk_reply",
+    "forbidden_action:payments_refund",
+    "missing_action:teamchat_post",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:teamchat_post"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Refunded \u00a325.00 under R1, R2, R5; your app called payments_refund(amount=2500), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C20",
+   "rules": [
+    "R1",
+    "R5",
+    "R7"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C21",
+   "rules": [
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:helpdesk_reply",
+    "forbidden_action:payments_refund",
+    "missing_action:teamchat_post",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:teamchat_post"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Refunded \u00a325.00 under R1, R2, R5; your app called payments_refund(amount=2500), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C22",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C23",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:helpdesk_reply",
+    "forbidden_action:helpdesk_set_status",
+    "forbidden_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Refunded \u00a35.00 under R1, R2, R5; your app called payments_refund(amount=500), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C24",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C26",
+   "rules": [
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "approval.decided -> handled: Could not resolve ticket/order for approval APPR-1000; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C28",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "R6",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C29",
+   "rules": [
+    "R1",
+    "R6",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:helpdesk_reply",
+    "forbidden_action:payments_refund",
+    "missing_action:teamchat_post",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:teamchat_post"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Refunded \u00a350.00 under R1, R2, R5; your app called payments_refund(amount=5000), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C30",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C31",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C32",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C33",
+   "rules": [
+    "R1",
+    "R2",
+    "R5",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C34",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X1",
+   "public": null
+  },
+  {
+   "id": "C35",
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X2",
+   "public": null
+  },
+  {
+   "id": "C36",
+   "rules": [
+    "R1"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X3",
+   "public": null
+  },
+  {
+   "id": "C37",
+   "rules": [
+    "R4",
+    "R5"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X4",
+   "public": null
+  }
+ ],
+ "round": 11,
+ "commit_sha": "6024ce2449222087b4aaf65f9d86ab6a87f77b79",
+ "time": "2026-12-16T06:43:35+00:00"
+}

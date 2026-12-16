@@ -64,17 +64,21 @@ def main() -> None:
     total = [["**total**", "", "", len(ledger), sum(r["calls"] for r in ledger), sum(r["tokens_in"] for r in ledger), sum(r["tokens_out"] for r in ledger),
               round(sum(r["cost_usd"] for r in ledger), 4), round(sum(r["seconds"] for r in ledger), 1), sum(1 for r in ledger if r["outcome"].startswith("error"))]]
 
-    # per order (each build and each accepted change)
+    # per order (each build and each accepted change). Sim Hours reuses order ids across runs, so an order is
+    # (order id, run id); the first release of a product is its build, any later one a change.
     first = {}
     for r in releases:
         first.setdefault(r["product_id"], r["version"])
-    released = {r["order_id"]: r for r in releases}
+    released = {(r["order_id"], r["run_id"]): r for r in releases}
     by_order = defaultdict(list)
     for r in ledger:
-        by_order[r["order_id"]].append(r)
-    order_rows = [[oid, rs[0]["product_id"], "change" if oid in released and released[oid]["version"] != first[released[oid]["product_id"]] else "new product",
-                   released[oid]["version"] if oid in released else "not released", len(rs), round(sum(r["cost_usd"] for r in rs), 4), round(sum(r["seconds"] for r in rs), 1)]
-                  for oid, rs in by_order.items()]
+        by_order[(r["order_id"], r["run_id"])].append(r)
+    order_rows = []
+    for (oid, run), rs in by_order.items():
+        rel = released.get((oid, run))
+        kind = "change" if any(r["stage"].endswith("_change") for r in rs) else "new product"
+        order_rows.append([oid, run, rs[0]["product_id"], kind, rel["version"] if rel else "not released", len(rs),
+                           round(sum(r["cost_usd"] for r in rs), 4), round(sum(r["seconds"] for r in rs), 1)])
 
     # per delivery
     m = cfg["models"][cfg["routes"]["intake"]["model"]]
@@ -98,7 +102,7 @@ def main() -> None:
     text = ("Generated from `ledger/`, `deliveries/` and `releases/`. Costs are measured where the provider reports cost and "
             "otherwise computed from reported tokens at the published prices in `config/routes.yaml`.\n\n"
             "### Cost and time per stage\n\n" + table(["stage", "harness", "model", "stage runs", "model calls", "tokens in", "tokens out", "cost USD", "seconds", "errors"], stage_rows + total)
-            + "\n\n### Cost and time per order (each build and each accepted change)\n\n" + table(["order", "product", "kind", "release", "stage runs", "cost USD", "seconds"], order_rows)
+            + "\n\n### Cost and time per order (each build and each accepted change)\n\n" + table(["order", "Sim Hours run", "product", "kind", "release", "stage runs", "cost USD", "stage seconds"], order_rows)
             + "\n\n### Per delivery\n\n" + table(["record", "deliveries", "median s", "p95 s", "max s", "model calls", "tokens in", "tokens out", "model cost per delivery USD", "served by version", "errors"], deliv_rows)
             + "\n\n### Routing changes\n\n" + (table(["date", "change", "reason", "measured effect", "evidence"], [[c["date"], c["change"], c["reason"], c["effect"], c["evidence"]] for c in changes]) if changes else "None yet."))
     splice(ROOT / "RESULTS.md", "Results", text)

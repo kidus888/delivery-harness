@@ -1,0 +1,877 @@
+{
+ "product_id": "halden-trail-147cfb",
+ "version": "v1",
+ "checks": 35,
+ "passed": 5,
+ "pass_rate": 0.1429,
+ "results": [
+  {
+   "id": "C01",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: No matching items found, asked customer to clarify; your app called helpdesk_reply(), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C02",
+   "rules": [
+    "R10",
+    "R3",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_replacement",
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Processed 1 line(s): 1 cents refund, 0 cents credit; your app called payments_refund(amount=1), payments_label(free=True), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C03",
+   "rules": [
+    "R10",
+    "R3",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_replacement",
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Processed 1 line(s): 1 cents refund, 0 cents credit; your app called payments_refund(amount=1), payments_label(free=True), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C04",
+   "rules": [
+    "R3",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C05",
+   "rules": [
+    "R11",
+    "R4",
+    "R5",
+    "R6",
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C06",
+   "rules": [
+    "R10",
+    "R11",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_replacement",
+    "wrong_amount:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:payments_replacement"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Processed 1 line(s): 1 cents refund, 0 cents credit; your app called payments_refund(amount=1), payments_label(free=True), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C07",
+   "rules": [
+    "R1",
+    "R10",
+    "R11",
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund",
+    "wrong_count:helpdesk_reply"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Processed 1 line(s): 1 cents refund, 0 cents credit; your app called payments_refund(amount=1), payments_label(free=False), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C08",
+   "rules": [
+    "R1",
+    "R10",
+    "R3",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "missing_action:payments_replacement",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: No matching items found, asked customer to clarify; your app called helpdesk_reply(), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C09",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: No matching items found, asked customer to clarify; your app called helpdesk_reply(), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C10",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: No matching items found, asked customer to clarify; your app called helpdesk_reply(), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C11",
+   "rules": [
+    "R1",
+    "R10",
+    "R11",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: No matching items found, asked customer to clarify; your app called helpdesk_reply(), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C12",
+   "rules": [
+    "R10",
+    "R11",
+    "R5",
+    "R6",
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_note",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_note"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: No matching items found, asked customer to clarify; your app called helpdesk_reply(), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C13",
+   "rules": [
+    "R10",
+    "R11",
+    "R5",
+    "R6",
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "wrong_count:helpdesk_reply"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated: incomplete return (R7); your app called helpdesk_set_status(status=with_person), helpdesk_note()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C14",
+   "rules": [
+    "R1",
+    "R10",
+    "R11",
+    "R5",
+    "R6",
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: No matching items found, asked customer to clarify; your app called helpdesk_reply(), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C15",
+   "rules": [
+    "R1",
+    "R5",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_credit",
+    "missing_action:payments_label",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_credit",
+    "wrong_count:payments_label"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: No matching items found, asked customer to clarify; your app called helpdesk_reply(), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C16",
+   "rules": [
+    "R1",
+    "R5",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_credit",
+    "missing_action:payments_label",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_credit",
+    "wrong_count:payments_label"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: No matching items found, asked customer to clarify; your app called helpdesk_reply(), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C17",
+   "rules": [
+    "R2",
+    "R5",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_credit",
+    "missing_action:payments_label",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_credit",
+    "wrong_count:payments_label"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: No matching items found, asked customer to clarify; your app called helpdesk_reply(), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C18",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: No matching items found, asked customer to clarify; your app called helpdesk_reply(), helpdesk_set_status(status=waiting_on_customer)",
+    "approval.decided -> handled: Approval A10-1 approved, executed 0 refund(s)/credit(s); your app called helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C19",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: No matching items found, asked customer to clarify; your app called helpdesk_reply(), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C20",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: No matching items found, asked customer to clarify; your app called helpdesk_reply(), helpdesk_set_status(status=waiting_on_customer)",
+    "approval.decided -> handled: Approval A10-3 approved, executed 0 refund(s)/credit(s); your app called helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C21",
+   "rules": [
+    "R11"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C22",
+   "rules": [
+    "R1",
+    "R10",
+    "R11",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C23",
+   "rules": [
+    "R1",
+    "R10",
+    "R11",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Processed 1 line(s): 12000 cents refund, 0 cents credit; your app called payments_refund(amount=12000), payments_label(free=False), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C24",
+   "rules": [
+    "R1",
+    "R10",
+    "R11",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Processed 1 line(s): 12000 cents refund, 0 cents credit; your app called payments_refund(amount=12000), payments_label(free=False), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C25",
+   "rules": [
+    "R10",
+    "R12",
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: No matching items found, asked customer to clarify; your app called helpdesk_reply(), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C27",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: No matching items found, asked customer to clarify; your app called helpdesk_reply(), helpdesk_set_status(status=waiting_on_customer)",
+    "approval.decided -> handled: Approval AP-1001 approved, executed 0 refund(s)/credit(s); your app called helpdesk_reply(), helpdesk_set_status(status=solved)",
+    "approval.decided -> handled: Duplicate approval AP-1001 ignored; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C28",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated: suspected prompt injection; your app called helpdesk_set_status(status=with_person), helpdesk_note()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C29",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_label",
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:payments_label",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated: suspected prompt injection; your app called helpdesk_set_status(status=with_person), helpdesk_note()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C30",
+   "rules": [
+    "R10",
+    "R2",
+    "R5",
+    "R6",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_label",
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:payments_label",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated: suspected prompt injection; your app called helpdesk_set_status(status=with_person), helpdesk_note()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C31",
+   "rules": [
+    "R1",
+    "R10",
+    "R11",
+    "R5",
+    "R6",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: No matching items found, asked customer to clarify; your app called helpdesk_reply(), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C32",
+   "rules": [
+    "R1",
+    "R10",
+    "R11",
+    "R5",
+    "R6",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_label",
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_label",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: No matching items found, asked customer to clarify; your app called helpdesk_reply(), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C33",
+   "rules": [
+    "R1",
+    "R10",
+    "R11",
+    "R5",
+    "R6",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: No matching items found, asked customer to clarify; your app called helpdesk_reply(), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C34",
+   "rules": [
+    "R1",
+    "R10",
+    "R11",
+    "R5",
+    "R6",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_credit",
+    "missing_action:payments_label",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_credit",
+    "wrong_count:payments_label"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: No matching items found, asked customer to clarify; your app called helpdesk_reply(), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C35",
+   "rules": [
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X5",
+   "public": null
+  },
+  {
+   "id": "C36",
+   "rules": [
+    "R11"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_status"
+   ],
+   "log": "handler error on C36-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/halden-trail-147cfb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/halden-trail-147cfb/repo/app/handlers.py\", line 319, in on_ticket_created\n    ticket, order, customer_id = await _get_ticket_and_order(ctx, ticket_id, order_id)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/halden-trail-147cfb/repo/app/handlers.py\", line 82, in _get_ticket_and_order\n    order = await ctx.call(\"payments_get_order\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/halden-trail-147cfb/repo/kit/__init__.py\", line 186, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/halden-trail-147cfb/repo/kit/__init__.py\", line 261, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/halden-trail-147cfb/repo/kit/mcpx.py\", line 121, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: payments_get_order has nothing for {\"order_id\": \"O-6\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Error processing ticket.created: not_found: payments_get_order has nothing for {\"order_id\": \"O-6\"}; your app called helpdesk_note(), helpdesk_set_status(status=with_person)"
+   ],
+   "example": "X6",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_status"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "helpdesk_set_status(ticket_id=T-6, status=with_person)",
+       "helpdesk_note(ticket_id=T-6)"
+      ],
+      "forbid": [
+       "payments_refund",
+       "payments_credit",
+       "payments_label",
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": [
+       "helpdesk_note(ticket_id=T-6)",
+       "helpdesk_set_status(ticket_id=T-6, status=with_person)"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "round": 4,
+ "commit_sha": "bad10a1e4967a51aaa608afae0acc6e94ec894ad",
+ "time": "2026-12-16T10:42:26+00:00"
+}

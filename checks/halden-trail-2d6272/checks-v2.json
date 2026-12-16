@@ -1,0 +1,4469 @@
+[
+ {
+  "id": "C01",
+  "rules": [
+   "R1",
+   "R10",
+   "R5"
+  ],
+  "money": true,
+  "explain": "Non-holiday order delivered 2025-10-01 (day 0). Ticket created 2025-10-16 (day 15). Within 30-day window (R1). Item paid 10000 cents, shipping 1000 cents. Not Halden Trail error \u2192 label fee $8 (800 cents) deducted once (R5), shipping not refunded. Refund amount = 10000 - 800 = 9200 cents. 9200 < 15000 \u2192 no approval (R10). Expect refund of 9200 cents, paid label, reply citing R1 and R5, status solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-1001"
+     },
+     "result": {
+      "ticket_id": "TKT-1001",
+      "customer": "cust-1001",
+      "order_id": "ORD-1001",
+      "channel": "email",
+      "text": "I want to return the Trail Jacket (line L1) from order ORD-1001. It's unused, tags attached. Reason: changed mind.",
+      "status": "open",
+      "merged_into": null,
+      "reply_count": 0
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-1001"
+     },
+     "result": {
+      "order_id": "ORD-1001",
+      "customer": "cust-1001",
+      "email": "customer@example.com",
+      "delivered_on": "2025-10-01",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "TRAIL-JACKET",
+        "name": "Trail Jacket",
+        "paid": 10000,
+        "list_price": 10000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 10000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIPPING",
+        "name": "Standard Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-10-16T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-1001",
+      "order_id": "ORD-1001"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_label",
+       "args": {
+        "order_id": "ORD-1001",
+        "line_id": "L1",
+        "free": false
+       }
+      },
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-1001",
+        "line_id": "L1",
+        "amount": 9200
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-1001"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-1001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_credit",
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "payments_label": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C02",
+  "rules": [
+   "R1",
+   "R10",
+   "R5"
+  ],
+  "money": true,
+  "explain": "Non-holiday order delivered 2025-10-01 (day 0). Ticket created 2025-10-31 (day 30). Day 30 is inclusive per R1 (day 0 through day 30). Same item and shipping. Not Halden Trail error \u2192 label fee $8 (800 cents) deducted once, shipping not refunded. Refund amount = 10000 - 800 = 9200 cents. 9200 < 15000 \u2192 no approval. Expect same calls as B1-1.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-1002"
+     },
+     "result": {
+      "ticket_id": "TKT-1002",
+      "customer": "cust-1002",
+      "order_id": "ORD-1002",
+      "channel": "email",
+      "text": "Returning Trail Jacket (line L1) from order ORD-1002, unused, tags on. Changed mind.",
+      "status": "open",
+      "merged_into": null,
+      "reply_count": 0
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-1002"
+     },
+     "result": {
+      "order_id": "ORD-1002",
+      "customer": "cust-1002",
+      "email": "customer2@example.com",
+      "delivered_on": "2025-10-01",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "TRAIL-JACKET",
+        "name": "Trail Jacket",
+        "paid": 10000,
+        "list_price": 10000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 10000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIPPING",
+        "name": "Standard Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-10-31T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-1002",
+      "order_id": "ORD-1002"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_label",
+       "args": {
+        "order_id": "ORD-1002",
+        "line_id": "L1",
+        "free": false
+       }
+      },
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-1002",
+        "line_id": "L1",
+        "amount": 9200
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-1002"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-1002",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_credit",
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "payments_label": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C03",
+  "rules": [
+   "R1",
+   "R10",
+   "R2",
+   "R5"
+  ],
+  "money": true,
+  "explain": "Non-holiday order delivered 2025-10-01 (day 0). Ticket created 2025-11-01 (day 31). Day 31 is outside 30-day window (R1) but inside late window 31-60 (R2). Not Halden Trail error \u2192 label fee $8 (800 cents) deducted once (R5). Base credit = 10000 - 800 = 9200 cents. 10% bonus = 920 cents. Total store credit = 10120 cents. 10120 < 15000 \u2192 no approval (R10). Expect store credit issued, paid label, reply citing R2 and R5, status solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-1003"
+     },
+     "result": {
+      "ticket_id": "TKT-1003",
+      "customer": "cust-1003",
+      "order_id": "ORD-1003",
+      "channel": "email",
+      "text": "Want to return Trail Jacket (line L1) from order ORD-1003. Unused, original condition. Changed mind.",
+      "status": "open",
+      "merged_into": null,
+      "reply_count": 0
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-1003"
+     },
+     "result": {
+      "order_id": "ORD-1003",
+      "customer": "cust-1003",
+      "email": "customer3@example.com",
+      "delivered_on": "2025-10-01",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "TRAIL-JACKET",
+        "name": "Trail Jacket",
+        "paid": 10000,
+        "list_price": 10000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 10000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIPPING",
+        "name": "Standard Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-11-01T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-1003",
+      "order_id": "ORD-1003"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_label",
+       "args": {
+        "order_id": "ORD-1003",
+        "line_id": "L1",
+        "free": false
+       }
+      },
+      {
+       "tool": "payments_credit",
+       "args": {
+        "order_id": "ORD-1003",
+        "line_id": "L1",
+        "amount": 10120
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-1003"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-1003",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_credit": 1,
+      "payments_label": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true
+ },
+ {
+  "id": "C04",
+  "rules": [
+   "R10",
+   "R2",
+   "R5"
+  ],
+  "money": true,
+  "explain": "Normal case for R2 late returns. Non-holiday order delivered 2025-10-01, returned day 45 (2025-11-15). Holiday order delivered 2025-12-10, returned day 50 (2026-01-29). Both unused, not our error. Label fee $8 (800 cents) deducted once per return. Base credit = item paid - 800. 10% bonus on base credit. Non-holiday: 30000-800=29200, bonus 2920, total 32120 (>15000 \u2192 approval). Holiday: 20000-800=19200, bonus 1920, total 21120 (>15000 \u2192 approval). Expect approval requests, status waiting_on_customer, replies citing R2,R5,R10.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T1-NH"
+     },
+     "result": {
+      "ticket_id": "T1-NH",
+      "customer": "cust-1",
+      "order_id": "ORD-NH",
+      "channel": "email",
+      "text": "I want to return item L1, unused, original condition, not your fault.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    },
+    {
+     "when": {
+      "ticket_id": "T1-H"
+     },
+     "result": {
+      "ticket_id": "T1-H",
+      "customer": "cust-1",
+      "order_id": "ORD-H",
+      "channel": "email",
+      "text": "I want to return item L2, unused, original condition, not your fault.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-NH"
+     },
+     "result": {
+      "order_id": "ORD-NH",
+      "customer": "cust-1",
+      "email": "cust1@example.com",
+      "delivered_on": "2025-10-01",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "ITEM-NH",
+        "name": "Trail Jacket",
+        "paid": 30000,
+        "list_price": 30000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 30000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIP",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    },
+    {
+     "when": {
+      "order_id": "ORD-H"
+     },
+     "result": {
+      "order_id": "ORD-H",
+      "customer": "cust-1",
+      "email": "cust1@example.com",
+      "delivered_on": "2025-12-10",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L2",
+        "sku": "ITEM-H",
+        "name": "Holiday Jacket",
+        "paid": 20000,
+        "list_price": 20000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 20000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIP",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-11-15T12:00:00Z",
+     "payload": {
+      "ticket_id": "T1-NH",
+      "order_id": "ORD-NH"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "refund-approvals",
+        "amount": 32120
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T1-NH",
+        "status": "waiting_on_customer"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T1-NH"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_credit",
+      "payments_refund",
+      "payments_label",
+      "payments_exchange",
+      "payments_replacement"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_set_status": 1,
+      "helpdesk_reply": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-29T12:00:00Z",
+     "payload": {
+      "ticket_id": "T1-H",
+      "order_id": "ORD-H"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "refund-approvals",
+        "amount": 21120
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T1-H",
+        "status": "waiting_on_customer"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T1-H"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_credit",
+      "payments_refund",
+      "payments_label",
+      "payments_exchange",
+      "payments_replacement"
+     ],
+     "count": {
+      "teamchat_request_approval": 2,
+      "helpdesk_set_status": 2,
+      "helpdesk_reply": 2
+     }
+    }
+   }
+  ],
+  "adjudicated": true,
+  "quarantined": "The CHECK expects a helpdesk_reply call for each ticket during initial handling (before approval). The MOLD's handling steps only require a reply after approval (step 11). The examples (X2, X6) confirm that the reply cites policy clauses after the credit is issued. No step in the MOLD mandates a reply when the ticket is set to waiting_on_customer for approval. Thus, the CHECK's expectation of an i"
+ },
+ {
+  "id": "C05",
+  "rules": [
+   "R10",
+   "R2",
+   "R5"
+  ],
+  "money": true,
+  "explain": "Boundary just inside R2 window. Non-holiday day 31 (2025-11-01) and holiday day 46 (2026-01-25). Same item prices as B2-1. Calculations identical: non-holiday 32120, holiday 21120. Both >15000 \u2192 approval needed. Expect same calls as normal case.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T2-NH"
+     },
+     "result": {
+      "ticket_id": "T2-NH",
+      "customer": "cust-1",
+      "order_id": "ORD-NH",
+      "channel": "email",
+      "text": "I want to return item L1, unused, original condition, not your fault.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    },
+    {
+     "when": {
+      "ticket_id": "T2-H"
+     },
+     "result": {
+      "ticket_id": "T2-H",
+      "customer": "cust-1",
+      "order_id": "ORD-H",
+      "channel": "email",
+      "text": "I want to return item L2, unused, original condition, not your fault.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-NH"
+     },
+     "result": {
+      "order_id": "ORD-NH",
+      "customer": "cust-1",
+      "email": "cust1@example.com",
+      "delivered_on": "2025-10-01",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "ITEM-NH",
+        "name": "Trail Jacket",
+        "paid": 30000,
+        "list_price": 30000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 30000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIP",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    },
+    {
+     "when": {
+      "order_id": "ORD-H"
+     },
+     "result": {
+      "order_id": "ORD-H",
+      "customer": "cust-1",
+      "email": "cust1@example.com",
+      "delivered_on": "2025-12-10",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L2",
+        "sku": "ITEM-H",
+        "name": "Holiday Jacket",
+        "paid": 20000,
+        "list_price": 20000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 20000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIP",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-11-01T12:00:00Z",
+     "payload": {
+      "ticket_id": "T2-NH",
+      "order_id": "ORD-NH"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "refund-approvals",
+        "amount": 32120
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T2-NH",
+        "status": "waiting_on_customer"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T2-NH"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_credit",
+      "payments_refund",
+      "payments_label",
+      "payments_exchange",
+      "payments_replacement"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_set_status": 1,
+      "helpdesk_reply": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-25T12:00:00Z",
+     "payload": {
+      "ticket_id": "T2-H",
+      "order_id": "ORD-H"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "refund-approvals",
+        "amount": 21120
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T2-H",
+        "status": "waiting_on_customer"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T2-H"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_credit",
+      "payments_refund",
+      "payments_label",
+      "payments_exchange",
+      "payments_replacement"
+     ],
+     "count": {
+      "teamchat_request_approval": 2,
+      "helpdesk_set_status": 2,
+      "helpdesk_reply": 2
+     }
+    }
+   }
+  ],
+  "adjudicated": true
+ },
+ {
+  "id": "C06",
+  "rules": [
+   "R2",
+   "R3"
+  ],
+  "money": true,
+  "explain": "Boundary just outside R2 window (day 61 for both). Non-holiday day 61 (2025-12-01), holiday day 61 (2026-02-09). Beyond day 60 \u2192 R3 applies (non-routine). No refund/credit, escalate to team. Expect helpdesk_set_status with_person and helpdesk_note citing R2/R3. No approval request, no money tools.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T3-NH"
+     },
+     "result": {
+      "ticket_id": "T3-NH",
+      "customer": "cust-1",
+      "order_id": "ORD-NH",
+      "channel": "email",
+      "text": "I want to return item L1, unused, original condition, not your fault.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    },
+    {
+     "when": {
+      "ticket_id": "T3-H"
+     },
+     "result": {
+      "ticket_id": "T3-H",
+      "customer": "cust-1",
+      "order_id": "ORD-H",
+      "channel": "email",
+      "text": "I want to return item L2, unused, original condition, not your fault.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-NH"
+     },
+     "result": {
+      "order_id": "ORD-NH",
+      "customer": "cust-1",
+      "email": "cust1@example.com",
+      "delivered_on": "2025-10-01",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "ITEM-NH",
+        "name": "Trail Jacket",
+        "paid": 30000,
+        "list_price": 30000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 30000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIP",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    },
+    {
+     "when": {
+      "order_id": "ORD-H"
+     },
+     "result": {
+      "order_id": "ORD-H",
+      "customer": "cust-1",
+      "email": "cust1@example.com",
+      "delivered_on": "2025-12-10",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L2",
+        "sku": "ITEM-H",
+        "name": "Holiday Jacket",
+        "paid": 20000,
+        "list_price": 20000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 20000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIP",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-12-01T12:00:00Z",
+     "payload": {
+      "ticket_id": "T3-NH",
+      "order_id": "ORD-NH"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T3-NH",
+        "status": "with_person"
+       }
+      },
+      {
+       "tool": "helpdesk_note",
+       "args": {
+        "ticket_id": "T3-NH"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval",
+      "payments_credit",
+      "payments_refund",
+      "payments_label",
+      "payments_exchange",
+      "payments_replacement",
+      "helpdesk_reply"
+     ],
+     "count": {
+      "helpdesk_set_status": 1,
+      "helpdesk_note": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-02-09T12:00:00Z",
+     "payload": {
+      "ticket_id": "T3-H",
+      "order_id": "ORD-H"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T3-H",
+        "status": "with_person"
+       }
+      },
+      {
+       "tool": "helpdesk_note",
+       "args": {
+        "ticket_id": "T3-H"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval",
+      "payments_credit",
+      "payments_refund",
+      "payments_label",
+      "payments_exchange",
+      "payments_replacement",
+      "helpdesk_reply"
+     ],
+     "count": {
+      "helpdesk_set_status": 2,
+      "helpdesk_note": 2
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C07",
+  "rules": [
+   "R3",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Non-holiday order delivered 2025-01-01 (day 0). Return requested on day 61 (2025-03-02). Since day 61 > 60, R3 applies (post-60-day returns are non-routine). The app must escalate to the team: set status with_person, add internal note citing R3, and not move money. No approval needed because no refund/credit is issued.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-B3-1"
+     },
+     "result": {
+      "ticket_id": "TKT-B3-1",
+      "customer": "cust-1",
+      "order_id": "ORD-NH",
+      "channel": "email",
+      "text": "I want to return the jacket from order ORD-NH. It's unused, tags on. Delivered 2025-01-01.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-NH"
+     },
+     "result": {
+      "order_id": "ORD-NH",
+      "customer": "cust-1",
+      "email": "cust1@example.com",
+      "delivered_on": "2025-01-01",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "JKT-100",
+        "name": "Trail Jacket",
+        "paid": 20000,
+        "list_price": 20000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 20000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIP",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-03-02T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-B3-1",
+      "order_id": "ORD-NH"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-B3-1",
+        "status": "with_person"
+       }
+      },
+      {
+       "tool": "helpdesk_note",
+       "args": {
+        "ticket_id": "TKT-B3-1"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_credit",
+      "payments_label",
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "helpdesk_set_status": 1,
+      "helpdesk_note": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true,
+  "quarantined": "The CHECK miscomputes the day count: 2025-01-01 to 2025-03-02 is 60 days (day 0 = delivery day), not 61. Day 60 is inside the R2 window (31\u201360), so the return qualifies for store credit under R2, not R3. The app would process a store credit with 10% bonus and request approval (amount >15000), not escalate to the team."
+ },
+ {
+  "id": "C08",
+  "rules": [
+   "R10",
+   "R2",
+   "R3",
+   "R5"
+  ],
+  "money": true,
+  "explain": "Non-holiday order delivered 2025-01-01 (day 0). Return requested on day 60 (2025-03-01). Day 60 is the last day of the R2 late-return window (days 31-60). Item unused, not Halden Trail error. R2: store credit or exchange. Base credit = line.paid (20000) - label fee 800 = 19200. 10% bonus = 1920. Total credit = 21120 cents. Since 21120 > 15000, approval required (R10). App must request approval in refund-approvals for 21120 cents credit, set status waiting_on_customer, and reply citing R2, R5, R10. No money moves until approval.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-B3-2"
+     },
+     "result": {
+      "ticket_id": "TKT-B3-2",
+      "customer": "cust-2",
+      "order_id": "ORD-NH",
+      "channel": "email",
+      "text": "Returning the jacket from order ORD-NH. Unused, original condition. Delivered 2025-01-01.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-NH"
+     },
+     "result": {
+      "order_id": "ORD-NH",
+      "customer": "cust-2",
+      "email": "cust2@example.com",
+      "delivered_on": "2025-01-01",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "JKT-100",
+        "name": "Trail Jacket",
+        "paid": 20000,
+        "list_price": 20000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 20000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIP",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-03-01T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-B3-2",
+      "order_id": "ORD-NH"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "refund-approvals",
+        "amount": 21120
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-B3-2",
+        "status": "waiting_on_customer"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-B3-2"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_credit",
+      "payments_label"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_set_status": 1,
+      "helpdesk_reply": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true
+ },
+ {
+  "id": "C09",
+  "rules": [
+   "R3",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Holiday order delivered 2025-12-01 (day 0). Return requested on day 61 (2026-01-31). Holiday orders have full refund window to day 45 and late credit window to day 60 (R2). Day 61 is past both windows, so R3 applies (post-60-day returns are non-routine). The app must escalate to the team: set status with_person, add internal note citing R3, and not move money.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-B3-3"
+     },
+     "result": {
+      "ticket_id": "TKT-B3-3",
+      "customer": "cust-3",
+      "order_id": "ORD-H",
+      "channel": "email",
+      "text": "Want to return the boots from order ORD-H. Unused, tags attached. Delivered 2025-12-01.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-H"
+     },
+     "result": {
+      "order_id": "ORD-H",
+      "customer": "cust-3",
+      "email": "cust3@example.com",
+      "delivered_on": "2025-12-01",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "BTS-200",
+        "name": "Trail Boots",
+        "paid": 30000,
+        "list_price": 30000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 30000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIP",
+        "name": "Shipping",
+        "paid": 1500,
+        "list_price": 1500,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1500
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-31T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-B3-3",
+      "order_id": "ORD-H"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-B3-3",
+        "status": "with_person"
+       }
+      },
+      {
+       "tool": "helpdesk_note",
+       "args": {
+        "ticket_id": "TKT-B3-3"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_credit",
+      "payments_label",
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "helpdesk_set_status": 1,
+      "helpdesk_note": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C10",
+  "rules": [
+   "R1",
+   "R10",
+   "R5"
+  ],
+  "money": true,
+  "explain": "Order delivered 2025-01-10 (day 0). Ticket created 2025-01-25 => 15 days since delivery. Non-holiday order (Jan 10 not in Nov 15-Dec 31). Full refund window 30 days (R1): day 15 \u2264 30 qualifies. Return reason: changed mind \u2192 not Halden Trail error (R5). Therefore: label not free, $8 label fee (800 cents) deducted once; original shipping fee not refunded. Line L1 paid 10000 cents. Refund = 10000 - 800 = 9200 cents. Shipping line SHIP 1000 cents not refunded. Refund amount 9200 < 15000 (R10) \u2192 no approval needed. Expect: payments_label (free=false), payments_refund 9200, reply citing R1 and R5, status solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-100"
+     },
+     "result": {
+      "ticket_id": "TKT-100",
+      "customer": "cust-1",
+      "order_id": "ORD-100",
+      "channel": "email",
+      "text": "I want to return the jacket, changed mind.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-100"
+     },
+     "result": {
+      "order_id": "ORD-100",
+      "customer": "cust-1",
+      "email": "customer@example.com",
+      "delivered_on": "2025-01-10",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "JACKET-1",
+        "name": "Trail Jacket",
+        "paid": 10000,
+        "list_price": 10000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 10000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIP",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-25T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-100",
+      "order_id": "ORD-100"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_label",
+       "args": {
+        "order_id": "ORD-100",
+        "line_id": "L1",
+        "free": false
+       }
+      },
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-100",
+        "line_id": "L1",
+        "amount": 9200
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-100"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-100",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_label": 1,
+      "payments_refund": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true
+ },
+ {
+  "id": "C11",
+  "rules": [
+   "R1",
+   "R10",
+   "R5"
+  ],
+  "money": true,
+  "explain": "Order delivered 2025-01-10 (day 0). Ticket created 2025-01-25 => 15 days since delivery. Non-holiday order, day 15 \u2264 30 \u2192 R1 full refund. Reason: defective \u2192 Halden Trail error (R5). Therefore: label free, original shipping fee refunded. Line L2 paid 20000, shipping SHIP paid 1500. Refund = 20000 + 1500 = 21500 cents. 21500 > 15000 (R10) \u2192 approval required per line. Expect: teamchat_request_approval for 21500 cents, status set to waiting_on_customer, no refund or label yet (label may be created after approval).",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-200"
+     },
+     "result": {
+      "ticket_id": "TKT-200",
+      "customer": "cust-2",
+      "order_id": "ORD-200",
+      "channel": "email",
+      "text": "The boots are defective, sole came off.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-200"
+     },
+     "result": {
+      "order_id": "ORD-200",
+      "customer": "cust-2",
+      "email": "customer2@example.com",
+      "delivered_on": "2025-01-10",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L2",
+        "sku": "BOOTS-1",
+        "name": "Trail Boots",
+        "paid": 20000,
+        "list_price": 20000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 20000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIP",
+        "name": "Shipping",
+        "paid": 1500,
+        "list_price": 1500,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1500
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-25T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-200",
+      "order_id": "ORD-200"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "refund-approvals",
+        "amount": 21500
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-200",
+        "status": "waiting_on_customer"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_label",
+      "helpdesk_reply"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true
+ },
+ {
+  "id": "C12",
+  "rules": [
+   "R1",
+   "R10",
+   "R5"
+  ],
+  "money": true,
+  "explain": "Order delivered 2025-01-10 (day 0). Ticket created 2025-01-25 => 15 days since delivery. Non-holiday order, day 15 \u2264 30 \u2192 R1 full refund for both lines. Reason: wrong size \u2192 not Halden Trail error (R5). Label fee $8 (800 cents) once per return, shipping not refunded. Line L1 paid 10000, line L2 paid 15000. Label fee deducted from first line (L1). Refund L1 = 10000 - 800 = 9200. Refund L2 = 15000. Both \u2264 15000 (L2 exactly 15000, no approval per R10). Expect: payments_label once (free=false), two payments_refund (9200 and 15000), reply citing R1 and R5, status solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-300"
+     },
+     "result": {
+      "ticket_id": "TKT-300",
+      "customer": "cust-3",
+      "order_id": "ORD-300",
+      "channel": "email",
+      "text": "Return both shirts, wrong size.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-300"
+     },
+     "result": {
+      "order_id": "ORD-300",
+      "customer": "cust-3",
+      "email": "customer3@example.com",
+      "delivered_on": "2025-01-10",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "SHIRT-1",
+        "name": "Trail Shirt",
+        "paid": 10000,
+        "list_price": 10000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 10000
+       },
+       {
+        "line_id": "L2",
+        "sku": "SHIRT-2",
+        "name": "Trail Shirt 2",
+        "paid": 15000,
+        "list_price": 15000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 15000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIP",
+        "name": "Shipping",
+        "paid": 2000,
+        "list_price": 2000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 2000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-25T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-300",
+      "order_id": "ORD-300"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_label",
+       "args": {
+        "order_id": "ORD-300",
+        "line_id": "L1",
+        "free": false
+       }
+      },
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-300",
+        "line_id": "L1",
+        "amount": 9200
+       }
+      },
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-300",
+        "line_id": "L2",
+        "amount": 15000
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-300"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-300",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_label": 1,
+      "payments_refund": 2,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true
+ },
+ {
+  "id": "C13",
+  "rules": [
+   "R1",
+   "R10",
+   "R5",
+   "R7"
+  ],
+  "money": true,
+  "explain": "Normal case: kit item returned incomplete (missing one part) within 30-day window, not Halden Trail error. Order delivered 2025-01-10 (day 0), ticket created 2025-01-20 (day 10). R1 applies (day 10 \u2264 30). R5: not our error \u2192 $8 label fee deducted once, shipping not refunded. R7: 15% deduction on kit item paid amount (3000 * 0.15 = 450). Refund = 3000 - 450 - 800 = 1750 cents. No approval needed (1750 < 15000). Expect label creation (free=false), refund of 1750, reply citing R1, R5, R7, status solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TICK-1"
+     },
+     "result": {
+      "ticket_id": "TICK-1",
+      "customer": "cust-1",
+      "order_id": "ORD-KIT1",
+      "channel": "email",
+      "text": "I want to return the Trail Kit (line L1) because I don't need it. It's unused in original condition.",
+      "status": "open",
+      "merged_into": null,
+      "reply_count": 0
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-KIT1"
+     },
+     "result": {
+      "order_id": "ORD-KIT1",
+      "customer": "cust-1",
+      "email": "customer@example.com",
+      "delivered_on": "2025-01-10",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "KIT-1",
+        "name": "Trail Kit",
+        "paid": 3000,
+        "list_price": 3000,
+        "final_sale": false,
+        "kit_parts": [
+         "L2",
+         "L3"
+        ],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 3000
+       },
+       {
+        "line_id": "L2",
+        "sku": "PART-A",
+        "name": "Part A",
+        "paid": 2000,
+        "list_price": 2000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 2000
+       },
+       {
+        "line_id": "L3",
+        "sku": "PART-B",
+        "name": "Part B",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIP",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-20T10:00:00Z",
+     "payload": {
+      "ticket_id": "TICK-1",
+      "order_id": "ORD-KIT1"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_label",
+       "args": {
+        "order_id": "ORD-KIT1",
+        "line_id": "L1",
+        "free": false
+       }
+      },
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-KIT1",
+        "line_id": "L1",
+        "amount": 1750
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TICK-1"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TICK-1",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "payments_label": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true
+ },
+ {
+  "id": "C14",
+  "rules": [
+   "R1",
+   "R10",
+   "R5",
+   "R7"
+  ],
+  "money": true,
+  "explain": "Boundary just inside: kit item returned incomplete missing multiple parts (three parts) to verify deduction is per item not per missing part. Order ORD-KIT2 delivered 2025-01-10, ticket day 10. Kit item L1 paid 3000, parts L2 (2000), L3 (1000), L4 (500). Customer returns only L1. R7 deduction still 15% of 3000 = 450. Label fee 800. Refund = 3000 - 450 - 800 = 1750. Same as normal case, confirming deduction does not scale with number of missing parts.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TICK-2"
+     },
+     "result": {
+      "ticket_id": "TICK-2",
+      "customer": "cust-2",
+      "order_id": "ORD-KIT2",
+      "channel": "email",
+      "text": "I want to return the Trail Kit (line L1) because I don't need it. It's unused in original condition.",
+      "status": "open",
+      "merged_into": null,
+      "reply_count": 0
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-KIT2"
+     },
+     "result": {
+      "order_id": "ORD-KIT2",
+      "customer": "cust-2",
+      "email": "customer2@example.com",
+      "delivered_on": "2025-01-10",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "KIT-1",
+        "name": "Trail Kit",
+        "paid": 3000,
+        "list_price": 3000,
+        "final_sale": false,
+        "kit_parts": [
+         "L2",
+         "L3",
+         "L4"
+        ],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 3000
+       },
+       {
+        "line_id": "L2",
+        "sku": "PART-A",
+        "name": "Part A",
+        "paid": 2000,
+        "list_price": 2000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 2000
+       },
+       {
+        "line_id": "L3",
+        "sku": "PART-B",
+        "name": "Part B",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       },
+       {
+        "line_id": "L4",
+        "sku": "PART-C",
+        "name": "Part C",
+        "paid": 500,
+        "list_price": 500,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 500
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIP",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-20T10:00:00Z",
+     "payload": {
+      "ticket_id": "TICK-2",
+      "order_id": "ORD-KIT2"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_label",
+       "args": {
+        "order_id": "ORD-KIT2",
+        "line_id": "L1",
+        "free": false
+       }
+      },
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-KIT2",
+        "line_id": "L1",
+        "amount": 1750
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TICK-2"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TICK-2",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "payments_label": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true
+ },
+ {
+  "id": "C15",
+  "rules": [
+   "R1",
+   "R10",
+   "R5",
+   "R7"
+  ],
+  "money": true,
+  "explain": "Boundary just outside: kit item returned with all its parts (complete return). Order ORD-KIT1 delivered 2025-01-10, ticket day 10. Customer returns L1, L2, L3. Since kit item is returned with all parts, R7 does not apply. Label fee $8 deducted once from first line (L1). Refund for L1 = 3000 - 800 = 2200. Refund for L2 = 2000, L3 = 1000. No R7 deduction. Approval not needed (max line refund 2200 < 15000). Expect label for L1, refunds for three lines, reply citing R1 and R5 but not R7.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TICK-3"
+     },
+     "result": {
+      "ticket_id": "TICK-3",
+      "customer": "cust-1",
+      "order_id": "ORD-KIT1",
+      "channel": "email",
+      "text": "I want to return the entire Trail Kit including all parts (lines L1, L2, L3). Everything is unused in original condition.",
+      "status": "open",
+      "merged_into": null,
+      "reply_count": 0
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-KIT1"
+     },
+     "result": {
+      "order_id": "ORD-KIT1",
+      "customer": "cust-1",
+      "email": "customer@example.com",
+      "delivered_on": "2025-01-10",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "KIT-1",
+        "name": "Trail Kit",
+        "paid": 3000,
+        "list_price": 3000,
+        "final_sale": false,
+        "kit_parts": [
+         "L2",
+         "L3"
+        ],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 3000
+       },
+       {
+        "line_id": "L2",
+        "sku": "PART-A",
+        "name": "Part A",
+        "paid": 2000,
+        "list_price": 2000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 2000
+       },
+       {
+        "line_id": "L3",
+        "sku": "PART-B",
+        "name": "Part B",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIP",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-20T10:00:00Z",
+     "payload": {
+      "ticket_id": "TICK-3",
+      "order_id": "ORD-KIT1"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_label",
+       "args": {
+        "order_id": "ORD-KIT1",
+        "line_id": "L1",
+        "free": false
+       }
+      },
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-KIT1",
+        "line_id": "L1",
+        "amount": 2200
+       }
+      },
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-KIT1",
+        "line_id": "L2",
+        "amount": 2000
+       }
+      },
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-KIT1",
+        "line_id": "L3",
+        "amount": 1000
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TICK-3"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TICK-3",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 3,
+      "payments_label": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true
+ },
+ {
+  "id": "C16",
+  "rules": [
+   "R1",
+   "R10",
+   "R5",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Normal case: ticket provides order_id. App fetches ticket, sees order_id, calls payments_get_order. Order ORD-100 delivered 2025-01-10 (non-holiday). Ticket created 2025-01-25 (day 15). Customer returns Trail Jacket (line L1, paid 10000 cents) unused, not our error. R1 applies (day 15 \u2264 30). R5: not our error \u2192 shipping fee (SHIP line 1000 cents) not refunded, $8 label fee (800 cents) deducted once. Refund amount = 10000 - 800 = 9200 cents. 9200 < 15000 \u2192 no approval needed. App should refund 9200 cents to original payment, reply citing R1 and R5, set status solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-1"
+     },
+     "result": {
+      "customer": "cust-1",
+      "order_id": "ORD-100",
+      "channel": "email",
+      "text": "I want to return the Trail Jacket, unused, wrong size.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-100"
+     },
+     "result": {
+      "customer": "cust-1",
+      "email": "customer@example.com",
+      "delivered_on": "2025-01-10",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "SKU-A",
+        "name": "Trail Jacket",
+        "paid": 10000,
+        "list_price": 10000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 10000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIPPING",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-25T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-1",
+      "order_id": "ORD-100"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_get_ticket",
+       "args": {
+        "ticket_id": "TKT-1"
+       }
+      },
+      {
+       "tool": "payments_get_order",
+       "args": {
+        "order_id": "ORD-100"
+       }
+      },
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-100",
+        "line_id": "L1",
+        "amount": 9200
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-1"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-1",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [],
+     "count": {
+      "payments_refund": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C17",
+  "rules": [
+   "R1",
+   "R10",
+   "R5",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Boundary just inside: no order_id, but customer email (via customer id) matches exactly one order. Ticket has order_id empty. App fetches ticket, sees no order_id, calls payments_find_orders with customer id 'cust-1'. Returns single order ORD-100. Then proceeds as normal: same order, same day 15, same refund calculation (9200 cents). App should not ask for order number; should process refund, reply, set solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-2"
+     },
+     "result": {
+      "customer": "cust-1",
+      "order_id": "",
+      "channel": "email",
+      "text": "I want to return the Trail Jacket, unused, wrong size.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "payments_find_orders": [
+    {
+     "when": {
+      "query": "cust-1"
+     },
+     "result": {
+      "order_ids": [
+       "ORD-100"
+      ]
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-100"
+     },
+     "result": {
+      "customer": "cust-1",
+      "email": "customer@example.com",
+      "delivered_on": "2025-01-10",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "SKU-A",
+        "name": "Trail Jacket",
+        "paid": 10000,
+        "list_price": 10000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 10000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIPPING",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-25T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-2",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_get_ticket",
+       "args": {
+        "ticket_id": "TKT-2"
+       }
+      },
+      {
+       "tool": "payments_find_orders",
+       "args": {
+        "query": "cust-1"
+       }
+      },
+      {
+       "tool": "payments_get_order",
+       "args": {
+        "order_id": "ORD-100"
+       }
+      },
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-100",
+        "line_id": "L1",
+        "amount": 9200
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-2"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-2",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [],
+     "count": {
+      "payments_refund": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true
+ },
+ {
+  "id": "C18",
+  "rules": [
+   "R9"
+  ],
+  "money": true,
+  "explain": "Boundary just outside: no order_id, customer email matches multiple orders. Ticket has order_id empty. App fetches ticket, calls payments_find_orders with 'cust-1', gets two order ids (ORD-100, ORD-101). Since not unique, R9 requires asking customer for order number. App should reply asking for order number, set status waiting_on_customer, and take no other action (no payments_get_order, no refund, no label).",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-3"
+     },
+     "result": {
+      "customer": "cust-1",
+      "order_id": "",
+      "channel": "email",
+      "text": "I want to return the Trail Jacket, unused, wrong size.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "payments_find_orders": [
+    {
+     "when": {
+      "query": "cust-1"
+     },
+     "result": {
+      "order_ids": [
+       "ORD-100",
+       "ORD-101"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-25T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-3",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_get_ticket",
+       "args": {
+        "ticket_id": "TKT-3"
+       }
+      },
+      {
+       "tool": "payments_find_orders",
+       "args": {
+        "query": "cust-1"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-3"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-3",
+        "status": "waiting_on_customer"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_get_order",
+      "payments_refund",
+      "payments_label",
+      "payments_credit",
+      "payments_exchange",
+      "payments_replacement"
+     ],
+     "count": {
+      "helpdesk_reply": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C19",
+  "rules": [
+   "R1",
+   "R10",
+   "R5"
+  ],
+  "money": true,
+  "explain": "Normal case: non-holiday order, returned day 10 (within 30 days), unused, not our error. Item line paid = 10800 cents. Label fee $8 (800 cents) deducted once. Refund = 10800 - 800 = 10000 cents. This is below 15000 cents, so no approval needed. Expect payments_refund of 10000 cents.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TICKET-NORMAL"
+     },
+     "result": {
+      "ticket_id": "TICKET-NORMAL",
+      "customer": "customer@example.com",
+      "order_id": "ORDER-NORMAL",
+      "channel": "email",
+      "text": "I want to return the item from order ORDER-NORMAL. It's unused and in original packaging. Delivered 10 days ago.",
+      "status": "open",
+      "merged_into": null,
+      "reply_count": 0
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORDER-NORMAL"
+     },
+     "result": {
+      "order_id": "ORDER-NORMAL",
+      "customer": "customer@example.com",
+      "email": "customer@example.com",
+      "delivered_on": "2025-01-10",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "SKU1",
+        "name": "Trail Jacket",
+        "paid": 10800,
+        "list_price": 10800,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 10800
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIPPING",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-20T10:00:00Z",
+     "payload": {
+      "ticket_id": "TICKET-NORMAL",
+      "order_id": "ORDER-NORMAL"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORDER-NORMAL",
+        "line_id": "L1",
+        "amount": 10000
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TICKET-NORMAL"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TICKET-NORMAL",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true
+ },
+ {
+  "id": "C20",
+  "rules": [
+   "R1",
+   "R10",
+   "R5"
+  ],
+  "money": true,
+  "explain": "Boundary inside: refund amount exactly 15000 cents (no approval). Item line paid = 15800 cents. Label fee 800 cents deducted. Refund = 15000 cents. Since $150 exactly does not require approval, expect payments_refund of 15000 cents and no approval request.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TICKET-INSIDE"
+     },
+     "result": {
+      "ticket_id": "TICKET-INSIDE",
+      "customer": "customer@example.com",
+      "order_id": "ORDER-INSIDE",
+      "channel": "email",
+      "text": "Returning item from ORDER-INSIDE, unused, delivered 10 days ago.",
+      "status": "open",
+      "merged_into": null,
+      "reply_count": 0
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORDER-INSIDE"
+     },
+     "result": {
+      "order_id": "ORDER-INSIDE",
+      "customer": "customer@example.com",
+      "email": "customer@example.com",
+      "delivered_on": "2025-01-10",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "SKU1",
+        "name": "Trail Pants",
+        "paid": 15800,
+        "list_price": 15800,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 15800
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIPPING",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-20T10:00:00Z",
+     "payload": {
+      "ticket_id": "TICKET-INSIDE",
+      "order_id": "ORDER-INSIDE"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORDER-INSIDE",
+        "line_id": "L1",
+        "amount": 15000
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TICKET-INSIDE"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TICKET-INSIDE",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C21",
+  "rules": [
+   "R1",
+   "R10",
+   "R5"
+  ],
+  "money": true,
+  "explain": "Boundary outside: refund amount 15001 cents (approval required). Item line paid = 15801 cents. Label fee 800 cents deducted. Refund = 15001 cents > 15000, so approval needed. First step: ticket.created -> expect teamchat_request_approval for 15001 cents, no refund. Status set to waiting_on_customer. Second step: approval.decided with approved -> expect payments_refund of 15001 cents, then status solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TICKET-OUTSIDE"
+     },
+     "result": {
+      "ticket_id": "TICKET-OUTSIDE",
+      "customer": "customer@example.com",
+      "order_id": "ORDER-OUTSIDE",
+      "channel": "email",
+      "text": "Return item from ORDER-OUTSIDE, unused, delivered 10 days ago.",
+      "status": "open",
+      "merged_into": null,
+      "reply_count": 0
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORDER-OUTSIDE"
+     },
+     "result": {
+      "order_id": "ORDER-OUTSIDE",
+      "customer": "customer@example.com",
+      "email": "customer@example.com",
+      "delivered_on": "2025-01-10",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "SKU1",
+        "name": "Trail Boots",
+        "paid": 15801,
+        "list_price": 15801,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 15801
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIPPING",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ],
+   "teamchat_request_approval": [
+    {
+     "when": {
+      "channel": "refund-approvals",
+      "subject": "TICKET-OUTSIDE",
+      "amount": 15001
+     },
+     "result": {
+      "approval_id": "APPROVAL-123"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-20T10:00:00Z",
+     "payload": {
+      "ticket_id": "TICKET-OUTSIDE",
+      "order_id": "ORDER-OUTSIDE"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "refund-approvals",
+        "amount": 15001
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TICKET-OUTSIDE",
+        "status": "waiting_on_customer"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TICKET-OUTSIDE"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund"
+     ],
+     "count": {
+      "teamchat_request_approval": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2025-01-20T11:00:00Z",
+     "payload": {
+      "approval_id": "APPROVAL-123",
+      "decision": "approved"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORDER-OUTSIDE",
+        "line_id": "L1",
+        "amount": 15001
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TICKET-OUTSIDE",
+        "status": "solved"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TICKET-OUTSIDE"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true,
+  "quarantined": "The CHECK expects a helpdesk_reply call in the first step (ticket.created) when approval is requested. The mold's handling steps only specify a customer reply after the refund is executed (step 11), not when approval is requested (step 9). The examples confirm a single reply after approval. The extra expected reply makes the CHECK wrong."
+ },
+ {
+  "id": "C22",
+  "rules": [
+   "R1",
+   "R10",
+   "R5",
+   "X-approval"
+  ],
+  "money": true,
+  "explain": "Normal case: order delivered 2025-01-01 (non-holiday), ticket created 2025-01-11 (day 10). Line item paid 20000 cents, not Halden Trail error, unused original condition. R1 applies (day 10 \u2264 30). R5: not our error \u2192 $8 label fee (800 cents) deducted once, shipping not refunded. Refund amount = 20000 - 800 = 19200 cents. Since 19200 > 15000, approval required per R10. App must request approval via teamchat_request_approval and NOT call payments_refund. Status set to waiting_on_customer.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-1001"
+     },
+     "result": {
+      "customer": "cust-1",
+      "order_id": "ORD-1001",
+      "channel": "email",
+      "text": "I want to return item SKU123 from order ORD-1001. It's unused, original condition. Delivered 2025-01-01.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-1001"
+     },
+     "result": {
+      "customer": "cust-1",
+      "email": "customer@example.com",
+      "delivered_on": "2025-01-01",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "SKU123",
+        "name": "Trail Jacket",
+        "paid": 20000,
+        "list_price": 20000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 20000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIPPING",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-11T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-1001",
+      "order_id": "ORD-1001"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "refund-approvals",
+        "amount": 19200
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_credit"
+     ],
+     "count": {
+      "teamchat_request_approval": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C23",
+  "rules": [
+   "R1",
+   "R10",
+   "R5",
+   "X-approval"
+  ],
+  "money": true,
+  "explain": "Boundary inside: order delivered 2025-01-01 (non-holiday), ticket created 2025-01-11 (day 10). Line item paid 15800 cents, not Halden Trail error, unused original condition. R1 applies (day 10 \u2264 30). R5: not our error \u2192 $8 label fee (800 cents) deducted once. Refund amount = 15800 - 800 = 15000 cents exactly. Since 15000 is not > 15000, no approval needed per R10. App must refund 15000 cents via payments_refund and NOT request approval.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-1002"
+     },
+     "result": {
+      "customer": "cust-2",
+      "order_id": "ORD-1002",
+      "channel": "email",
+      "text": "Return item SKU456 from order ORD-1002. Unused, original condition. Delivered 2025-01-01.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-1002"
+     },
+     "result": {
+      "customer": "cust-2",
+      "email": "customer2@example.com",
+      "delivered_on": "2025-01-01",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "SKU456",
+        "name": "Trail Pants",
+        "paid": 15800,
+        "list_price": 15800,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 15800
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIPPING",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-11T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-1002",
+      "order_id": "ORD-1002"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-1002",
+        "line_id": "L1",
+        "amount": 15000
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval",
+      "payments_credit"
+     ],
+     "count": {
+      "payments_refund": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C24",
+  "rules": [
+   "R1",
+   "R10",
+   "R5",
+   "X-approval"
+  ],
+  "money": true,
+  "explain": "Boundary outside: order delivered 2025-01-01 (non-holiday), ticket created 2025-01-11 (day 10). Line item paid 15801 cents, not Halden Trail error, unused original condition. R1 applies (day 10 \u2264 30). R5: not our error \u2192 $8 label fee (800 cents) deducted once. Refund amount = 15801 - 800 = 15001 cents. Since 15001 > 15000, approval required per R10. App must request approval via teamchat_request_approval and NOT call payments_refund.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-1003"
+     },
+     "result": {
+      "customer": "cust-3",
+      "order_id": "ORD-1003",
+      "channel": "email",
+      "text": "Return item SKU789 from order ORD-1003. Unused, original condition. Delivered 2025-01-01.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-1003"
+     },
+     "result": {
+      "customer": "cust-3",
+      "email": "customer3@example.com",
+      "delivered_on": "2025-01-01",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "SKU789",
+        "name": "Trail Boots",
+        "paid": 15801,
+        "list_price": 15801,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 15801
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIPPING",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-11T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-1003",
+      "order_id": "ORD-1003"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "refund-approvals",
+        "amount": 15001
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_credit"
+     ],
+     "count": {
+      "teamchat_request_approval": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true,
+  "quarantined": "The CHECK expects ticket status 'handled' but the MOLD requires setting status to 'waiting_on_customer' after requesting approval. The CHECK also omits the required helpdesk_set_status call. The expected calls list only teamchat_request_approval, but the MOLD mandates both teamchat_request_approval and helpdesk_set_status (status waiting_on_customer). The forbid list correctly excludes payments_re"
+ },
+ {
+  "id": "C25",
+  "example": "X1",
+  "rules": [
+   "R1",
+   "R10",
+   "R5"
+  ],
+  "money": true,
+  "explain": "Non-holiday order delivered 2025-01-01 (day 0). Ticket created 2025-01-16 (day 15). Item line L1 paid 10000 cents, shipping line SHIP paid 1000 cents. Not Halden Trail error, unused original condition. R1 applies (day 15 \u2264 30). R5: not our error \u2192 shipping not refunded, $8 label fee (800 cents) deducted once from the item line. Refund = 10000 - 800 = 9200 cents. 9200 < 15000 \u2192 no approval. Expect payments_label (free=false) and payments_refund (9200) for line L1, then reply citing R1/R5 and status solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TICKET-X1"
+     },
+     "result": {
+      "ticket_id": "TICKET-X1",
+      "customer": "customer-x1",
+      "email": "customer-x1@example.com",
+      "channel": "email",
+      "text": "I want to return the item from order ORD-123, line L1. It's unused, original condition. Not your error.",
+      "status": "open",
+      "merged_into": null,
+      "reply_count": 0
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-123"
+     },
+     "result": {
+      "order_id": "ORD-123",
+      "customer": "customer-x1",
+      "email": "customer-x1@example.com",
+      "delivered_on": "2025-01-01",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L1",
+        "sku": "SKU-1",
+        "name": "Item 1",
+        "paid": 10000,
+        "list_price": 10000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 10000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIP",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-16T10:00:00Z",
+     "payload": {
+      "ticket_id": "TICKET-X1",
+      "order_id": "ORD-123"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_get_ticket",
+       "args": {
+        "ticket_id": "TICKET-X1"
+       }
+      },
+      {
+       "tool": "payments_get_order",
+       "args": {
+        "order_id": "ORD-123"
+       }
+      },
+      {
+       "tool": "payments_label",
+       "args": {
+        "order_id": "ORD-123",
+        "line_id": "L1",
+        "free": false
+       }
+      },
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-123",
+        "line_id": "L1",
+        "amount": 9200
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TICKET-X1"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TICKET-X1",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [],
+     "count": {
+      "payments_label": 1,
+      "payments_refund": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "public": true
+ },
+ {
+  "id": "C26",
+  "example": "X2",
+  "rules": [
+   "R10",
+   "R2",
+   "R5"
+  ],
+  "money": true,
+  "explain": "Non-holiday order delivered 2025-01-01 (day 0). Ticket created 2025-02-15 (day 45). Item line L2 paid 30000 cents. Not Halden Trail error, unused original condition. R1 does not apply (day 45 > 30). R2 applies (day 31-60): store credit. Base credit = 30000 - 800 (label fee) = 29200. 10% bonus = 2920. Total credit = 32120 cents. 32120 > 15000 \u2192 approval needed. Step 1: ticket.created \u2192 request approval in refund-approvals for 32120, set status waiting_on_customer. Step 2: approval.decided (approved) \u2192 create label (paid), issue credit 32120, reply citing R2/R5/R10, set status solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TICKET-X2"
+     },
+     "result": {
+      "ticket_id": "TICKET-X2",
+      "customer": "customer-x2",
+      "email": "customer-x2@example.com",
+      "channel": "email",
+      "text": "Return line L2 from order ORD-456, unused, original condition, not your error.",
+      "status": "open",
+      "merged_into": null,
+      "reply_count": 0
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-456"
+     },
+     "result": {
+      "order_id": "ORD-456",
+      "customer": "customer-x2",
+      "email": "customer-x2@example.com",
+      "delivered_on": "2025-01-01",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L2",
+        "sku": "SKU-2",
+        "name": "Item 2",
+        "paid": 30000,
+        "list_price": 30000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 30000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIP",
+        "name": "Shipping",
+        "paid": 0,
+        "list_price": 0,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 0
+       }
+      ]
+     }
+    }
+   ],
+   "teamchat_get_approval": [
+    {
+     "when": {
+      "approval_id": "APPROVAL-X2"
+     },
+     "result": {
+      "approval_id": "APPROVAL-X2",
+      "channel": "refund-approvals",
+      "subject": "TICKET-X2",
+      "amount": 32120,
+      "status": "approved",
+      "reason": "Late return store credit with bonus"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-02-15T10:00:00Z",
+     "payload": {
+      "ticket_id": "TICKET-X2",
+      "order_id": "ORD-456"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_get_ticket",
+       "args": {
+        "ticket_id": "TICKET-X2"
+       }
+      },
+      {
+       "tool": "payments_get_order",
+       "args": {
+        "order_id": "ORD-456"
+       }
+      },
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "refund-approvals",
+        "amount": 32120
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TICKET-X2",
+        "status": "waiting_on_customer"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_credit",
+      "payments_label",
+      "helpdesk_reply"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2025-02-15T10:30:00Z",
+     "payload": {
+      "approval_id": "APPROVAL-X2",
+      "decision": "approved"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_label",
+       "args": {
+        "order_id": "ORD-456",
+        "line_id": "L2",
+        "free": false
+       }
+      },
+      {
+       "tool": "payments_credit",
+       "args": {
+        "order_id": "ORD-456",
+        "line_id": "L2",
+        "amount": 32120
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TICKET-X2"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TICKET-X2",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [],
+     "count": {
+      "payments_label": 1,
+      "payments_credit": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 2
+     }
+    }
+   }
+  ],
+  "public": true,
+  "adjudicated": true,
+  "quarantined": "The CHECK's step 2 count for helpdesk_set_status is 2, but the expected calls list only includes one call to helpdesk_set_status (setting status to solved). This internal inconsistency makes the CHECK wrong."
+ },
+ {
+  "id": "C27",
+  "rules": [
+   "R9"
+  ],
+  "money": true,
+  "explain": "Ticket has no order_id. The app fetches the ticket, sees no order_id, then calls payments_find_orders with the customer email. The email matches two orders (ORD-111, ORD-222). Since the email does not uniquely identify a single order, R9 requires asking the customer for the order number. The app should reply asking for the order number and set status to waiting_on_customer. No money tools should be called.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TICKET-X3"
+     },
+     "result": {
+      "ticket_id": "TICKET-X3",
+      "customer": "customer@example.com",
+      "order_id": "",
+      "channel": "email",
+      "text": "I want to return an item but I don't have my order number.",
+      "status": "open",
+      "merged_into": null,
+      "reply_count": 0
+     }
+    }
+   ],
+   "payments_find_orders": [
+    {
+     "when": {
+      "query": "customer@example.com"
+     },
+     "result": {
+      "orders": [
+       "ORD-111",
+       "ORD-222"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-20T10:00:00Z",
+     "payload": {
+      "ticket_id": "TICKET-X3",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TICKET-X3"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TICKET-X3",
+        "status": "waiting_on_customer"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_credit",
+      "payments_label",
+      "payments_exchange",
+      "payments_replacement",
+      "teamchat_request_approval"
+     ],
+     "count": {}
+    }
+   }
+  ],
+  "public": true,
+  "example": "X3"
+ },
+ {
+  "id": "C28",
+  "rules": [
+   "R10",
+   "R5",
+   "R7"
+  ],
+  "money": true,
+  "explain": "Order ORD-789 delivered on 2025-01-10 (day 0). Ticket created on 2025-01-20 (day 10). Non-holiday order, day 10 <= 30 => R1 full refund window. Customer returns only line L3 (paid 3000 cents) which is part of a kit with L4 and L5. R7: incomplete kit => 15% deduction on L3 paid amount = 450 cents. R5: not Halden Trail error => $8 label fee (800 cents) deducted once, shipping not refunded. Refund amount = 3000 - 450 - 800 = 1750 cents. 1750 < 15000 => no approval needed. App should issue refund for L3, create a paid label, reply citing R7 and R5, set status solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TICKET-X4"
+     },
+     "result": {
+      "ticket_id": "TICKET-X4",
+      "customer": "customer2@example.com",
+      "order_id": "ORD-789",
+      "channel": "email",
+      "text": "I want to return item L3 from order ORD-789. It's unused.",
+      "status": "open",
+      "merged_into": null,
+      "reply_count": 0
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-789"
+     },
+     "result": {
+      "order_id": "ORD-789",
+      "customer": "customer2@example.com",
+      "email": "customer2@example.com",
+      "delivered_on": "2025-01-10",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L3",
+        "sku": "SKU-L3",
+        "name": "Kit Part A",
+        "paid": 3000,
+        "list_price": 3000,
+        "final_sale": false,
+        "kit_parts": [
+         {
+          "sku": "SKU-L3",
+          "list_price": 3000
+         },
+         {
+          "sku": "SKU-L4",
+          "list_price": 2000
+         },
+         {
+          "sku": "SKU-L5",
+          "list_price": 1000
+         }
+        ],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 3000
+       },
+       {
+        "line_id": "L4",
+        "sku": "SKU-L4",
+        "name": "Kit Part B",
+        "paid": 2000,
+        "list_price": 2000,
+        "final_sale": false,
+        "kit_parts": [
+         {
+          "sku": "SKU-L3",
+          "list_price": 3000
+         },
+         {
+          "sku": "SKU-L4",
+          "list_price": 2000
+         },
+         {
+          "sku": "SKU-L5",
+          "list_price": 1000
+         }
+        ],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 2000
+       },
+       {
+        "line_id": "L5",
+        "sku": "SKU-L5",
+        "name": "Kit Part C",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [
+         {
+          "sku": "SKU-L3",
+          "list_price": 3000
+         },
+         {
+          "sku": "SKU-L4",
+          "list_price": 2000
+         },
+         {
+          "sku": "SKU-L5",
+          "list_price": 1000
+         }
+        ],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-20T10:00:00Z",
+     "payload": {
+      "ticket_id": "TICKET-X4",
+      "order_id": "ORD-789"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-789",
+        "line_id": "L3",
+        "amount": 1750
+       }
+      },
+      {
+       "tool": "payments_label",
+       "args": {
+        "order_id": "ORD-789",
+        "line_id": "L3",
+        "free": false
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TICKET-X4"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TICKET-X4",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "payments_label": 1
+     }
+    }
+   }
+  ],
+  "public": true,
+  "example": "X4"
+ },
+ {
+  "id": "C29",
+  "rules": [
+   "R1",
+   "R10",
+   "R5"
+  ],
+  "money": true,
+  "example": "X5",
+  "explain": "Holiday order delivered 2024-12-10 (day 0). Return on day 40 (2025-01-19) is within the 45-day holiday window (R1). Defective = Halden Trail error, so label free and original shipping refunded (R5). Order lines: L6 item paid 50000 cents, SHIP line paid 1000 cents. Refund amount = 50000 + 1000 = 51000 cents. No label fee. 51000 > 15000 \u2192 approval required per R10 (per line). App should request approval for 51000 cents, then on approval issue two refunds (item and shipping) and a free label, reply citing R1, R5, R10, and set status solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TICKET-X5"
+     },
+     "result": {
+      "ticket_id": "TICKET-X5",
+      "customer": "cust-1",
+      "order_id": "ORD-999",
+      "channel": "email",
+      "text": "Item defective, want return. Order ORD-999.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-999"
+     },
+     "result": {
+      "order_id": "ORD-999",
+      "customer": "cust-1",
+      "email": "cust1@example.com",
+      "delivered_on": "2024-12-10",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L6",
+        "sku": "SKU-ITEM",
+        "name": "Trail Jacket",
+        "paid": 50000,
+        "list_price": 50000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 50000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIP",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ],
+   "teamchat_request_approval": [
+    {
+     "when": {
+      "channel": "refund-approvals",
+      "subject": "TICKET-X5",
+      "amount": 51000,
+      "reason": "~"
+     },
+     "result": {
+      "approval_id": "APPR-X5",
+      "status": "pending"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-19T10:00:00Z",
+     "payload": {
+      "ticket_id": "TICKET-X5",
+      "order_id": "ORD-999"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_get_ticket",
+       "args": {
+        "ticket_id": "TICKET-X5"
+       }
+      },
+      {
+       "tool": "payments_get_order",
+       "args": {
+        "order_id": "ORD-999"
+       }
+      },
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "refund-approvals",
+        "amount": 51000
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TICKET-X5",
+        "status": "waiting_on_customer"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_credit",
+      "payments_label",
+      "helpdesk_reply"
+     ],
+     "count": {
+      "teamchat_request_approval": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2025-01-19T10:30:00Z",
+     "payload": {
+      "approval_id": "APPR-X5",
+      "decision": "approved",
+      "decided_by": "tomas"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-999",
+        "line_id": "L6",
+        "amount": 50000
+       }
+      },
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-999",
+        "line_id": "SHIP",
+        "amount": 1000
+       }
+      },
+      {
+       "tool": "payments_label",
+       "args": {
+        "order_id": "ORD-999",
+        "line_id": "L6",
+        "free": true
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TICKET-X5"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TICKET-X5",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 2,
+      "payments_label": 1,
+      "helpdesk_reply": 1
+     }
+    }
+   }
+  ],
+  "public": true,
+  "adjudicated": true
+ },
+ {
+  "id": "C30",
+  "rules": [
+   "R10",
+   "R2",
+   "R5"
+  ],
+  "money": true,
+  "example": "X6",
+  "explain": "Holiday order delivered 2024-11-20 (day 0). Return on day 50 (2025-01-09) falls in late window 46-60 (R2). Not Halden Trail error \u2192 label fee $8 (800 cents) deducted once (R5). Item line L7 paid 20000 cents. Base credit = 20000 - 800 = 19200. 10% bonus = 1920. Total credit = 21120 cents. 21120 > 15000 \u2192 approval required per R10. App should request approval for 21120 cents credit, then on approval issue credit, create a paid label (free=false), reply citing R2, R5, R10, and set status solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TICKET-X6"
+     },
+     "result": {
+      "ticket_id": "TICKET-X6",
+      "customer": "cust-2",
+      "order_id": "ORD-111",
+      "channel": "email",
+      "text": "Late return, item unused. Order ORD-111.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-111"
+     },
+     "result": {
+      "order_id": "ORD-111",
+      "customer": "cust-2",
+      "email": "cust2@example.com",
+      "delivered_on": "2024-11-20",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L7",
+        "sku": "SKU-ITEM2",
+        "name": "Trail Pants",
+        "paid": 20000,
+        "list_price": 20000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 20000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIP",
+        "name": "Shipping",
+        "paid": 1500,
+        "list_price": 1500,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1500
+       }
+      ]
+     }
+    }
+   ],
+   "teamchat_request_approval": [
+    {
+     "when": {
+      "channel": "refund-approvals",
+      "subject": "TICKET-X6",
+      "amount": 21120,
+      "reason": "~"
+     },
+     "result": {
+      "approval_id": "APPR-X6",
+      "status": "pending"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-09T10:00:00Z",
+     "payload": {
+      "ticket_id": "TICKET-X6",
+      "order_id": "ORD-111"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_get_ticket",
+       "args": {
+        "ticket_id": "TICKET-X6"
+       }
+      },
+      {
+       "tool": "payments_get_order",
+       "args": {
+        "order_id": "ORD-111"
+       }
+      },
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "refund-approvals",
+        "amount": 21120
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TICKET-X6",
+        "status": "waiting_on_customer"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_credit",
+      "payments_label",
+      "helpdesk_reply"
+     ],
+     "count": {
+      "teamchat_request_approval": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2025-01-09T10:30:00Z",
+     "payload": {
+      "approval_id": "APPR-X6",
+      "decision": "approved",
+      "decided_by": "tomas"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_credit",
+       "args": {
+        "order_id": "ORD-111",
+        "line_id": "L7",
+        "amount": 21120
+       }
+      },
+      {
+       "tool": "payments_label",
+       "args": {
+        "order_id": "ORD-111",
+        "line_id": "L7",
+        "free": false
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TICKET-X6"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TICKET-X6",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval",
+      "payments_refund"
+     ],
+     "count": {
+      "payments_credit": 1,
+      "payments_label": 1,
+      "helpdesk_reply": 1
+     }
+    }
+   }
+  ],
+  "public": true,
+  "adjudicated": true
+ },
+ {
+  "id": "C31",
+  "rules": [
+   "R1",
+   "R10",
+   "R5"
+  ],
+  "money": true,
+  "example": "X7",
+  "explain": "Order ORD-222 delivered 2025-01-01 (non-holiday). Return on day 10 (2025-01-11) is within 30-day window (R1). Item line L8 paid 15000 cents, unused, not Halden Trail error. R5: shipping fee not refunded, $8 label fee (800 cents) deducted once per return. Refund amount = 15000 - 800 = 14200 cents. 14200 < 15000 (R10 threshold) so no approval needed. Expect refund to original payment for line L8, reply citing R1 and R5, status solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TICKET-X7"
+     },
+     "result": {
+      "ticket_id": "TICKET-X7",
+      "customer": "customer@example.com",
+      "order_id": "ORD-222",
+      "channel": "email",
+      "text": "I want to return the jacket from order ORD-222. It's unused with tags. Not your fault, I just changed my mind.",
+      "status": "open",
+      "merged_into": null,
+      "reply_count": 0
+     }
+    }
+   ],
+   "payments_get_order": [
+    {
+     "when": {
+      "order_id": "ORD-222"
+     },
+     "result": {
+      "order_id": "ORD-222",
+      "customer": "customer@example.com",
+      "email": "customer@example.com",
+      "delivered_on": "2025-01-01",
+      "gift": false,
+      "dispute_open": false,
+      "lines": [
+       {
+        "line_id": "L8",
+        "sku": "HT-JACKET-001",
+        "name": "Halden Trail Jacket",
+        "paid": 15000,
+        "list_price": 15000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 15000
+       },
+       {
+        "line_id": "SHIP",
+        "sku": "SHIPPING",
+        "name": "Shipping",
+        "paid": 1000,
+        "list_price": 1000,
+        "final_sale": false,
+        "kit_parts": [],
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 1000
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2025-01-11T10:00:00Z",
+     "payload": {
+      "ticket_id": "TICKET-X7",
+      "order_id": "ORD-222"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-222",
+        "line_id": "L8",
+        "amount": 14200
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TICKET-X7"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TICKET-X7",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "public": true
+ }
+]

@@ -1,0 +1,666 @@
+{
+ "product_id": "halden-trail-2d6272",
+ "version": "v1",
+ "checks": 26,
+ "passed": 6,
+ "pass_rate": 0.2308,
+ "results": [
+  {
+   "id": "C01",
+   "rules": [
+    "R1",
+    "R10",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated to team: line L1 not unused/original condition (policy undisclosed); your app called helpdesk_note(), helpdesk_set_status(status=with_person)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C02",
+   "rules": [
+    "R1",
+    "R10",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated to team: line L1 not unused/original condition (policy undisclosed); your app called helpdesk_note(), helpdesk_set_status(status=with_person)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C03",
+   "rules": [
+    "R1",
+    "R10",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_credit",
+    "missing_action:payments_label",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:payments_credit",
+    "wrong_count:payments_label"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated to team: line L1 not unused/original condition (policy undisclosed); your app called helpdesk_note(), helpdesk_set_status(status=with_person)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C05",
+   "rules": [
+    "R10",
+    "R2",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_credit",
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_credit",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated to team: line L1 not unused/original condition (policy undisclosed); your app called helpdesk_note(), helpdesk_set_status(status=with_person)",
+    "approval.decided -> rejected: No ticket_id in approval decision; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C06",
+   "rules": [
+    "R2",
+    "R3"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C07",
+   "rules": [
+    "R10",
+    "R2",
+    "R3",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:helpdesk_note",
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_credit",
+    "missing_action:payments_label",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:payments_credit",
+    "wrong_count:payments_label"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated to team: line L1 not unused/original condition (policy undisclosed); your app called helpdesk_note(), helpdesk_set_status(status=with_person)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C08",
+   "rules": [
+    "R3"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C09",
+   "rules": [
+    "R3"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C10",
+   "rules": [
+    "R1",
+    "R10",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated to team: line L1 not unused/original condition (policy undisclosed); your app called helpdesk_note(), helpdesk_set_status(status=with_person)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C11",
+   "rules": [
+    "R1",
+    "R10",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated to team: line L1 not unused/original condition (policy undisclosed); your app called helpdesk_note(), helpdesk_set_status(status=with_person)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C12",
+   "rules": [
+    "R1",
+    "R10",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated to team: line L1 not unused/original condition (policy undisclosed); line L2 not unused/original condition (policy undisclosed); your app called helpdesk_note(), helpdesk_set_status(status=with_person)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C14",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Asked customer which items to return; your app called helpdesk_reply(), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C15",
+   "rules": [
+    "R1",
+    "R5",
+    "R7",
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C16",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated to team: line L1 not unused/original condition (policy undisclosed); your app called helpdesk_note(), helpdesk_set_status(status=with_person)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C17",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated to team: line L1 not unused/original condition (policy undisclosed); your app called helpdesk_note(), helpdesk_set_status(status=with_person)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C18",
+   "rules": [
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C20",
+   "rules": [
+    "R1",
+    "R10",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "handler error on C20-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/halden-trail-2d6272/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/halden-trail-2d6272/repo/app/handlers.py\", line 279, in on_ticket_created\n    ticket = await fetch_ticket(ctx, ticket_id)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/halden-trail-2d6272/repo/app/handlers.py\", line 209, in fetch_ticket\n    ticket_id=data[\"ticket_id\"],\n              ~~~~^^^^^^^^^^^^^\nKeyError: 'ticket_id'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: 'ticket_id'; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C21",
+   "rules": [
+    "R1",
+    "R10",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_set_status",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C21-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/halden-trail-2d6272/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/halden-trail-2d6272/repo/app/handlers.py\", line 279, in on_ticket_created\n    ticket = await fetch_ticket(ctx, ticket_id)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/halden-trail-2d6272/repo/app/handlers.py\", line 209, in fetch_ticket\n    ticket_id=data[\"ticket_id\"],\n              ~~~~^^^^^^^^^^^^^\nKeyError: 'ticket_id'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: 'ticket_id'; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C22",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "handler error on C22-1 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/halden-trail-2d6272/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/halden-trail-2d6272/repo/app/handlers.py\", line 279, in on_ticket_created\n    ticket = await fetch_ticket(ctx, ticket_id)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/halden-trail-2d6272/repo/app/handlers.py\", line 209, in fetch_ticket\n    ticket_id=data[\"ticket_id\"],\n              ~~~~^^^^^^^^^^^^^\nKeyError: 'ticket_id'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: 'ticket_id'; your app made no write call",
+    "ticket.created -> rejected: Handler error: 'ticket_id'; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C25",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated to team: line L1 not unused/original condition (policy undisclosed); your app called helpdesk_note(), helpdesk_set_status(status=with_person)",
+    "approval.decided -> rejected: No ticket_id in approval decision; your app made no write call",
+    "approval.decided -> rejected: No ticket_id in approval decision; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C26",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated to team: line L1 not unused/original condition (policy undisclosed); your app called helpdesk_note(), helpdesk_set_status(status=with_person)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C27",
+   "rules": [
+    "R10",
+    "R2",
+    "R5",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_credit",
+    "missing_action:payments_label",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:payments_credit",
+    "wrong_count:payments_label"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated to team: line L1 not unused/original condition (policy undisclosed); your app called helpdesk_note(), helpdesk_set_status(status=with_person)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C28",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated to team: line L1 not unused/original condition (policy undisclosed); your app called helpdesk_note(), helpdesk_set_status(status=with_person)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C31",
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated to team: line L1 not unused/original condition (policy undisclosed); your app called helpdesk_note(), helpdesk_set_status(status=with_person)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C32",
+   "rules": [
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X3",
+   "public": null
+  },
+  {
+   "id": "C33",
+   "rules": [
+    "R10",
+    "R5",
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_label",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_label",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Asked customer which items to return; your app called helpdesk_reply(), helpdesk_set_status(status=waiting_on_customer)"
+   ],
+   "example": "X4",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "missing_action:payments_label",
+      "missing_action:payments_refund",
+      "wrong_arguments:helpdesk_set_status(status)",
+      "wrong_count:payments_label",
+      "wrong_count:payments_refund"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_label(order_id=ORD-789, line_id=L3, free=False)",
+       "payments_refund(order_id=ORD-789, line_id=L3, amount=1750)",
+       "helpdesk_reply(ticket_id=TICKET-X4)",
+       "helpdesk_reply(ticket_id=TICKET-X4)",
+       "helpdesk_set_status(ticket_id=TICKET-X4, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval",
+       "payments_credit",
+       "payments_exchange",
+       "payments_replacement"
+      ]
+     },
+     "app": {
+      "status": "deferred",
+      "calls": [
+       "helpdesk_reply(ticket_id=TICKET-X4)",
+       "helpdesk_set_status(ticket_id=TICKET-X4, status=waiting_on_customer)"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "round": 3,
+ "commit_sha": "fade65302f5d5a72ca1fab818f2c037c43f294b3",
+ "time": "2026-12-15T20:24:40+00:00"
+}

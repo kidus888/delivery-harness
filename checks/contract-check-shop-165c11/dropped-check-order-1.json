@@ -1,0 +1,7 @@
+[
+ {
+  "example": "X5",
+  "check": null,
+  "reason": "malformed: needs steps, each with deliver.kind and an expect block"
+ }
+]

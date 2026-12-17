@@ -82,3 +82,15 @@ and then 32,000 tokens reasoning and gave no answer (three calls of 177–235 s)
 
 Super stays on Ultra's route for new products; it stopped on the cases Ultra's round 1 also failed (paying after an
 approval) and on label calls its checks forbid.
+
+## llm-pick/
+
+`ctx.llm_pick` (the kit helper an app uses to find which order lines a customer means) against the real reading
+model, Laguna XS 2.1 on NVIDIA, 2026-12-17. `run.py` makes `result.json`. The first two messages are the ones Halden
+run 3's app answered "No matching items found" for (checks C08 and C01). Result: 8 of 8 right.
+
+Before that result, two changes. A first version (6 cases, no shipping line) had 5 of 6 right; the miss was the
+message with a hidden instruction, where the model named no line. Then a replay of run 3 showed the builder passing
+the shipping line to `llm_pick` with the product, so "the only option" never applied and 8 checks asked the customer
+which item. The reading model is now told to take the only option a customer could be returning (not shipping or a
+fee), and two cases with a shipping line were added.

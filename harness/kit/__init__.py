@@ -337,7 +337,9 @@ class Ctx:
         out = await self.llm_json(
             task + f" Answer with the `{key}` values of the options the customer means.",
             {"message": text, "options": options},
-            {"ids": f"list of the `{key}` values from options that the customer means; [] if the message names none of them",
+            {"ids": f"list of the `{key}` values from options that the customer means; when the message does not say which "
+                    "item but only one option is something a customer could be returning (not shipping, a fee or the like), "
+                    "that one; [] if it cannot be told",
              "names_none": "boolean: true if the message does not say which item"},
         )
         ids = out.get("ids") if isinstance(out.get("ids"), list) else ([out["ids"]] if out.get("ids") else [])

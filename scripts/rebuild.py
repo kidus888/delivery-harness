@@ -34,6 +34,7 @@ async def main() -> None:
     ap.add_argument("--out", type=Path, default=Path("/tmp/rebuild"))
     ap.add_argument("--regate", type=Path, nargs="*", help="handlers files to gate again with the current judge; no building")
     ap.add_argument("--conform", action="store_true", help="first make the checks' data the types their systems use (stages.conform_fixtures)")
+    ap.add_argument("--examine", action="store_true", help="write fresh checks from the mold first (with reference records), instead of the run's own")
     ap.add_argument("--start", type=Path, help="begin from this handlers file (fix rounds only) instead of building from the mold")
     a = ap.parse_args()
     config.load_env()
@@ -43,13 +44,18 @@ async def main() -> None:
     shutil.copytree(src, tree, ignore=shutil.ignore_patterns(".git", "__pycache__"))
     mold = yaml.safe_load((tree / "mold.yaml").read_text())
     pid = src.parent.name
-    checks = json.loads(Path(glob.glob(f"{a.work}/examiner/{pid}/checks-{a.version}.json")[0]).read_text())
+    found = glob.glob(f"{a.work}/examiner/{pid}/checks-{a.version}.json")
+    checks = json.loads(Path(found[0]).read_text()) if found else []
     config.WORK = a.out
-    gate.save_checks(pid, a.version, checks)
     store = Store(a.out / "rebuild.db")
     order = {"order_id": "rebuild", "run_id": "rebuild", "product_id": pid, "client_name": mold.get("client", ""), "request_text": mold.get("request", "")}
     store.put("orders", order_id="rebuild", run_id="rebuild", kind="new_product", product_id=pid, body={}, state="", created=0)
     models = Models(config.routes(), store)
+    if a.examine:
+        er = StageRun(id="ex", product_id=pid, order_id="rebuild", run_id="rebuild", stage="examine", harness="examiner", model="")
+        checks = await stages.examine(models, order, er, mold, store_dir=gate.store_dir(pid))
+        print(f"examined: {len(checks)} checks; {er.note}", flush=True)
+    gate.save_checks(pid, a.version, checks)
     tools = [{"name": s["tool"], "description": s.get("description", ""), "input_schema": s.get("input_schema")} for s in mold["services"]]
     g = mold.get("guiderails") or {}
     guard = {"money_tools": g.get("money_tools") or {}, "approval_limit": g.get("approval_limit")}

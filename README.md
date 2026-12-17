@@ -4,11 +4,15 @@ TRP2 Week 2. A delivery harness: it takes a client's order through an MCP front 
 interviews the client's people, writes a mold, has a builder write the app, gates it with checks the builder
 cannot read, deploys it, carries its live traffic, and ships change orders beside the live version.
 
-Status (2026-12-14): the whole path runs against a local stand-in for Sim Hours (`fakeworld/`), offline with a
-scripted model (`tests/e2e_offline.sh`, `tests/e2e_restart.sh`) and with real models on NVIDIA's API
-(`tests/e2e_real.sh`; measurements in `evidence/`). It has **not yet run against the real Sim Hours**.
+Status (2026-12-17): the harness has run in Sim Hours four times: the Factory contract check and three Halden Trail
+runs (scores 57, 59, 59). In each Halden run every delivery was answered in time with no unsafe money and nothing
+repeated, but the gate refused the built app and the harness's safe fallback served the shift. What it cost and how
+long it took: `RESULTS.md`; every release: `RELEASES.md`; what is claimed and what is not yet true: `CLAIMS.md`.
+Offline, the whole path also runs against a local stand-in for Sim Hours (`fakeworld/`) with a scripted model, and
+the Docker image runs it with only the Final's `SIMHOURS_*` variables.
 
-For a Sim Hours run: put the registration secret in `.env` as `HARNESS_SECRET`, start `scripts/serve.sh`, expose
+For a Sim Hours run: put the registration secret in `.env` as `HARNESS_SECRET` (`scripts/set_secret.sh` asks for it
+without showing it; `scripts/set_secret.sh NVIDIA_API_KEY` does the same for a model key), start `scripts/serve.sh`, expose
 port 8080 at an https address (for example `sudo tailscale funnel --bg 8080`), register `https://<address>/mcp` in
 Sim Hours as a Harness (Factory contract v1), then run `uv run python scripts/report.py` after the run.
 
@@ -29,6 +33,8 @@ Sim Hours as a Harness (Factory contract v1), then run `uv run python scripts/re
 | `tests/` | Unit tests; `stub_model.py` and `fixtures/` are test-only (a scripted model and a hand-written refund desk) |
 | `scripts/` | `report.py` (RELEASES.md, RESULTS.md); development tools `rebuild.py` (repeat build and gate for an earlier run) and `examiner_trial.py` (compare models on the examiner's task) |
 | `evidence/` | Measurements behind routing changes and claims (see its README) |
+| `RESULTS.md`, `RELEASES.md` | Cost and time per stage, order and delivery, the routing changes, and every release; written by `scripts/report.py` from the records |
+| `checks/` | The examiner's checks and every gate round, published after the runs (builders never see them) |
 
 Records are written as files: `ledger/`, `conversations/`, `deliveries/`, `releases/` (under `HARNESS_RECORDS`,
 by default the repository root). Checks and gate records live in `var/examiner/<product>/`, outside every product
@@ -46,7 +52,9 @@ tests/e2e_offline.sh --contract-check               # contract check, offline
 tests/e2e_offline.sh                                # a whole run offline with the scripted model
 tests/e2e_restart.sh                                # the offline run, with the front door killed mid-build and restarted
 tests/e2e_real.sh                                   # a whole run with real models against the local stand-in
-tests/e2e_container.sh                              # the offline run against the Docker image, with only SIMHOURS_* set
+docker build --platform linux/amd64 -t delivery-harness:dev .
+tests/e2e_container.sh                              # the offline run against the image, with only SIMHOURS_* set; every
+                                                    # release commit must reach the git remote (BUDGET=0.05 tests a budget stop)
 uv run python scripts/report.py                     # RELEASES.md and RESULTS.md from ledger/, deliveries/, releases/
 
 # against the stand-in with real models (needs a model key in .env):
@@ -63,9 +71,11 @@ sandbox the `SIMHOURS_*` variables are read directly. Kill switch: create `var/K
 
 - `native` (interview, mold, plan), `examiner` (checks), `mini` (the in-house builder: the whole file from the
   mold, then search/replace edits from the gate's verdict), `gate` (runs checks; no model), `kit` (the live app's reading of customer text).
-- Models (NVIDIA's free API, `NVIDIA_API_KEY`): Nemotron 3 Ultra (analyse, implement, and the examiner since NVIDIA
-  retired Mistral Large 4 on 2026-12-15), Laguna XS 2.1 (plan, the live app's reading of customer text). Why each: `config/routes.yaml`
-  and `DESIGN.md`. In the Sim Hours sandbox every route goes to the metered service Sim Hours provides.
+- Models (NVIDIA's free API, `NVIDIA_API_KEY`): Nemotron 3 Ultra (analyse, implement, fix rounds with thinking off,
+  and the examiner since NVIDIA retired Mistral Large 4 on 2026-12-15), Laguna XS 2.1 (plan, the live app's reading of
+  customer text). Backups when Ultra stops answering: Nemotron 3.5 Super (thinking off), then Kimi K3.1 Pro. Why each:
+  `config/routes.yaml`, `config/routing-changes.yaml` and `DESIGN.md`. In the Sim Hours sandbox every route goes to
+  the metered service Sim Hours provides, picked by the preferences in `config/routes.yaml`.
 
 ## Known gaps
 
@@ -74,5 +84,5 @@ Listed in `CLAIMS.md`, with the files behind each claim.
 ## Credit
 
 Everything in this repository was written for this assignment. Libraries: the MCP Python SDK, Starlette, uvicorn,
-httpx2, PyYAML, PyJWT. Ideas: holdout checks (McCarthy 2026), mutation testing (DeMillo et al. 1978), blue-green
+httpx2, PyYAML, PyJWT. Specification: Standard Webhooks (standardwebhooks.com), whose signature scheme Sim Hours uses; `tests/test_harness.py::test_signature_check` uses the specification's published example key and message, which is why secret scanners flag that file. Ideas: holdout checks (McCarthy 2026), mutation testing (DeMillo et al. 1978), blue-green
 release (Fowler 2010), the idempotency key (IETF draft), as cited in the Week 2 brief.

@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import yaml
 
+from harness.orders import Factory
 from harness import config, gate, stages
 from harness.llm import Models
 from harness.store import StageRun, Store
@@ -56,9 +57,12 @@ async def main() -> None:
         checks = await stages.examine(models, order, er, mold, store_dir=gate.store_dir(pid))
         print(f"examined: {len(checks)} checks; {er.note}", flush=True)
     gate.save_checks(pid, a.version, checks)
+    ref_file = gate.store_dir(pid) / "reference.json"
+    reference = json.loads(ref_file.read_text()) if ref_file.exists() else None
+    print(f"builder sees reference records: {bool(reference)}", flush=True)
     tools = [{"name": s["tool"], "description": s.get("description", ""), "input_schema": s.get("input_schema")} for s in mold["services"]]
     g = mold.get("guiderails") or {}
-    guard = {"money_tools": g.get("money_tools") or {}, "approval_limit": g.get("approval_limit")}
+    guard = Factory._guard(mold)
     llm = models.model("intake")
     if a.conform:
         dropped: list[dict] = []
@@ -77,7 +81,7 @@ async def main() -> None:
         return
     issues = [{"number": 1, "title": "Build the app from the mold", "body": "Every rule in the mold is applied."}]
     run = StageRun(id="rb", product_id=pid, order_id="rebuild", run_id="rebuild", stage="implement", harness="mini", model="")
-    code = a.start.read_text() if a.start else await stages.implement(models, order, run, mold, issues)
+    code = a.start.read_text() if a.start else await stages.implement(models, order, run, mold, issues, reference=reference)
     for rnd in range(1, a.rounds + 2):
         (tree / "app" / "handlers.py").write_text(code)
         (a.out / f"handlers-round{rnd}.py").write_text(code)
@@ -86,7 +90,7 @@ async def main() -> None:
         print(f"round {rnd}: {rec['passed']}/{rec['checks']} pass; builder tokens so far {run.tokens_in} in, {run.tokens_out} out", flush=True)
         if rec["passed"] == rec["checks"] or rnd > a.rounds:
             break
-        code = await stages.implement(models, order, run, mold, issues, current=code, verdict=gate.verdict_for_builder(rec))
+        code = await stages.implement(models, order, run, mold, issues, current=code, verdict=gate.verdict_for_builder(rec), reference=reference)
 
 
 if __name__ == "__main__":

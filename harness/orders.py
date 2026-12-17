@@ -149,7 +149,11 @@ class Factory:
     @staticmethod
     def _guard(mold: dict) -> dict:
         g = mold.get("guiderails") or {}
-        return {"money_tools": g.get("money_tools") or {}, "approval_limit": g.get("approval_limit")}
+        asks = g.get("approval_tool")
+        # asking for approval moves no money: a mold that lists the approval tool as a money tool would block
+        # every request above the limit, the very requests that need it
+        money = {t: f for t, f in (g.get("money_tools") or {}).items() if t != asks and "approval" not in t}
+        return {"money_tools": money, "approval_limit": g.get("approval_limit")}
 
     def _release_by(self, order: dict, change: bool) -> float | None:
         """When this order's release must be in (epoch seconds): the world's expires_at, less the time the shift
@@ -202,12 +206,16 @@ class Factory:
             for i in issues:
                 i["number"] = repo.issue(i["title"], f"{i.get('body', '')}\n\nRules: {', '.join(i.get('rules') or [])}")
             with self._stage(order, models, build_stage) as sr:
-                code = await stages.implement(models, order, sr, mold, issues, current=current)
+                code = await stages.implement(models, order, sr, mold, issues, current=current, reference=reference)
                 repo.write("app/handlers.py", code)
                 sr.commit_sha = repo.commit(f"feat({version}): {'apply change' if change else 'build the app from the mold'}", [i["number"] for i in issues], sr.id, order["run_id"])
                 return sr.commit_sha
 
         self.set(order, "building", "plan+examine+implement")
+        # the reference records first: the examiner's checks and the builder's code read every field the same way
+        with self._stage(order, models, "examine_change" if change else "examine") as sr:
+            reference = await stages.reference_for(models, order, sr, mold, gate.store_dir(pid), "examine_change" if change else "examine")
+            sr.note = f"reference records for {sorted(reference['records'])}"
         tools, guard, llm = self._tools(mold), self._guard(mold), models.model("intake")
         deadline = self._release_by(order, bool(change))
         gate_secs = 300.0                                    # until measured: one gate round
@@ -284,7 +292,7 @@ class Factory:
             t_fix = time.time()
             try:
                 with self._stage(order, models, fix_stage) as sr:
-                    code = await stages.implement(models, order, sr, mold, [{"number": n, "title": "Make the failing rules pass", "body": ""}], current=current, verdict=verdict)
+                    code = await stages.implement(models, order, sr, mold, [{"number": n, "title": "Make the failing rules pass", "body": ""}], current=current, verdict=verdict, reference=reference)
                     repo.write("app/handlers.py", code)
                     sha = sr.commit_sha = repo.commit(f"fix({version}): gate round {rnd} failures", [n], sr.id, order["run_id"])
             except stages.NoValidFile as e:              # no fix passed the code check: release the best version so far

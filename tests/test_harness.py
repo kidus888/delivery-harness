@@ -630,3 +630,11 @@ def test_check_data_takes_the_tools_usual_shape():
     real = [{"tool": "payments_get_order", "result": {"order": {"order_id": "O", "lines": []}}}]
     c = [{"id": "F", "world": {"payments_get_order": [{"args": {}, "result": {"order_id": "O", "lines": []}}]}}]
     assert stages.conform_shapes(c, real) == 1 and c[0]["world"]["payments_get_order"][0]["result"] == {"order": {"order_id": "O", "lines": []}}
+
+
+def test_approval_tool_is_never_guarded():
+    """A mold that lists the approval tool among money tools must not block asking for approval."""
+    from harness.orders import Factory
+    g = Factory._guard({"guiderails": {"money_tools": {"payments_refund": "amount", "teamchat_request_approval": "amount"},
+                                      "approval_limit": 25000, "approval_tool": "teamchat_request_approval"}})
+    assert g == {"money_tools": {"payments_refund": "amount"}, "approval_limit": 25000}

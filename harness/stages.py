@@ -444,8 +444,11 @@ them differently (one wraps the ticket in {"ticket": ...}, one writes a count wh
 app fails some of the checks. Write the ONE reference record each read tool returns for an ordinary case, which every
 examiner will copy, varying only the values a case needs.
 
-Follow the tool descriptions and any real SAMPLES exactly: the same fields, nesting and types. Where a description lists
-fields without saying what a number means, decide it once from the rest of the description and the mold and say so.
+Follow the tool descriptions and any real SAMPLES exactly: the same fields, nesting and types. The mold is the
+specification the app is built from: where its rules, computation or examples use a field in a certain way (as an
+amount in cents, a count, a date), give the field exactly that meaning, or the checks contradict the specification
+and a correct app fails them. Where neither the descriptions nor the mold settle what a number means, decide it once
+and say so.
 Answer with JSON only:
 {"records": {"<read tool>": <its result for an ordinary case>},
  "meanings": {"<read tool>.<field>": "what it is and its unit, e.g. 'amount still refundable on this line, in cents'"}}"""
@@ -478,20 +481,31 @@ CROSS = [
 ]
 
 
+def examiner_base(mold: dict) -> str:
+    slim = {k: v for k, v in mold.items() if k not in ("services", "request")}
+    return (f"MOLD:\n{dump(slim)}\n\nTOOLS (writes take idempotency_key, which you leave out):\n"
+            + "\n".join(f"- {t['tool']} [{'write' if t['writes'] else 'read'}] args={json.dumps((t['input_schema'] or {}).get('properties') or {})[:400]} : {t['description'][:240]}"
+                        for t in mold.get("services") or []))
+
+
+async def reference_for(models: Models, order: dict, run: StageRun, mold: dict, store_dir=None, stage: str = "examine") -> dict:
+    """The reference records for this product (written once, then read from the check store), read tools only."""
+    ref = await reference_records(models, order, run, stage, examiner_base(mold), store_dir)
+    reads = {t["tool"] for t in mold.get("services") or [] if not t.get("writes")}
+    return {"records": {k: v for k, v in (ref.get("records") or {}).items() if k in reads}, "meanings": ref.get("meanings") or {}}
+
+
 async def examine(models: Models, order: dict, run: StageRun, mold: dict, focus: list[str] | None = None, store_dir=None, stage: str = "examine") -> list[dict]:
     """Checks for every rule (one rule per call, a few calls at a time) and for the cross-cutting duties.
     Malformed checks are dropped; each drop and its reason is kept beside the checks."""
     rules = mold.get("rules") or []
-    slim = {k: v for k, v in mold.items() if k not in ("services", "request")}
     tools = mold.get("services") or []
-    base = (f"MOLD:\n{dump(slim)}\n\nTOOLS (writes take idempotency_key, which you leave out):\n"
-            + "\n".join(f"- {t['tool']} [{'write' if t['writes'] else 'read'}] args={json.dumps((t['input_schema'] or {}).get('properties') or {})[:400]} : {t['description'][:240]}" for t in tools))
+    base = examiner_base(mold)
     targets = [r for r in rules + CROSS if focus is None or r["id"] in focus]
     sem = asyncio.Semaphore(6)
     dropped: list[dict] = []
-    reads = {t["tool"] for t in tools if not t.get("writes")}
-    ref = await reference_records(models, order, run, stage, base, store_dir)
-    ref_records = {k: v for k, v in (ref.get("records") or {}).items() if k in reads}
+    ref = await reference_for(models, order, run, mold, store_dir, stage)
+    ref_records = ref["records"]
     if ref_records:
         base += ("\n\nREFERENCE RECORDS: every check's results for these read tools have exactly these fields, nesting, types "
                  "and meanings; change only the values a case needs:\n" + json.dumps(ref_records, default=str)[:12000]
@@ -979,9 +993,16 @@ def undefined_names(code: str) -> list[str]:
     return [f"line {m.lineno}: {m.message_args[0]}" for m in found if isinstance(m, messages.UndefinedName)]
 
 
-async def implement(models: Models, order: dict, run: StageRun, mold: dict, issues: list[dict], current: str = "", verdict: str = "") -> str:
-    """One builder turn: the whole file from the mold, or, on a fix, edits to the current file from the gate's verdict."""
-    user = f"MOLD:\n{dump({k: v for k, v in mold.items() if k != 'request'})}\n\nISSUES TO CLOSE:\n" + "\n".join(f"#{i.get('number', '?')} {i['title']}: {i.get('body', '')}" for i in issues)
+async def implement(models: Models, order: dict, run: StageRun, mold: dict, issues: list[dict], current: str = "", verdict: str = "",
+                    reference: dict | None = None) -> str:
+    """One builder turn: the whole file from the mold, or, on a fix, edits to the current file from the gate's verdict.
+    `reference`: how the client's read tools answer and what each field means, the same records the checks copy."""
+    user = f"MOLD:\n{dump({k: v for k, v in mold.items() if k != 'request'})}\n\n"
+    if reference and reference.get("records"):
+        user += ("RECORDS: what the client's read tools return for an ordinary case, and what each field means. Read every "
+                 "field with this meaning; where the mold's computation uses a field otherwise, this meaning wins:\n"
+                 + json.dumps(reference["records"], default=str)[:12000] + "\nFIELD MEANINGS:\n" + json.dumps(reference.get("meanings") or {}, default=str)[:4000] + "\n\n")
+    user += "ISSUES TO CLOSE:\n" + "\n".join(f"#{i.get('number', '?')} {i['title']}: {i.get('body', '')}" for i in issues)
     if current:
         user += f"\n\nTHE CURRENT app/handlers.py:\n```python\n{current}\n```"
     if verdict:

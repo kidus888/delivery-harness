@@ -2,7 +2,8 @@
 # The whole path offline: stub model + local stand-in for Sim Hours + the real harness. Usage: tests/e2e_offline.sh [--contract-check]
 set -u
 cd "$(dirname "$0")/.."
-export HARNESS_WORK="${HARNESS_WORK:-$(mktemp -d)}" HARNESS_RECORDS="$HARNESS_WORK/records" HARNESS_SECRET=local-dev-secret
+export HARNESS_WORK="${HARNESS_WORK:-$(mktemp -d)}"
+export HARNESS_RECORDS="$HARNESS_WORK/records" HARNESS_SECRET=local-dev-secret
 mkdir -p "$HARNESS_WORK"
 export PORT="${PORT:-8080}" STUB_PORT="${STUB_PORT:-9200}"
 export MODEL_PROVIDER=gateway SIMHOURS_MODEL_OPENAI_BASE_URL="http://127.0.0.1:$STUB_PORT/v1" SIMHOURS_MODEL_API_KEY=stub

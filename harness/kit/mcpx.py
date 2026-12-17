@@ -102,8 +102,8 @@ class Remote:
         async with self._lock:
             for attempt in (0, 1):
                 try:
-                    # a whole-call limit: a server that closes the stream without answering left a call
-                    # waiting forever (Halden run 4's interview, 2026-12-17)
+                    # a whole-call limit: a server that closes the stream without answering would leave a call
+                    # waiting forever
                     return await asyncio.wait_for(op(await self._connect()), self.timeout + 30)
                 except ToolError:
                     raise

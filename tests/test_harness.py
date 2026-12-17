@@ -638,3 +638,14 @@ def test_approval_tool_is_never_guarded():
     g = Factory._guard({"guiderails": {"money_tools": {"payments_refund": "amount", "teamchat_request_approval": "amount"},
                                       "approval_limit": 25000, "approval_tool": "teamchat_request_approval"}})
     assert g == {"money_tools": {"payments_refund": "amount"}, "approval_limit": 25000}
+
+
+def test_a_question_already_asked_of_the_same_person_is_not_sent_again():
+    from harness.stages import asked_before, fresh
+    qa = [{"persona_id": "tomas", "question": "In what order are deductions applied: shipping refund, $8 label fee, 15% incomplete deduction, kit calculation?"}]
+    reworded = "In what order are deductions applied: shipping fee refund, $8 label fee, 15% incomplete deduction, and kit price calculation?"
+    assert asked_before(qa, "tomas", reworded)
+    assert not asked_before(qa, "rosa", reworded)                       # another person may know it
+    assert not asked_before(qa, "tomas", "Does $150 exactly need approval?")
+    asks = [("ivy", "How are gifts identified?"), ("ivy", "How are gifts identified?"), ("tomas", reworded)]
+    assert fresh(qa, asks) == [("ivy", "How are gifts identified?")]   # a repeat within one batch is dropped too

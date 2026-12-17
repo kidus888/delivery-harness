@@ -102,7 +102,11 @@ async def interview(models: Models, store: Store, order: dict, run: StageRun, wo
                 f"QUESTIONS AND ANSWERS SO FAR:\n" + transcript(qa)
                 + f"\n\nRound {rnd + 1} of {max_rounds}. Questions left: {left}.")
         plan = await models.chat_json(run.stage, order, run, INTERVIEW, user, wrap="questions", max_tokens=6000)
-        asks = [q for q in (plan.get("questions") or []) if isinstance(q, dict) and q.get("persona_id") and q.get("question")][:min(8, left)]
+        asks = [q for q in (plan.get("questions") or []) if isinstance(q, dict) and q.get("persona_id") and q.get("question")]
+        keep = fresh(qa, [(q["persona_id"], first_question(q["question"])) for q in asks])
+        if len(keep) < len(asks):
+            print(f"  interview round {rnd + 1}: {len(asks) - len(keep)} question(s) already asked of the same person, not sent", flush=True)
+        asks = [{"persona_id": pid, "question": q} for pid, q in keep][:min(8, left)]
 
         async def ask(q):
             try:
@@ -148,6 +152,41 @@ def first_question(q: str) -> str:
     if 0 < i < len(q) - 1 and i >= 20:
         q = q[:i + 1]
     return q[:500]
+
+
+_STOP = set("a an the of to for in on is are was be do does did what which how when who whom whose why should would can could "
+             "it its this that these those and or if any all each per with by at from as your you we our us there their".split())
+
+
+def _words(q: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9$%]+", str(q).lower()) if w not in _STOP}
+
+
+def asked_before(qa: list[dict], persona_id: str, question: str, cutoff: float = 0.5) -> bool:
+    """True when this person was already asked this question, or one sharing most of its words. A person gives back
+    the fact that best matches the words, so a reworded repeat gets the same answer and costs a question."""
+    new = _words(question)
+    if not new:
+        return False
+    for x in qa:
+        if str(x.get("persona_id")) != str(persona_id):
+            continue
+        old = _words(x.get("question", ""))
+        if old and len(new & old) / len(new | old) >= cutoff:
+            return True
+    return False
+
+
+def fresh(qa: list[dict], asks: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """The (persona_id, question) pairs not asked before, also within the same batch."""
+    seen = list(qa)
+    out = []
+    for pid, q in asks:
+        if asked_before(seen, pid, q):
+            continue
+        out.append((pid, q))
+        seen.append({"persona_id": pid, "question": q})
+    return out
 
 
 def transcript(qa: list[dict]) -> str:
@@ -280,7 +319,14 @@ async def coverage_sweep(models: Models, store: Store, order: dict, run: StageRu
     for t in [t for t in topics if isinstance(t, dict) and t.get("question")]:
         named = [p for p in (t.get("people") or []) if p in people] if isinstance(t.get("people"), list) else []
         asks += [(t, pid) for pid in (named if len(named) >= 2 else people)]
-    asks = asks[:budget]
+    keep = fresh(qa, [(pid, first_question(t["question"])) for t, pid in asks])
+    picked = []
+    for t, pid in asks:                     # each kept pair once, in order
+        pair = (pid, first_question(t["question"]))
+        if pair in keep:
+            keep.remove(pair)
+            picked.append((t, pid))
+    asks = picked[:budget]
 
     async def ask(t, pid):
         try:

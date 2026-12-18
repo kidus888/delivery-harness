@@ -649,3 +649,36 @@ def test_a_question_already_asked_of_the_same_person_is_not_sent_again():
     assert not asked_before(qa, "tomas", "Does $150 exactly need approval?")
     asks = [("ivy", "How are gifts identified?"), ("ivy", "How are gifts identified?"), ("tomas", reworded)]
     assert fresh(qa, asks) == [("ivy", "How are gifts identified?")]   # a repeat within one batch is dropped too
+
+
+def test_calendar_helpers_give_weekdays_iso_weeks_and_cutoffs_in_the_clients_time_zone():
+    from datetime import date
+    from harness.kit import add_weeks, cutoff_for, days_between, first_open, iso_week
+    tz = "Europe/Dublin"
+    assert iso_week(date(2026, 1, 20)) == iso_week("2026-01-20") == "2026-W04"     # the Final's checks had W03 and W05
+    assert iso_week("2026-01-18T23:30:00Z", tz) == "2026-W03"                       # Sunday night in Dublin
+    assert add_weeks("2026-W52", 2) == "2027-W01"                                   # 2026 has 53 ISO weeks
+    assert cutoff_for(date(2026, 1, 20), "sun 18:00", tz).isoformat() == "2026-01-18T18:00:00+00:00"
+    assert first_open("2026-01-16T10:00:00Z", "tue", "sun 18:00", tz) == date(2026, 1, 20)
+    assert first_open("2026-01-18T18:00:00Z", "tue", "sun 18:00", tz) == date(2026, 1, 27)   # at the cutoff: closed
+    assert first_open("2026-06-14T17:30:00Z", "tue", "sun 18:00", tz) == date(2026, 6, 23)   # 18:00 Irish summer time is 17:00Z
+    assert days_between("2026-01-13T07:30:00", "2026-01-20T23:00:00Z", tz) == 7
+
+
+def test_handlers_may_import_the_calendar_helpers_from_the_kit():
+    from harness import stages
+    code = "from kit import handler, iso_week, first_open\n\n@handler('x')\nasync def h(ctx, p):\n    return ctx.handled(iso_week(first_open(ctx.now, 'tue', 'sun 18:00', 'UTC')))\n"
+    stages.check_code(code)
+
+
+def test_adjudication_sees_the_numbers_a_checks_world_holds_and_a_calendar_of_its_dates():
+    import json
+    from harness import stages
+    from harness.orders import ADJUDICATE, world_numbers
+    check = {"world": {"orders_get": [{"when": {"order_id": "O1"}, "result": {"total": 4800, "paid": True, "lines": [{"qty": 2}]}}],
+                       "payments_get": [{"when": {}, "result": {"refunded": 1200, "remaining": 3600.0}}]},
+             "steps": [{"expect": {"calls": [{"tool": "payments_refund", "args": {"amount": 1500}}]}}], "explain": "on 2026-01-20"}
+    assert world_numbers(check) == [2, 1200, 3600.0, 4800]          # not the expected 1500, not the flag
+    assert "nothing there holds" in ADJUDICATE
+    cal = stages.calendar_for(json.dumps(check), 4)
+    assert "2026-W04: Mon 2026-01-19, Tue 2026-01-20" in cal

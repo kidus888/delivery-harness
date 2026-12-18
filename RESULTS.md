@@ -64,6 +64,11 @@ The Final measured these: its score (57) was within the Halden runs' range (57 t
 
 - OpenRouter's free Nemotron 3 Ultra and Super as backups after NVIDIA's Super (`config/routes.yaml`). A trial only;
   see the routing changes below.
+- Calendar helpers in the kit and a printed calendar for the examiner and the adjudicator (claim 33); checks that
+  expect a value their own records do not hold are set aside (claim 34); builders read what was already refunded
+  before moving money (claim 35). Replayed offline on the Final's checks (`evidence/final-replay/`): the best v1 code
+  went from 22 of 31 to 27 of 31 after two fix rounds, and 27 of 28 with the three wrong-week checks set aside. Its
+  one remaining failure (C22) is unsafe, so the gate would still have refused it.
 
 <!-- GENERATED: scripts/report.py -->
 Generated from `ledger/`, `deliveries/` and `releases/`. Costs are measured where the provider reports cost and otherwise computed from reported tokens at the published prices in `config/routes.yaml`.

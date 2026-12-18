@@ -58,6 +58,9 @@ async def main() -> None:
         print(f"examined: {len(checks)} checks; {er.note}", flush=True)
     gate.save_checks(pid, a.version, checks)
     ref_file = gate.store_dir(pid) / "reference.json"
+    run_ref = Path(f"{a.work}/examiner/{pid}/reference.json")
+    if not ref_file.exists() and run_ref.exists():         # the run's own reference records, as its builder saw them
+        shutil.copy(run_ref, ref_file)
     reference = json.loads(ref_file.read_text()) if ref_file.exists() else None
     print(f"builder sees reference records: {bool(reference)}", flush=True)
     tools = [{"name": s["tool"], "description": s.get("description", ""), "input_schema": s.get("input_schema")} for s in mold["services"]]

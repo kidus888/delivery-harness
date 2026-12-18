@@ -50,6 +50,19 @@ async def failed(ctx, payload, exc): ...
 - `ctx.handled(summary)`, `ctx.deferred(summary)` (accepted, finishes later, e.g. waiting for an
   approval or a customer), `ctx.rejected(summary)`: what the handler returns.
 
+Calendar helpers (plain functions, `from kit import iso_week, first_open, ...`). Weekdays, ISO weeks, local dates
+and cutoffs come from these, never from your own day counting:
+
+- `local_date(dt, tz)`: the date at that moment in time zone `tz` (e.g. "Europe/Dublin"); `local(dt, tz)` the datetime.
+- `iso_week(d)`: "2026-W04" for a date (or a datetime, read in `tz`: `iso_week(dt, tz)`). `week_start("2026-W04")`
+  is its Monday; `add_weeks("2026-W04", 2)` is "2026-W06".
+- `next_weekday("tue", after, tz)`: the next Tuesday from the local date of `after` (that date itself if it is one).
+- `cutoff_for(delivery_date, "sun 18:00", tz)`: when changes to that delivery close (the last Sunday on or before
+  it, 18:00 local). Also "18:00" (on the delivery date) or a `timedelta` before the delivery date's start.
+- `first_open(ctx.now, "tue", "sun 18:00", tz)`: the first Tuesday delivery whose cutoff has not passed: the one a
+  change made now applies to. Its week is `iso_week(first_open(...))`.
+- `days_between(earlier, later, tz)`: calendar days between the local dates (same day: 0).
+
 Rules for handlers:
 
 1. Decide with plain code. Dates, amounts, limits and rule order are arithmetic, not a model's opinion.
@@ -68,3 +81,8 @@ Rules for handlers:
    starting with `kit:` belong to the kit. Money tools go through `ctx.act`; `ctx.call` refuses them.
    Only `ctx.call`, `ctx.act`, `ctx.llm_json`, `ctx.llm_pick` and `ctx.lock` are async; `ctx.state.*`, `ctx.did`,
    `ctx.approval_decided`, `ctx.handled`, `ctx.deferred` and `ctx.rejected` are plain calls.
+8. Before moving money on a case, read what has already moved (the payment record's refunded, credited or
+   remaining amounts, earlier refunds for the same item) and pay only what is still owed. Never refund or credit an
+   item again that the records show was already refunded or credited, and never more than remains. When the order
+   already shows a refund or credit and the records cannot show it was for a different item, move no money: it may be
+   the same claim again (look for the customer's other tickets on the order) or a case for a person.

@@ -18,6 +18,9 @@ from datetime import datetime
 from typing import Any, Awaitable, Callable
 
 from .mcpx import Remote, ToolError
+from . import dates
+from .dates import (add_weeks, at, cutoff_for, days_between, first_open, iso_week, local, local_date,
+                    next_weekday, week_start, weekday)
 
 HANDLERS: dict[str, Callable[["Ctx", dict], Awaitable[dict]]] = {}
 ON_ERROR: list[Callable] = []

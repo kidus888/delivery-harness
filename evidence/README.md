@@ -94,3 +94,9 @@ message with a hidden instruction, where the model named no line. Then a replay 
 the shipping line to `llm_pick` with the product, so "the only option" never applied and 8 checks asked the customer
 which item. The reading model is now told to take the only option a customer could be returning (not shipping or a
 fee), and two cases with a shipping line were added.
+
+## final-replay/
+
+Not from the stand-in: offline replays on the Final's own mold and checks (Larkspur Pantry, 2026-12-18), testing the
+calendar helpers, the adjudication of checks that expect values their records do not hold, and KIT.md rule 8.
+Details in `final-replay/README.md` (claims 33 to 35).

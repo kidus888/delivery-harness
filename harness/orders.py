@@ -23,7 +23,33 @@ ADJUDICATE = """An app keeps failing this check. Decide whether the CHECK is wro
 mold and the DUTIES alone, what must happen in the check's situation, then compare with what the check expects.
 The DUTIES hold for every product whether or not the mold repeats them (for example, the same case delivered again
 under a new request id changes nothing more).
+An app knows only what its tools return. Every value the check expects (an amount, a date, a week, an id) must follow
+from the check's own `world` records, its deliveries and the mold. If the check expects a value nothing there holds
+or yields (a price no record in its world carries, an amount from a table the tools never return), the check is
+wrong, however reasonable the value looks. NUMBERS IN THE CHECK'S WORLD lists every number its records hold; take each
+date's weekday and ISO week from CALENDAR, never by counting.
 Answer with JSON only: {"derivation": "...", "check_is_correct": true|false, "why": "..."}"""
+
+
+def world_numbers(check: dict) -> list:
+    """Every number in a check's world records (not in its expectations), so a re-derivation can see whether an
+    expected amount could have come from the data at all."""
+    out: list = []
+    def walk(v):
+        if isinstance(v, bool):
+            return
+        if isinstance(v, (int, float)):
+            out.append(v)
+        elif isinstance(v, dict):
+            for x in v.values():
+                walk(x)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x)
+    for fixtures in (check.get("world") or {}).values():
+        for f in fixtures if isinstance(fixtures, list) else [fixtures]:
+            walk(f.get("result") if isinstance(f, dict) else f)
+    return sorted(set(out))
 
 
 ORDER_ATTEMPTS, ORDER_PAUSE = 6, 120
@@ -369,7 +395,8 @@ class Factory:
         with self._stage(order, models, stage) as sr:
             async def one(c):
                 try:
-                    return await models.chat_json(stage, order, sr, ADJUDICATE, f"MOLD:\n{slim}\n\nDUTIES:\n{duties}\n\nCHECK:\n{json.dumps(c, indent=1)}", max_tokens=5000)
+                    return await models.chat_json(stage, order, sr, ADJUDICATE, f"MOLD:\n{slim}\n\nDUTIES:\n{duties}\n\nCHECK:\n{json.dumps(c, indent=1)}"
+                                                  f"\n\nNUMBERS IN THE CHECK'S WORLD: {world_numbers(c)}\n\nCALENDAR:\n{stages.calendar_for(json.dumps(c), 8)}", max_tokens=5000)
                 except Exception:
                     return {"check_is_correct": True}
             todo = [c for c in checks if c["id"] in stuck and not c.get("quarantined") and not c.get("adjudicated")]

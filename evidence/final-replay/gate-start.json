@@ -1,0 +1,569 @@
+{
+ "product_id": "larkspur-pantry-c6d4cb",
+ "version": "v1",
+ "checks": 31,
+ "passed": 22,
+ "pass_rate": 0.7097,
+ "results": [
+  {
+   "id": "C01",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_skip(week)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Skip processed for week 2026-W05; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"request_type\": \"skip\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C02",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_skip(week)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Skip processed for week 2026-W05; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"request_type\": \"skip\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C03",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C04",
+   "rules": [
+    "R2",
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C05",
+   "rules": [
+    "R2",
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C06",
+   "rules": [
+    "R2"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C07",
+   "rules": [
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C08",
+   "rules": [
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C09",
+   "rules": [
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C10",
+   "rules": [
+    "R1",
+    "R6",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_skip(week)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Skip processed for week 2026-W05; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"request_type\": \"skip\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C13",
+   "rules": [
+    "R1",
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_skip(week)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Skip processed for week 2026-W04; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"request_type\": \"skip\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C14",
+   "rules": [
+    "R1",
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_skip(week)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Skip processed for week 2026-W04; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"request_type\": \"skip\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C15",
+   "rules": [
+    "R1",
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C16",
+   "rules": [
+    "R1",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_skip(week)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Skip processed for week 2026-W04; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"request_type\": \"skip\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C18",
+   "rules": [
+    "R1",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_skip(week)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Skip processed for week 2026-W04; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"request_type\": \"skip\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C19",
+   "rules": [
+    "R10",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C20",
+   "rules": [
+    "R10",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C21",
+   "rules": [
+    "R10",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C22",
+   "rules": [
+    "R2",
+    "R4",
+    "R9",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:helpdesk_reply",
+    "forbidden_action:payments_refund",
+    "wrong_count:helpdesk_merge"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Refund issued for missing meal; your app called payments_refund(amount=1200), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"request_type\": \"complaint_missing\", \"injection_suspected\": false} | {\"ids\": [\"chicken tikka masala\"], \"names_none\": false, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C29",
+   "rules": [
+    "R2",
+    "R4",
+    "R9",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C30",
+   "rules": [
+    "R2",
+    "R4",
+    "R9",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C31",
+   "rules": [
+    "R1",
+    "R10",
+    "R2",
+    "R4",
+    "R9",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C32",
+   "rules": [
+    "R1",
+    "R10",
+    "R2",
+    "R4",
+    "R9",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C33",
+   "rules": [
+    "R1",
+    "R10",
+    "R2",
+    "R4",
+    "R9",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C34",
+   "rules": [
+    "R1",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X1",
+   "public": null
+  },
+  {
+   "id": "C35",
+   "rules": [
+    "R1",
+    "R3",
+    "R7"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X2",
+   "public": null
+  },
+  {
+   "id": "C36",
+   "rules": [
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X3",
+   "public": null
+  },
+  {
+   "id": "C37",
+   "rules": [
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X4",
+   "public": null
+  },
+  {
+   "id": "C38",
+   "rules": [
+    "R2"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X5",
+   "public": null
+  },
+  {
+   "id": "C40",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_skip(week)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Skip processed for week 2026-W05; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"request_type\": \"skip\", \"injection_suspected\": false}"
+   ],
+   "example": "X7",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_arguments:subscription_skip(week)"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "subscription_skip(subscription_id=SUB-20251101-003, week=2026-W04)",
+       "helpdesk_reply(ticket_id=TKT-20260118-001)",
+       "helpdesk_set_status(ticket_id=TKT-20260118-001, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval",
+       "payments_refund",
+       "payments_issue_credit"
+      ]
+     },
+     "app": {
+      "status": "handled",
+      "calls": [
+       "subscription_skip(subscription_id=SUB-20251101-003, week=2026-W05)",
+       "helpdesk_reply(ticket_id=TKT-20260118-001)",
+       "helpdesk_set_status(ticket_id=TKT-20260118-001, status=solved)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C41",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X8",
+   "public": null
+  }
+ ]
+}

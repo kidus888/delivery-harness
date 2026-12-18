@@ -1,0 +1,5 @@
+builder sees reference records: True
+round 1: 22/31 pass; builder tokens so far 0 in, 0 out
+round 2: 22/31 pass; builder tokens so far 23722 in, 12397 out
+round 3: 27/31 pass; builder tokens so far 95617 in, 52167 out
+round 4: 27/31 pass; builder tokens so far 166704 in, 97611 out

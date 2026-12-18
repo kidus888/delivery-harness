@@ -3,14 +3,15 @@
 providers:
   nvidia:  {base_url: "https://integrate.api.nvidia.com/v1", key_env: NVIDIA_API_KEY}
   groq:    {base_url: "https://api.groq.com/openai/v1", key_env: GROQ_API_KEY}
+  openrouter: {base_url: "https://openrouter.ai/api/v1", key_env: OPENROUTER_API_KEY}
   # The metered model service Sim Hours offers (order's model_gateway, or the sandbox's environment).
   gateway: {base_url_env: SIMHOURS_MODEL_OPENAI_BASE_URL, key_env: SIMHOURS_MODEL_API_KEY}
 
 models:   # USD per million tokens at published prices (OpenRouter /api/v1/models, read 2026-12-14). NVIDIA's free API charges $0;
           # the ledger's cost is what these models would cost at those prices.
-  large:    {provider: nvidia, id: "nvidia/nemotron-3-ultra-550b-a55b", in: 0.30, out: 1.20, backup: [super, kimi]}
+  large:    {provider: nvidia, id: "nvidia/nemotron-3-ultra-550b-a55b", in: 0.30, out: 1.20, backup: [super, or_ultra, or_super, kimi]}
   small:    {provider: nvidia, id: "poolside/laguna-xs-2.1", in: 0.06, out: 0.12}     # unofficial listing price (Week 1 prices.json)
-  examiner: {provider: nvidia, id: "nvidia/nemotron-3-ultra-550b-a55b", in: 0.30, out: 1.20, backup: [super, kimi]}
+  examiner: {provider: nvidia, id: "nvidia/nemotron-3-ultra-550b-a55b", in: 0.30, out: 1.20, backup: [super, or_ultra, or_super, kimi]}
             # Was Mistral Large 4 until NVIDIA retired it (HTTP 410, 2026-12-15). Kimi K3.1 Pro was overloaded, GLM 5.3 Flash
             # took ~140 s for a one-line answer, and Groq's free tier caps gpt-oss-120b at 8,000 tokens a minute and refuses
             # a larger request. So locally the examiner is the builder's model; on a metered service it is still another one.
@@ -24,6 +25,12 @@ models:   # USD per million tokens at published prices (OpenRouter /api/v1/model
   kimi:     {provider: nvidia, id: "moonshotai/kimi-k3.1-pro", in: 3.0, out: 15.0, params: {reasoning_effort: low}}
   super:    {provider: nvidia, id: "nvidia/nemotron-3.5-super-vl-120b-a12b", in: 3.0, out: 15.0,
              params: {chat_template_kwargs: {enable_thinking: false}}}
+  # The same two models through OpenRouter's free tier: another way in when NVIDIA's own service stops answering.
+  # Trial 2026-12-18, a 9,562-token prompt: Ultra 17 s, Super 7 s; GLM 5.3 and Gemma 4 31B were refused (429,
+  # rate-limited upstream). A key with no credit bought gets about 50 free requests a day, so these are backups only.
+  # OpenRouter reports what a call cost ($0 on a free model), and the ledger records that.
+  or_ultra: {provider: openrouter, id: "nvidia/nemotron-3-ultra-550b-a55b:free", in: 0.30, out: 1.20}
+  or_super: {provider: openrouter, id: "nvidia/nemotron-3.5-super-vl:free", in: 3.0, out: 15.0}
 
 routes:
   analyse:        {harness: native,   model: large}     # interview + mold: few calls; a rule missed here is wrong everywhere after

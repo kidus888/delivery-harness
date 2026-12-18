@@ -4,14 +4,15 @@ providers:
   nvidia:  {base_url: "https://integrate.api.nvidia.com/v1", key_env: NVIDIA_API_KEY}
   groq:    {base_url: "https://api.groq.com/openai/v1", key_env: GROQ_API_KEY}
   openrouter: {base_url: "https://openrouter.ai/api/v1", key_env: OPENROUTER_API_KEY}
+  openrouter_paid: {base_url: "https://openrouter.ai/api/v1", key_env: OPENROUTER_PAID_API_KEY}   # an account with credit
   # The metered model service Sim Hours offers (order's model_gateway, or the sandbox's environment).
   gateway: {base_url_env: SIMHOURS_MODEL_OPENAI_BASE_URL, key_env: SIMHOURS_MODEL_API_KEY}
 
 models:   # USD per million tokens at published prices (OpenRouter /api/v1/models, read 2026-12-14). NVIDIA's free API charges $0;
           # the ledger's cost is what these models would cost at those prices.
-  large:    {provider: nvidia, id: "nvidia/nemotron-3-ultra-550b-a55b", in: 0.30, out: 1.20, backup: [super, or_ultra, or_super, kimi]}
+  large:    {provider: nvidia, id: "nvidia/nemotron-3-ultra-550b-a55b", in: 0.30, out: 1.20, backup: [super, or_ultra, or_super, kimi, ultra_paid]}
   small:    {provider: nvidia, id: "poolside/laguna-xs-2.1", in: 0.06, out: 0.12}     # unofficial listing price (Week 1 prices.json)
-  examiner: {provider: nvidia, id: "nvidia/nemotron-3-ultra-550b-a55b", in: 0.30, out: 1.20, backup: [super, or_ultra, or_super, kimi]}
+  examiner: {provider: nvidia, id: "nvidia/nemotron-3-ultra-550b-a55b", in: 0.30, out: 1.20, backup: [super, or_ultra, or_super, kimi, ultra_paid]}
             # Was Mistral Large 4 until NVIDIA retired it (HTTP 410, 2026-12-15). Kimi K3.1 Pro was overloaded, GLM 5.3 Flash
             # took ~140 s for a one-line answer, and Groq's free tier caps gpt-oss-120b at 8,000 tokens a minute and refuses
             # a larger request. So locally the examiner is the builder's model; on a metered service it is still another one.
@@ -31,6 +32,12 @@ models:   # USD per million tokens at published prices (OpenRouter /api/v1/model
   # OpenRouter reports what a call cost ($0 on a free model), and the ledger records that.
   or_ultra: {provider: openrouter, id: "nvidia/nemotron-3-ultra-550b-a55b:free", in: 0.30, out: 1.20}
   or_super: {provider: openrouter, id: "nvidia/nemotron-3.5-super-vl:free", in: 3.0, out: 15.0}
+  # The last backup: Nemotron 3 Ultra paid, on an OpenRouter account with $3 of credit and a key limit. Run 2 of the
+  # Final (2026-12-18): NVIDIA's Ultra stopped answering, the free Ultra was rate-limited (429), the free Super ran out
+  # of tokens and Kimi failed twice (500) before answering after 659 s. ":nitro" routes to OpenRouter's fastest
+  # provider at the same price, and gives this route its own id (models are told apart by id). Skipped while its key
+  # is not set.
+  ultra_paid: {provider: openrouter_paid, id: "nvidia/nemotron-3-ultra-550b-a55b:nitro", in: 0.30, out: 1.20}
 
 routes:
   analyse:        {harness: native,   model: large}     # interview + mold: few calls; a rule missed here is wrong everywhere after

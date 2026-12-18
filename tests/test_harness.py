@@ -262,6 +262,7 @@ def test_models_chosen_on_an_unknown_service():
 def test_a_model_that_stops_answering_hands_its_calls_to_a_backup(monkeypatch):
     import asyncio
     from harness import llm
+    monkeypatch.setenv("NOPE", "k")
     cfg = {"providers": {"p": {"base_url": "http://x", "key_env": "NOPE"}},
            "models": {"large": {"provider": "p", "id": "big", "backup": ["b1", "b2"]}, "b1": {"provider": "p", "id": "spare"},
                       "b2": {"provider": "p", "id": "last"}},
@@ -682,3 +683,17 @@ def test_adjudication_sees_the_numbers_a_checks_world_holds_and_a_calendar_of_it
     assert "nothing there holds" in ADJUDICATE
     cal = stages.calendar_for(json.dumps(check), 4)
     assert "2026-W04: Mon 2026-01-19, Tue 2026-01-20" in cal
+
+
+def test_a_backup_whose_key_is_not_set_is_skipped(monkeypatch):
+    from harness import llm
+    monkeypatch.setenv("SET_KEY", "k")
+    monkeypatch.delenv("UNSET_KEY", raising=False)
+    cfg = {"providers": {"a": {"base_url": "http://x", "key_env": "SET_KEY"}, "b": {"base_url": "http://y", "key_env": "UNSET_KEY"}},
+           "models": {"large": {"provider": "a", "id": "big", "backup": ["paid", "spare"]},
+                      "paid": {"provider": "b", "id": "big:nitro"}, "spare": {"provider": "a", "id": "spare"}},
+           "routes": {"fix": {"model": "large"}}, "limits": {"budget_usd": 5}}
+    m = llm.Models(cfg, None)
+    assert [b["id"] for b in m.backups("fix")] == ["spare"]
+    monkeypatch.setenv("UNSET_KEY", "k2")
+    assert [b["id"] for b in m.backups("fix")] == ["big:nitro", "spare"]     # its own id, so not taken for the builder's model

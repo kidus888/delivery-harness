@@ -135,7 +135,8 @@ class Models:
         if not name or _gateway(self.gateway):
             return []
         out = [self._resolve(b) for b in self.cfg["models"][name].get("backup") or []]
-        return [b for b in out if b.get("provider") != "gateway" and b["id"] != self.cfg["models"][name]["id"]]
+        return [b for b in out if b.get("provider") != "gateway" and b["id"] != self.cfg["models"][name]["id"]
+                and b.get("key")]                       # a backup whose key is not set is skipped, not tried and failed
 
     def _resolve(self, name: str, extra: dict | None = None) -> dict:
         m = {k: v for k, v in self.cfg["models"][name].items() if k != "backup"}

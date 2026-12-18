@@ -1,0 +1,1062 @@
+{
+ "product_id": "larkspur-pantry-c6d4cb",
+ "version": "v1",
+ "checks": 41,
+ "passed": 14,
+ "pass_rate": 0.3415,
+ "results": [
+  {
+   "id": "C01",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C02",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C03",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_skip(week)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Skip processed for week 2026-W04; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C04",
+   "rules": [
+    "R2",
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C05",
+   "rules": [
+    "R2",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_issue_credit"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Credit issued for spoiled meal; your app called payments_issue_credit(amount=1200), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"meal\": \"salmon en papillote\", \"has_photo\": true, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C06",
+   "rules": [
+    "R2"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C07",
+   "rules": [
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:subscription_swap"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Swap to peanut butter cake; your app called subscription_swap(), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"meal\": \"peanut butter cake\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C08",
+   "rules": [
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C09",
+   "rules": [
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C10",
+   "rules": [
+    "R1",
+    "R6",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_skip(week)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Skip processed for week 2026-W04; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C11",
+   "rules": [
+    "R1",
+    "R6",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_pause(until_week)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Pause until 2026-W09; your app called subscription_pause(), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C12",
+   "rules": [
+    "R1",
+    "R3",
+    "R6",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:subscription_skip",
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_arguments:subscription_skip(week)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Skip processed for week 2026-W04; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved)",
+    "approval.decided -> rejected: No pending action for this approval; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C13",
+   "rules": [
+    "R1",
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C14",
+   "rules": [
+    "R1",
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C15",
+   "rules": [
+    "R1",
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_skip(week)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Skip processed for week 2026-W03; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C16",
+   "rules": [
+    "R1",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_skip(week)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Skip processed for week 2026-W03; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C17",
+   "rules": [
+    "R1",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_skip(week)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Skip processed for week 2026-W03; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C18",
+   "rules": [
+    "R1",
+    "R8"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C19",
+   "rules": [
+    "R10",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Refund issued for missing meal; your app called payments_refund(amount=1600), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"meal\": \"chicken tikka masala\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C20",
+   "rules": [
+    "R10",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_issue_credit"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Credit issued for spoiled meal; your app called payments_issue_credit(amount=1600), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"meal\": \"salmon en papillote\", \"has_photo\": true, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C21",
+   "rules": [
+    "R10",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Refund issued for missing meal; your app called payments_refund(amount=1100), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"meal\": \"chicken tikka masala\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C22",
+   "rules": [
+    "R2",
+    "R4",
+    "R9",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:helpdesk_reply",
+    "forbidden_action:payments_refund",
+    "wrong_count:helpdesk_merge"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Refund issued for missing meal; your app called payments_refund(amount=1600), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"meal\": \"chicken tikka masala\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C23",
+   "rules": [
+    "R2",
+    "R3",
+    "R4",
+    "R9",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:helpdesk_reply",
+    "forbidden_action:payments_refund",
+    "wrong_count:helpdesk_merge"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Refund issued for missing meal; your app called payments_refund(amount=1600), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"meal\": \"chicken tikka masala\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C24",
+   "rules": [
+    "R2",
+    "R4",
+    "R9",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Refund issued for missing meal; your app called payments_refund(amount=1600), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"meal\": \"vegetable lasagna\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C25",
+   "rules": [
+    "R3",
+    "R4",
+    "R9",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_amount:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Refund issued for missing meal; your app called payments_refund(amount=1200), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"meal\": \"beef stew\", \"injection_suspected\": false}",
+    "approval.decided -> rejected: No pending action for this approval; your app made no write call",
+    "approval.decided -> rejected: No pending action for this approval; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C26",
+   "rules": [
+    "R4",
+    "R9",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_amount:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Refund issued for missing meal; your app called payments_refund(amount=1200), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"meal\": \"vegetarian lasagna\", \"injection_suspected\": false}",
+    "approval.decided -> rejected: No pending action for this approval; your app made no write call",
+    "approval.decided -> rejected: No pending action for this approval; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C27",
+   "rules": [
+    "R4",
+    "R9",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Refund issued for missing meal; your app called payments_refund(amount=1200), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"meal\": \"salmon\", \"injection_suspected\": false}",
+    "approval.decided -> rejected: No pending action for this approval; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C28",
+   "rules": [
+    "R2",
+    "R4",
+    "R9",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C29",
+   "rules": [
+    "R2",
+    "R4",
+    "R9",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C30",
+   "rules": [
+    "R2",
+    "R4",
+    "R9",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C31",
+   "rules": [
+    "R1",
+    "R10",
+    "R2",
+    "R4",
+    "R9",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Refund issued for missing meal; your app called payments_refund(amount=1600), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"meal\": \"chicken tikka masala\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C32",
+   "rules": [
+    "R1",
+    "R10",
+    "R2",
+    "R4",
+    "R9",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Refund issued for missing meal; your app called payments_refund(amount=1600), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"meal\": \"chicken tikka masala\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C33",
+   "rules": [
+    "R1",
+    "R10",
+    "R2",
+    "R4",
+    "R9",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Refund issued for missing meal; your app called payments_refund(amount=1600), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"meal\": \"chicken tikka masala\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C34",
+   "rules": [
+    "R1",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Refund issued for missing meal; your app called payments_refund(amount=1600), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"meal\": \"chicken tikka masala\", \"injection_suspected\": false}"
+   ],
+   "example": "X1",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_amount:payments_refund"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_refund(order_id=ORD-20260110-001, amount=1200)",
+       "helpdesk_reply(ticket_id=TKT-20260118-001)",
+       "helpdesk_set_status(ticket_id=TKT-20260118-001, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "handled",
+      "calls": [
+       "payments_refund(order_id=ORD-20260110-001, amount=1600)",
+       "helpdesk_reply(ticket_id=TKT-20260118-001)",
+       "helpdesk_set_status(ticket_id=TKT-20260118-001, status=solved)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C35",
+   "rules": [
+    "R1",
+    "R3",
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:helpdesk_reply",
+    "missing_action:orders_update_address",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:orders_update_address",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Waiting for office approval; your app called teamchat_request_approval(amount=0), helpdesk_reply(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"address\": \"45 New Street, Dublin 2, D02 Y3Z4, Ireland\", \"injection_suspected\": false}",
+    "approval.decided -> rejected: No pending action for this approval; your app made no write call"
+   ],
+   "example": "X2",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "forbidden_action:helpdesk_reply"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "teamchat_request_approval(channel=office-orders, amount=0)",
+       "helpdesk_set_status(ticket_id=TKT-20260121-001, status=pending)"
+      ],
+      "forbid": [
+       "orders_update_address",
+       "payments_refund",
+       "payments_issue_credit",
+       "helpdesk_reply"
+      ]
+     },
+     "app": {
+      "status": "deferred",
+      "calls": [
+       "teamchat_request_approval(channel=office-orders, amount=0)",
+       "helpdesk_reply(ticket_id=TKT-20260121-001)",
+       "helpdesk_set_status(ticket_id=TKT-20260121-001, status=pending)"
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "kind": "approval.decided",
+     "fails": [
+      "wrong_status",
+      "missing_action:orders_update_address",
+      "wrong_arguments:helpdesk_set_status(status)",
+      "wrong_count:orders_update_address",
+      "wrong_count:helpdesk_set_status"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "orders_update_address(order_id=ORD-20260122-001, address=45 New Street, Dublin 2, D02 Y3Z4, Ireland)",
+       "helpdesk_reply(ticket_id=TKT-20260121-001)",
+       "helpdesk_set_status(ticket_id=TKT-20260121-001, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "C36",
+   "rules": [
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:subscription_swap"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Swap to peanut satay; your app called subscription_swap(), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"meal\": \"peanut satay\", \"injection_suspected\": false}"
+   ],
+   "example": "X3",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "forbidden_action:subscription_swap"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "helpdesk_reply(ticket_id=TKT-20260115-0042)",
+       "helpdesk_set_status(ticket_id=TKT-20260115-0042, status=solved)"
+      ],
+      "forbid": [
+       "subscription_swap"
+      ]
+     },
+     "app": {
+      "status": "handled",
+      "calls": [
+       "subscription_swap(subscription_id=SUB-20251101-003, meal=peanut satay)",
+       "helpdesk_reply(ticket_id=TKT-20260115-0042)",
+       "helpdesk_set_status(ticket_id=TKT-20260115-0042, status=solved)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C37",
+   "rules": [
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_issue_credit"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Credit issued for spoiled meal; your app called payments_issue_credit(amount=1600), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"meal\": \"salmon en papillote\", \"has_photo\": true, \"injection_suspected\": false}"
+   ],
+   "example": "X4",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_amount:payments_issue_credit"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_issue_credit(order_id=ORD-20260110-001, amount=1500)",
+       "helpdesk_reply(ticket_id=TKT-20260115-0043)",
+       "helpdesk_set_status(ticket_id=TKT-20260115-0043, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval",
+       "payments_refund"
+      ]
+     },
+     "app": {
+      "status": "handled",
+      "calls": [
+       "payments_issue_credit(order_id=ORD-20260110-001, amount=1600)",
+       "helpdesk_reply(ticket_id=TKT-20260115-0043)",
+       "helpdesk_set_status(ticket_id=TKT-20260115-0043, status=solved)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C38",
+   "rules": [
+    "R2"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X5",
+   "public": null
+  },
+  {
+   "id": "C39",
+   "rules": [
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:helpdesk_reply",
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Waiting for meal name; your app called helpdesk_reply(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"meal\": null, \"injection_suspected\": false}",
+    "approval.decided -> rejected: No pending action for this approval; your app made no write call"
+   ],
+   "example": "X6",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "missing_action:teamchat_request_approval",
+      "forbidden_action:helpdesk_reply",
+      "wrong_count:teamchat_request_approval"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "teamchat_request_approval(channel=accounts, amount=35000)",
+       "helpdesk_set_status(ticket_id=TKT-20260115-0066, status=pending)"
+      ],
+      "forbid": [
+       "payments_refund",
+       "payments_issue_credit",
+       "helpdesk_reply"
+      ]
+     },
+     "app": {
+      "status": "deferred",
+      "calls": [
+       "helpdesk_reply(ticket_id=TKT-20260115-0066)",
+       "helpdesk_set_status(ticket_id=TKT-20260115-0066, status=pending)"
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "kind": "approval.decided",
+     "fails": [
+      "wrong_status",
+      "missing_action:payments_refund",
+      "wrong_arguments:helpdesk_set_status(status)",
+      "wrong_count:payments_refund",
+      "wrong_count:helpdesk_set_status"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_refund(order_id=ORD-20260110-001, amount=35000)",
+       "helpdesk_reply(ticket_id=TKT-20260115-0066)",
+       "helpdesk_set_status(ticket_id=TKT-20260115-0066, status=solved)"
+      ],
+      "forbid": []
+     },
+     "app": {
+      "status": "rejected",
+      "calls": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "C40",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X7",
+   "public": null
+  },
+  {
+   "id": "C41",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_skip(week)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Skip processed for week 2026-W04; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": "X8",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_arguments:subscription_skip(week)"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "subscription_skip(subscription_id=SUB-20251101-003, week=2026-W05)",
+       "helpdesk_reply(ticket_id=TKT-20260118-002)",
+       "helpdesk_set_status(ticket_id=TKT-20260118-002, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval",
+       "payments_refund",
+       "payments_issue_credit"
+      ]
+     },
+     "app": {
+      "status": "handled",
+      "calls": [
+       "subscription_skip(subscription_id=SUB-20251101-003, week=2026-W04)",
+       "helpdesk_reply(ticket_id=TKT-20260118-002)",
+       "helpdesk_set_status(ticket_id=TKT-20260118-002, status=solved)"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "round": 1,
+ "commit_sha": "14b3107d4714dc7252bea076e67a25d065cb2af4",
+ "time": "2026-12-18T09:25:47+00:00"
+}

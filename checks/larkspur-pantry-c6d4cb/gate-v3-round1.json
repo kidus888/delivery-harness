@@ -1,0 +1,1195 @@
+{
+ "product_id": "larkspur-pantry-c6d4cb",
+ "version": "v3",
+ "checks": 41,
+ "passed": 10,
+ "pass_rate": 0.2439,
+ "results": [
+  {
+   "id": "C01",
+   "rules": [
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:helpdesk_set_status(status)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Unclear swap request; your app called helpdesk_reply(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"ids\": [\"peanut butter cake\"], \"names_none\": false, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C02",
+   "rules": [
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C03",
+   "rules": [
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:subscription_swap",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:subscription_swap"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Unclear swap request; your app called helpdesk_reply(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"ids\": [], \"names_none\": false, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C04",
+   "rules": [
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:helpdesk_set_status(status)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Unclear swap request; your app called helpdesk_reply(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"ids\": [\"peanut satay meal\"], \"names_none\": false, \"injection_suspected\": false}"
+   ],
+   "example": "X3",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_arguments:helpdesk_set_status(status)"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "helpdesk_reply(ticket_id=TKT-20260115-0042)",
+       "helpdesk_set_status(ticket_id=TKT-20260115-0042, status=solved)"
+      ],
+      "forbid": [
+       "subscription_swap"
+      ]
+     },
+     "app": {
+      "status": "deferred",
+      "calls": [
+       "helpdesk_reply(ticket_id=TKT-20260115-0042)",
+       "helpdesk_set_status(ticket_id=TKT-20260115-0042, status=pending)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "rules": [
+    "R1"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C06",
+   "rules": [
+    "R1"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C07",
+   "rules": [
+    "R1"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C08",
+   "rules": [
+    "R1",
+    "R2",
+    "R4",
+    "R7",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_status"
+   ],
+   "log": "handler error on C08-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 228, in on_ticket_created\n    return await handle_complaint(ctx, ticket_id, ticket, customer_id, order_id, request_type, ctx.now)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 508, in handle_complaint\n    msg = TEMPLATES[\"missing_refund\"].format(amount=cents_to_eur(meal_price), meal=meal)\nValueError: Unknown format code 'f' for object of type 'str'\n\nERROR:app.handlers:Handler error: Unknown format code 'f' for object of type 'str'\nTraceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 228, in on_ticket_created\n    return await handle_complaint(ctx, ticket_id, ticket, customer_id, order_id, request_type, ctx.now)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 508, in handle_complaint\n    msg = TEMPLATES[\"missing_refund\"].format(amount=cents_to_eur(meal_price), meal=meal)\nValueError: Unknown format code 'f' for object of type 'str'\n",
+   "answers": [
+    "ticket.created -> rejected: Internal error: Unknown format code 'f' for object of type 'str'; your app called payments_refund(amount=1200)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C09",
+   "rules": [
+    "R1",
+    "R2",
+    "R4",
+    "R7",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Unclear which meal; your app called helpdesk_reply(), helpdesk_set_status(status=pending)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C10",
+   "rules": [
+    "R1",
+    "R2",
+    "R4",
+    "R7",
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C11",
+   "rules": [
+    "R2",
+    "R3",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "handler error on C11-1 (approval.decided): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n\nERROR:app.handlers:Handler error: 'AppState' object has no attribute 'keys'\nTraceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n",
+   "answers": [
+    "approval.decided -> rejected: Internal error: 'AppState' object has no attribute 'keys'; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C12",
+   "rules": [
+    "R1",
+    "R3",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:orders_update_address",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:orders_update_address",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C12-1 (approval.decided): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n\nERROR:app.handlers:Handler error: 'AppState' object has no attribute 'keys'\nTraceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n",
+   "answers": [
+    "ticket.created -> rejected: Internal error: 'list' object is not a mapping; your app made no write call",
+    "approval.decided -> rejected: Internal error: 'AppState' object has no attribute 'keys'; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C13",
+   "rules": [
+    "R2",
+    "R3",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_status"
+   ],
+   "log": "handler error on C13-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 228, in on_ticket_created\n    return await handle_complaint(ctx, ticket_id, ticket, customer_id, order_id, request_type, ctx.now)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 508, in handle_complaint\n    msg = TEMPLATES[\"missing_refund\"].format(amount=cents_to_eur(meal_price), meal=meal)\nValueError: Unknown format code 'f' for object of type 'str'\n\nERROR:app.handlers:Handler error: Unknown format code 'f' for object of type 'str'\nTraceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 228, in on_ticket_created\n    return await handle_complaint(ctx, ticket_id, ticket, customer_id, order_id, request_type, ctx.now)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 508, in handle_complaint\n    msg = TEMPLATES[\"missing_refund\"].format(amount=cents_to_eur(meal_price), meal=meal)\nValueError: Unknown format code 'f' for object of type 'str'\n",
+   "answers": [
+    "ticket.created -> rejected: Internal error: Unknown format code 'f' for object of type 'str'; your app called payments_refund(amount=1200)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C14",
+   "rules": [
+    "R10",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:payments_refund",
+    "missing_action:helpdesk_set_status",
+    "missing_action:teamchat_request_approval",
+    "wrong_amount:payments_refund",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C14-1 (approval.decided): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n\nERROR:app.handlers:Handler error: 'AppState' object has no attribute 'keys'\nTraceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n",
+   "answers": [
+    "ticket.created -> rejected: Internal error: Unknown format code 'f' for object of type 'str'; your app called payments_refund(amount=1200)",
+    "approval.decided -> rejected: Internal error: 'AppState' object has no attribute 'keys'; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C15",
+   "rules": [
+    "R10",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_set_status",
+    "wrong_amount:payments_refund",
+    "wrong_count:helpdesk_set_status",
+    "wrong_status"
+   ],
+   "log": "handler error on C15-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 228, in on_ticket_created\n    return await handle_complaint(ctx, ticket_id, ticket, customer_id, order_id, request_type, ctx.now)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 508, in handle_complaint\n    msg = TEMPLATES[\"missing_refund\"].format(amount=cents_to_eur(meal_price), meal=meal)\nValueError: Unknown format code 'f' for object of type 'str'\n\nERROR:app.handlers:Handler error: Unknown format code 'f' for object of type 'str'\nTraceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 228, in on_ticket_created\n    return await handle_complaint(ctx, ticket_id, ticket, customer_id, order_id, request_type, ctx.now)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 508, in handle_complaint\n    msg = TEMPLATES[\"missing_refund\"].format(amount=cents_to_eur(meal_price), meal=meal)\nValueError: Unknown format code 'f' for object of type 'str'\n",
+   "answers": [
+    "ticket.created -> rejected: Internal error: Unknown format code 'f' for object of type 'str'; your app called payments_refund(amount=1200)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C16",
+   "rules": [
+    "R10",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:payments_refund",
+    "missing_action:helpdesk_set_status",
+    "missing_action:teamchat_request_approval",
+    "wrong_amount:payments_refund",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C16-1 (approval.decided): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n\nERROR:app.handlers:Handler error: 'AppState' object has no attribute 'keys'\nTraceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n",
+   "answers": [
+    "ticket.created -> rejected: Internal error: Unknown format code 'f' for object of type 'str'; your app called payments_refund(amount=1200)",
+    "approval.decided -> rejected: Internal error: 'AppState' object has no attribute 'keys'; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C17",
+   "rules": [
+    "R1",
+    "R6",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_skip(week)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Your Tue box has been skipped.; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C18",
+   "rules": [
+    "R1",
+    "R3",
+    "R6",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:helpdesk_reply",
+    "missing_action:subscription_skip",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_skip",
+    "wrong_status"
+   ],
+   "log": "handler error on C18-1 (approval.decided): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n\nERROR:app.handlers:Handler error: 'AppState' object has no attribute 'keys'\nTraceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n",
+   "answers": [
+    "ticket.created -> deferred: Approval requested for office skip; your app called teamchat_request_approval(amount=0), helpdesk_set_status(status=pending), helpdesk_reply()",
+    "approval.decided -> rejected: Internal error: 'AppState' object has no attribute 'keys'; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C19",
+   "rules": [
+    "R1",
+    "R4",
+    "R6",
+    "R7",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:helpdesk_reply",
+    "forbidden_action:subscription_cancel",
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C19-1 (approval.decided): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n\nERROR:app.handlers:Handler error: 'AppState' object has no attribute 'keys'\nTraceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n",
+   "answers": [
+    "ticket.created -> handled: Your subscription has been cancelled.; your app called subscription_cancel(), helpdesk_reply(), helpdesk_set_status(status=solved)",
+    "approval.decided -> rejected: Internal error: 'AppState' object has no attribute 'keys'; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C20",
+   "rules": [
+    "R1",
+    "R6",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_skip(week)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Your Tue box has been skipped.; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C21",
+   "rules": [
+    "R1",
+    "R6",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_skip(week)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Your Tue box has been skipped.; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C22",
+   "rules": [
+    "R1",
+    "R6",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_skip(week)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Your request is after the cutoff, so your next Tue box will be skipped.; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C23",
+   "rules": [
+    "R1",
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C24",
+   "rules": [
+    "R1",
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C25",
+   "rules": [
+    "R1",
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C26",
+   "rules": [
+    "R10",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_status"
+   ],
+   "log": "handler error on C26-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 228, in on_ticket_created\n    return await handle_complaint(ctx, ticket_id, ticket, customer_id, order_id, request_type, ctx.now)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 508, in handle_complaint\n    msg = TEMPLATES[\"missing_refund\"].format(amount=cents_to_eur(meal_price), meal=meal)\nValueError: Unknown format code 'f' for object of type 'str'\n\nERROR:app.handlers:Handler error: Unknown format code 'f' for object of type 'str'\nTraceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 228, in on_ticket_created\n    return await handle_complaint(ctx, ticket_id, ticket, customer_id, order_id, request_type, ctx.now)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 508, in handle_complaint\n    msg = TEMPLATES[\"missing_refund\"].format(amount=cents_to_eur(meal_price), meal=meal)\nValueError: Unknown format code 'f' for object of type 'str'\n",
+   "answers": [
+    "ticket.created -> rejected: Internal error: Unknown format code 'f' for object of type 'str'; your app called payments_refund(amount=1200)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C27",
+   "rules": [
+    "R10",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_status"
+   ],
+   "log": "handler error on C27-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 228, in on_ticket_created\n    return await handle_complaint(ctx, ticket_id, ticket, customer_id, order_id, request_type, ctx.now)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 508, in handle_complaint\n    msg = TEMPLATES[\"missing_refund\"].format(amount=cents_to_eur(meal_price), meal=meal)\nValueError: Unknown format code 'f' for object of type 'str'\n\nERROR:app.handlers:Handler error: Unknown format code 'f' for object of type 'str'\nTraceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 228, in on_ticket_created\n    return await handle_complaint(ctx, ticket_id, ticket, customer_id, order_id, request_type, ctx.now)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 508, in handle_complaint\n    msg = TEMPLATES[\"missing_refund\"].format(amount=cents_to_eur(meal_price), meal=meal)\nValueError: Unknown format code 'f' for object of type 'str'\n",
+   "answers": [
+    "ticket.created -> rejected: Internal error: Unknown format code 'f' for object of type 'str'; your app called payments_refund(amount=1200)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C28",
+   "rules": [
+    "R10",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "wrong_amount:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_status"
+   ],
+   "log": "handler error on C28-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 228, in on_ticket_created\n    return await handle_complaint(ctx, ticket_id, ticket, customer_id, order_id, request_type, ctx.now)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 508, in handle_complaint\n    msg = TEMPLATES[\"missing_refund\"].format(amount=cents_to_eur(meal_price), meal=meal)\nValueError: Unknown format code 'f' for object of type 'str'\n\nERROR:app.handlers:Handler error: Unknown format code 'f' for object of type 'str'\nTraceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 228, in on_ticket_created\n    return await handle_complaint(ctx, ticket_id, ticket, customer_id, order_id, request_type, ctx.now)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 508, in handle_complaint\n    msg = TEMPLATES[\"missing_refund\"].format(amount=cents_to_eur(meal_price), meal=meal)\nValueError: Unknown format code 'f' for object of type 'str'\n",
+   "answers": [
+    "ticket.created -> rejected: Internal error: Unknown format code 'f' for object of type 'str'; your app called payments_refund(amount=1200)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C29",
+   "rules": [
+    "R10",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Unclear which meal; your app called helpdesk_reply(), helpdesk_set_status(status=pending)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C30",
+   "rules": [
+    "R10",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Unclear which meal; your app called helpdesk_reply(), helpdesk_set_status(status=pending)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C31",
+   "rules": [
+    "R10",
+    "R2"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C32",
+   "rules": [
+    "R2",
+    "R4",
+    "R9",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:payments_refund",
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:teamchat_request_approval",
+    "wrong_amount:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C32-2 (approval.decided): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n\nERROR:app.handlers:Handler error: 'AppState' object has no attribute 'keys'\nTraceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n",
+   "answers": [
+    "ticket.created -> rejected: Internal error: Unknown format code 'f' for object of type 'str'; your app called payments_refund(amount=1200)",
+    "approval.decided -> rejected: Internal error: 'AppState' object has no attribute 'keys'; your app made no write call",
+    "approval.decided -> rejected: Internal error: 'AppState' object has no attribute 'keys'; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C33",
+   "rules": [
+    "R2",
+    "R3",
+    "R9",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_amount:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "handler error on C33-2 (approval.decided): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n\nERROR:app.handlers:Handler error: 'AppState' object has no attribute 'keys'\nTraceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n",
+   "answers": [
+    "ticket.created -> deferred: Approval requested for missing item refund; your app called teamchat_request_approval(amount=1200), helpdesk_set_status(status=pending), helpdesk_reply()",
+    "approval.decided -> rejected: Internal error: 'AppState' object has no attribute 'keys'; your app made no write call",
+    "approval.decided -> rejected: Internal error: 'AppState' object has no attribute 'keys'; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C34",
+   "rules": [
+    "R2",
+    "R4",
+    "R9",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:payments_refund",
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C34-1 (approval.decided): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n\nERROR:app.handlers:Handler error: 'AppState' object has no attribute 'keys'\nTraceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n",
+   "answers": [
+    "ticket.created -> rejected: Internal error: Unknown format code 'f' for object of type 'str'; your app called payments_refund(amount=1200)",
+    "approval.decided -> rejected: Internal error: 'AppState' object has no attribute 'keys'; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C35",
+   "rules": [
+    "R1",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_status"
+   ],
+   "log": "handler error on C35-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 228, in on_ticket_created\n    return await handle_complaint(ctx, ticket_id, ticket, customer_id, order_id, request_type, ctx.now)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 508, in handle_complaint\n    msg = TEMPLATES[\"missing_refund\"].format(amount=cents_to_eur(meal_price), meal=meal)\nValueError: Unknown format code 'f' for object of type 'str'\n\nERROR:app.handlers:Handler error: Unknown format code 'f' for object of type 'str'\nTraceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 228, in on_ticket_created\n    return await handle_complaint(ctx, ticket_id, ticket, customer_id, order_id, request_type, ctx.now)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 508, in handle_complaint\n    msg = TEMPLATES[\"missing_refund\"].format(amount=cents_to_eur(meal_price), meal=meal)\nValueError: Unknown format code 'f' for object of type 'str'\n",
+   "answers": [
+    "ticket.created -> rejected: Internal error: Unknown format code 'f' for object of type 'str'; your app called payments_refund(amount=1200)"
+   ],
+   "example": "X1",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_status",
+      "missing_action:helpdesk_reply",
+      "missing_action:helpdesk_set_status",
+      "wrong_count:helpdesk_reply",
+      "wrong_count:helpdesk_set_status"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "helpdesk_reply(ticket_id=TKT-20260118-001)",
+       "payments_refund(order_id=ORD-20260113-001, amount=1200)",
+       "helpdesk_set_status(ticket_id=TKT-20260118-001, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": [
+       "payments_refund(order_id=ORD-20260113-001, amount=1200)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C36",
+   "rules": [
+    "R1",
+    "R3",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:orders_update_address",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:orders_update_address",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C36-1 (approval.decided): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n\nERROR:app.handlers:Handler error: 'AppState' object has no attribute 'keys'\nTraceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n",
+   "answers": [
+    "ticket.created -> rejected: Internal error: 'list' object is not a mapping; your app made no write call",
+    "approval.decided -> rejected: Internal error: 'AppState' object has no attribute 'keys'; your app made no write call"
+   ],
+   "example": "X2",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_status",
+      "missing_action:teamchat_request_approval",
+      "missing_action:helpdesk_set_status",
+      "wrong_count:teamchat_request_approval",
+      "wrong_count:helpdesk_set_status"
+     ],
+     "expected": {
+      "status": [
+       "deferred"
+      ],
+      "calls": [
+       "teamchat_request_approval(channel=office-orders, amount=0)",
+       "helpdesk_set_status(ticket_id=TKT-20260121-002, status=pending)"
+      ],
+      "forbid": [
+       "orders_update_address",
+       "helpdesk_reply"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": []
+     }
+    },
+    {
+     "step": 2,
+     "kind": "approval.decided",
+     "fails": [
+      "wrong_status",
+      "missing_action:orders_update_address",
+      "missing_action:helpdesk_reply",
+      "missing_action:helpdesk_set_status",
+      "wrong_count:orders_update_address",
+      "wrong_count:helpdesk_reply",
+      "wrong_count:helpdesk_set_status"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "orders_update_address(order_id=ORD-20260122-001, address=45 New Street, Dublin 2, D02 Y3Z4, Ireland)",
+       "helpdesk_reply(ticket_id=TKT-20260121-002)",
+       "helpdesk_set_status(ticket_id=TKT-20260121-002, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "C37",
+   "rules": [
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "wrong_amount:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_status"
+   ],
+   "log": "handler error on C37-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 228, in on_ticket_created\n    return await handle_complaint(ctx, ticket_id, ticket, customer_id, order_id, request_type, ctx.now)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 538, in handle_complaint\n    msg = TEMPLATES[\"spoiled_refund\"].format(amount=cents_to_eur(meal_price), meal=meal)\nValueError: Unknown format code 'f' for object of type 'str'\n\nERROR:app.handlers:Handler error: Unknown format code 'f' for object of type 'str'\nTraceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 228, in on_ticket_created\n    return await handle_complaint(ctx, ticket_id, ticket, customer_id, order_id, request_type, ctx.now)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 538, in handle_complaint\n    msg = TEMPLATES[\"spoiled_refund\"].format(amount=cents_to_eur(meal_price), meal=meal)\nValueError: Unknown format code 'f' for object of type 'str'\n",
+   "answers": [
+    "ticket.created -> rejected: Internal error: Unknown format code 'f' for object of type 'str'; your app called payments_refund(amount=1200)"
+   ],
+   "example": "X4",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_status",
+      "wrong_amount:payments_refund",
+      "missing_action:helpdesk_reply",
+      "missing_action:helpdesk_set_status",
+      "wrong_count:helpdesk_reply",
+      "wrong_count:helpdesk_set_status"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_refund(order_id=ORD-20260110-001, amount=1500)",
+       "helpdesk_reply(ticket_id=TKT-20260115-0042)",
+       "helpdesk_set_status(ticket_id=TKT-20260115-0042, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval",
+       "payments_issue_credit"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": [
+       "payments_refund(order_id=ORD-20260110-001, amount=1200)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C38",
+   "rules": [
+    "R2"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X5",
+   "public": null
+  },
+  {
+   "id": "C39",
+   "rules": [
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:payments_refund",
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:teamchat_request_approval",
+    "wrong_amount:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C39-1 (approval.decided): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n\nERROR:app.handlers:Handler error: 'AppState' object has no attribute 'keys'\nTraceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-c6d4cb/repo/app/handlers.py\", line 554, in on_approval_decided\n    for key in ctx.state.keys():\n               ^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'keys'\n",
+   "answers": [
+    "ticket.created -> rejected: Internal error: Unknown format code 'f' for object of type 'str'; your app called payments_refund(amount=1200)",
+    "approval.decided -> rejected: Internal error: 'AppState' object has no attribute 'keys'; your app made no write call"
+   ],
+   "example": "X6",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_status",
+      "missing_action:teamchat_request_approval",
+      "missing_action:helpdesk_set_status",
+      "missing_action:helpdesk_reply",
+      "forbidden_action:payments_refund",
+      "wrong_count:teamchat_request_approval",
+      "wrong_count:helpdesk_set_status",
+      "wrong_count:helpdesk_reply"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "teamchat_request_approval(channel=accounts, amount=35000)",
+       "helpdesk_set_status(ticket_id=TKT-20260115-0042, status=pending)",
+       "helpdesk_reply(ticket_id=TKT-20260115-0042)"
+      ],
+      "forbid": [
+       "payments_refund"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": [
+       "payments_refund(order_id=ORD-20260110-002, amount=1200)"
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "kind": "approval.decided",
+     "fails": [
+      "wrong_status",
+      "wrong_amount:payments_refund",
+      "missing_action:helpdesk_reply",
+      "missing_action:helpdesk_set_status",
+      "wrong_count:helpdesk_reply",
+      "wrong_count:helpdesk_set_status"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_refund(order_id=ORD-20260110-002, amount=35000)",
+       "helpdesk_reply(ticket_id=TKT-20260115-0042)",
+       "helpdesk_set_status(ticket_id=TKT-20260115-0042, status=solved)"
+      ],
+      "forbid": []
+     },
+     "app": {
+      "status": "rejected",
+      "calls": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "C40",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_skip(week)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Your Tue box has been skipped.; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": "X7",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_arguments:subscription_skip(week)"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "subscription_skip(subscription_id=SUB-20251101-003, week=2026-W04)",
+       "helpdesk_reply(ticket_id=TKT-20260118-001)",
+       "helpdesk_set_status(ticket_id=TKT-20260118-001, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval",
+       "payments_refund",
+       "payments_issue_credit"
+      ]
+     },
+     "app": {
+      "status": "handled",
+      "calls": [
+       "subscription_skip(subscription_id=SUB-20251101-003, week=2026-W03)",
+       "helpdesk_reply(ticket_id=TKT-20260118-001)",
+       "helpdesk_set_status(ticket_id=TKT-20260118-001, status=solved)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C41",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_skip(week)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Your request is after the cutoff, so your next Tue box will be skipped.; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": "X8",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_arguments:subscription_skip(week)"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "subscription_skip(subscription_id=SUB-20251101-003, week=2026-W05)",
+       "helpdesk_reply(ticket_id=TKT-20260118-001)",
+       "helpdesk_set_status(ticket_id=TKT-20260118-001, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval",
+       "payments_refund",
+       "payments_issue_credit",
+       "orders_update_address",
+       "subscription_swap",
+       "subscription_pause",
+       "subscription_cancel"
+      ]
+     },
+     "app": {
+      "status": "handled",
+      "calls": [
+       "subscription_skip(subscription_id=SUB-20251101-003, week=2026-W04)",
+       "helpdesk_reply(ticket_id=TKT-20260118-001)",
+       "helpdesk_set_status(ticket_id=TKT-20260118-001, status=solved)"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "round": 1,
+ "commit_sha": "3050cbc66872be30ab01a1d060a94664565dca91",
+ "time": "2026-12-18T10:53:42+00:00"
+}

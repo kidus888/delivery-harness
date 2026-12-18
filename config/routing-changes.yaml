@@ -45,3 +45,8 @@
   reason: "Halden run 3: 6 of 8 fix rounds returned exactly 7,603 tokens, the same file; offline, Nemotron 3.5 Super (the backup while Ultra answered 503) gave back the identical file 7 rounds running"
   effect: "Offline replay from run 3's last round: Super's unchanged answer went to Kimi K3.1, the first change in 16 rounds, 6 -> 10 of 35 checks (one check unsafe, so the gate would still refuse it). Kimi took 983 s for that one answer"
   evidence: "ledger/halden-trail-147cfb.jsonl (fix tokens_out); tests/test_harness.py::test_a_fix_that_changes_nothing_is_asked_again_of_another_model"
+- date: "2026-12-18"
+  change: "large and examiner: backups now NVIDIA's Nemotron 3.5 Super, then Nemotron 3 Ultra and Super on OpenRouter's free tier, then Kimi K3.1 Pro"
+  reason: "Final run: Nemotron 3 Ultra repeatedly gave back fixes that changed nothing, and one fix stage took 1,032 s; the run ran out of time before fix round 8 and before the change's first fix round"
+  effect: "Not measured in a Sim Hours run. Trial on a 9,562-token prompt: Ultra 17 s, Super 7 s on OpenRouter; GLM 5.3 and Gemma 4 31B refused (429, rate-limited upstream). The key has no credit bought (about 50 free requests a day), so they are backups only"
+  evidence: "config/routes.yaml; ledger/larkspur-pantry-c6d4cb.jsonl (stage fix, 1032.24 s)"

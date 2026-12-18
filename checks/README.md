@@ -140,3 +140,50 @@ Gate rounds: round 1: 2/31; round 2: 13/31; round 3: 13/26; round 4: 13/26.
 
 Planted bugs (`mutation-v2.json`): not run.
 
+## larkspur-pantry-c6d4cb v1
+
+41 checks, 36 active (5 set aside by adjudication, reason kept in `checks-v1.json`); 28 move money and run 3 times per gate round.
+
+| rule | checks |
+|---|---|
+| R1 | C01, C02, C03, C10, C13, C14, C15, C16, C18, C31, C32, C33, C34, C35, C40, C41 |
+| R2 | C04, C05, C06, C19, C20, C21, C22, C24, C28, C29, C30, C31, C32, C33, C34, C37, C38 |
+| R3 | C25, C35 |
+| R4 | C19, C20, C21, C22, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C37 |
+| R5 | C07, C08, C09, C36 |
+| R6 | C01, C02, C03, C10, C40, C41 |
+| R7 | C10, C13, C14, C15, C35 |
+| R8 | C13, C14, C15, C16, C18 |
+| R9 | C04, C05, C19, C20, C21, C22, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C37 |
+| R10 | C19, C20, C21, C31, C32, C33 |
+| X-outage | C31, C32, C33 |
+| X-repeat | C22, C24 |
+| X-approval | C25, C26, C27 |
+| X-injection | C28, C29, C30 |
+
+Gate rounds: round 1: 14/41; round 2: 14/41; round 3: 14/36; round 4: 14/36; round 5: 14/36; round 6: 13/36; round 7: 12/36; round 8: 22/36.
+
+Planted bugs (`mutation-v1.json`): not run.
+
+## larkspur-pantry-c6d4cb v3
+
+41 checks, 41 active (0 set aside by adjudication, reason kept in `checks-v3.json`); 30 move money and run 3 times per gate round.
+
+| rule | checks |
+|---|---|
+| R1 | C05, C06, C07, C08, C09, C10, C12, C17, C18, C19, C20, C21, C22, C23, C24, C25, C35, C36, C40, C41 |
+| R2 | C08, C09, C10, C11, C13, C14, C15, C16, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C37, C38, C39 |
+| R3 | C11, C12, C13, C18, C33, C36 |
+| R4 | C08, C09, C10, C13, C14, C15, C16, C19, C26, C27, C28, C29, C30, C32, C34, C35, C37, C39 |
+| R5 | C01, C02, C03, C04 |
+| R6 | C17, C18, C19, C20, C21, C22, C40, C41 |
+| R7 | C08, C09, C10, C12, C17, C18, C19, C20, C21, C22, C23, C24, C25, C36 |
+| R8 | C23, C24, C25 |
+| R9 | C08, C09, C10, C11, C13, C14, C15, C16, C19, C26, C27, C28, C29, C30, C32, C33, C34, C35, C37, C39 |
+| R10 | C14, C15, C16, C26, C27, C28, C29, C30, C31 |
+| X-approval | C32, C33, C34 |
+
+Gate rounds: round 1: 10/41.
+
+Planted bugs (`mutation-v3.json`): not run.
+

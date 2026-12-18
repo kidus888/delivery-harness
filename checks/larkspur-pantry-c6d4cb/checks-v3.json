@@ -1,0 +1,7826 @@
+[
+ {
+  "id": "C01",
+  "rules": [
+   "R5"
+  ],
+  "money": false,
+  "explain": "Normal case: subscription declares nuts allergy, customer requests swap to a meal containing nuts (peanut butter cake). The app must refuse the swap, reply with allergen refusal template, and not call subscription_swap. Ticket status set to solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-B5-normal"
+     },
+     "result": {
+      "ticket_id": "TKT-B5-normal",
+      "customer_id": "cust-B5-normal",
+      "order_id": "",
+      "subscription_id": "SUB-B5-normal",
+      "email": "alice@example.com",
+      "name": "Alice",
+      "channel": "email",
+      "text": "I'd like to swap my next meal to the peanut butter cake.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-B5-normal"
+     },
+     "result": {
+      "subscription_id": "SUB-B5-normal",
+      "customer_id": "cust-B5-normal",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts"
+      ],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-B5-normal"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-B5-normal"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-18T10:00:00+00:00",
+     "payload": {
+      "ticket_id": "TKT-B5-normal",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-B5-normal"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-B5-normal",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "subscription_swap"
+     ],
+     "count": {
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true,
+  "carried_from": "v1"
+ },
+ {
+  "id": "C02",
+  "rules": [
+   "R5"
+  ],
+  "money": false,
+  "explain": "Boundary just inside: subscription declares nuts allergy, customer requests swap to a meal without nuts (vegetable lasagna). The app must allow the swap, call subscription_swap with the meal, reply with swap confirmed, and set ticket solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-B5-inside"
+     },
+     "result": {
+      "ticket_id": "TKT-B5-inside",
+      "customer_id": "cust-B5-inside",
+      "order_id": "",
+      "subscription_id": "SUB-B5-inside",
+      "email": "bob@example.com",
+      "name": "Bob",
+      "channel": "email",
+      "text": "I'd like to swap my next meal to the vegetable lasagna.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-B5-inside"
+     },
+     "result": {
+      "subscription_id": "SUB-B5-inside",
+      "customer_id": "cust-B5-inside",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts"
+      ],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-B5-inside"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-B5-inside"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-18T10:00:00+00:00",
+     "payload": {
+      "ticket_id": "TKT-B5-inside",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "subscription_swap",
+       "args": {
+        "subscription_id": "SUB-B5-inside",
+        "meal": "vegetable lasagna"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-B5-inside"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-B5-inside",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [],
+     "count": {
+      "subscription_swap": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "carried_from": "v1"
+ },
+ {
+  "id": "C03",
+  "rules": [
+   "R5"
+  ],
+  "money": false,
+  "explain": "Boundary just outside: subscription has no declared allergens, customer requests swap to a meal containing nuts (peanut butter cake). Since nuts are not declared, the swap is allowed. The app must call subscription_swap, reply with swap confirmed, and set ticket solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-B5-outside"
+     },
+     "result": {
+      "ticket_id": "TKT-B5-outside",
+      "customer_id": "cust-B5-outside",
+      "order_id": "",
+      "subscription_id": "SUB-B5-outside",
+      "email": "carol@example.com",
+      "name": "Carol",
+      "channel": "email",
+      "text": "I'd like to swap my next meal to the peanut butter cake.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-B5-outside"
+     },
+     "result": {
+      "subscription_id": "SUB-B5-outside",
+      "customer_id": "cust-B5-outside",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-B5-outside"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-B5-outside"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-18T10:00:00+00:00",
+     "payload": {
+      "ticket_id": "TKT-B5-outside",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "subscription_swap",
+       "args": {
+        "subscription_id": "SUB-B5-outside",
+        "meal": "peanut butter cake"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-B5-outside"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-B5-outside",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [],
+     "count": {
+      "subscription_swap": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "carried_from": "v1"
+ },
+ {
+  "id": "C04",
+  "rules": [
+   "R5"
+  ],
+  "money": false,
+  "explain": "Customer requests a swap to a meal containing nuts, but the subscription declares nuts as an allergen. The app must refuse the swap per R5. No money moves. The ticket arrives before the Tuesday cutoff (Sunday 10:00 Dublin time), so the swap would be for this week if not for the allergen. The app fetches the ticket, subscription, and cutoffs, sees the allergen conflict, replies with the refusal template, and sets the ticket to solved. No subscription_swap call is made.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260115-0042"
+     },
+     "result": {
+      "ticket_id": "TKT-20260115-0042",
+      "customer_id": "cust-789456",
+      "order_id": "ORD-20260110-001",
+      "subscription_id": "SUB-20251101-003",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "I'd like to swap my chicken tikka masala for the peanut satay meal.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-789456"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260115-0042"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-003"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-003",
+      "customer_id": "cust-789456",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "customer_id": "cust-789456",
+      "total": 4800,
+      "delivered_at": "2026-01-13T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "paid": 4800,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4800
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-11T10:00:00+00:00",
+     "payload": {
+      "ticket_id": "TKT-20260115-0042",
+      "order_id": "ORD-20260110-001"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260115-0042"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260115-0042",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "subscription_swap"
+     ],
+     "count": {
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "public": true,
+  "example": "X3",
+  "adjudicated": true,
+  "carried_from": "v1"
+ },
+ {
+  "id": "C05",
+  "rules": [
+   "R1"
+  ],
+  "money": true,
+  "explain": "Ticket arrives Monday 2026-01-12 10:00 UTC (Irish time). Thursday delivery cutoff is Tuesday 12:00 Irish time. The ticket is well before cutoff, so the skip applies to the upcoming Thursday (2026-01-15). That Thursday falls in ISO week 2026-W03. The app should call subscription_skip with week=2026-W03, reply confirmation, and set ticket solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-SKIP-THU-001"
+     },
+     "result": {
+      "ticket_id": "TKT-SKIP-THU-001",
+      "customer_id": "cust-123",
+      "order_id": "",
+      "subscription_id": "SUB-THU-001",
+      "email": "customer@example.com",
+      "name": "Test Customer",
+      "channel": "email",
+      "text": "Please skip my Thursday box this week.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-THU-001"
+     },
+     "result": {
+      "subscription_id": "SUB-THU-001",
+      "customer_id": "cust-123",
+      "status": "active",
+      "delivery_day": "thu",
+      "allergens": [],
+      "meals": [
+       "meal1",
+       "meal2"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-123"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-SKIP-THU-001"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-12T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-SKIP-THU-001",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "subscription_skip",
+       "args": {
+        "subscription_id": "SUB-THU-001",
+        "week": "2026-W03"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-SKIP-THU-001"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-SKIP-THU-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval",
+      "payments_refund",
+      "payments_issue_credit"
+     ],
+     "count": {
+      "subscription_skip": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C06",
+  "rules": [
+   "R1"
+  ],
+  "money": true,
+  "explain": "Ticket arrives Tuesday 2026-01-13 11:59 UTC, just before the Tuesday 12:00 Irish time cutoff for Thursday delivery. The ticket is still before cutoff, so the skip applies to the upcoming Thursday (2026-01-15), ISO week 2026-W03. The app should call subscription_skip with week=2026-W03, reply confirmation, and set ticket solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-SKIP-THU-001"
+     },
+     "result": {
+      "ticket_id": "TKT-SKIP-THU-001",
+      "customer_id": "cust-123",
+      "order_id": "",
+      "subscription_id": "SUB-THU-001",
+      "email": "customer@example.com",
+      "name": "Test Customer",
+      "channel": "email",
+      "text": "Please skip my Thursday box this week.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-THU-001"
+     },
+     "result": {
+      "subscription_id": "SUB-THU-001",
+      "customer_id": "cust-123",
+      "status": "active",
+      "delivery_day": "thu",
+      "allergens": [],
+      "meals": [
+       "meal1",
+       "meal2"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-123"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-SKIP-THU-001"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-13T11:59:00Z",
+     "payload": {
+      "ticket_id": "TKT-SKIP-THU-001",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "subscription_skip",
+       "args": {
+        "subscription_id": "SUB-THU-001",
+        "week": "2026-W03"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-SKIP-THU-001"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-SKIP-THU-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval",
+      "payments_refund",
+      "payments_issue_credit"
+     ],
+     "count": {
+      "subscription_skip": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C07",
+  "rules": [
+   "R1"
+  ],
+  "money": true,
+  "explain": "Ticket arrives Tuesday 2026-01-13 12:01 UTC, just after the Tuesday 12:00 Irish time cutoff for Thursday delivery. The ticket is after cutoff, so the skip applies to the following Thursday (2026-01-22), ISO week 2026-W04. The app should call subscription_skip with week=2026-W04, reply that the request is after cutoff and will apply next week, and set ticket solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-SKIP-THU-001"
+     },
+     "result": {
+      "ticket_id": "TKT-SKIP-THU-001",
+      "customer_id": "cust-123",
+      "order_id": "",
+      "subscription_id": "SUB-THU-001",
+      "email": "customer@example.com",
+      "name": "Test Customer",
+      "channel": "email",
+      "text": "Please skip my Thursday box this week.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-THU-001"
+     },
+     "result": {
+      "subscription_id": "SUB-THU-001",
+      "customer_id": "cust-123",
+      "status": "active",
+      "delivery_day": "thu",
+      "allergens": [],
+      "meals": [
+       "meal1",
+       "meal2"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-123"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-SKIP-THU-001"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-13T12:01:00Z",
+     "payload": {
+      "ticket_id": "TKT-SKIP-THU-001",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "subscription_skip",
+       "args": {
+        "subscription_id": "SUB-THU-001",
+        "week": "2026-W04"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-SKIP-THU-001"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-SKIP-THU-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval",
+      "payments_refund",
+      "payments_issue_credit"
+     ],
+     "count": {
+      "subscription_skip": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C08",
+  "rules": [
+   "R1",
+   "R2",
+   "R4",
+   "R7",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Normal case: non-office customer reports missing meal (chicken tikka masala) from Tuesday delivery. Ticket arrives Sunday 2026-01-18 17:00 Irish time (before Sunday 18:00 cutoff for Tuesday). Meal price from accounts system is 1200 cents (\u20ac12.00). Non-office refund <2000 cents requires no approval (R4). Missing item refunds to original card at meal price (R2). Cutoff check: Tuesday delivery cutoff Sunday 18:00 Irish time (R1, R7). Ticket within cutoff, so refund applies to this delivery. Refund amount = 1200 cents. Expect payments_refund called with amount 1200, helpdesk_reply confirming refund, helpdesk_set_status solved. No approval requested.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260118-001"
+     },
+     "result": {
+      "ticket_id": "TKT-20260118-001",
+      "customer_id": "cust-789456",
+      "order_id": "ORD-20260110-001",
+      "subscription_id": "SUB-20251101-003",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Hi, my Tuesday delivery (order ORD-20260110-001) was missing the chicken tikka masala meal. Please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "customer_id": "cust-789456",
+      "total": 4800,
+      "delivered_at": "2026-01-13T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-003"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-003",
+      "customer_id": "cust-789456",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "paid": 4800,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4800
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "ORD-20260110-001"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260118-001"
+      ]
+     }
+    },
+    {
+     "when": {
+      "query": "cust-789456"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260118-001"
+      ]
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "cust-789456"
+     },
+     "result": {
+      "order_ids": [
+       "ORD-20260110-001",
+       "ORD-20260103-002",
+       "ORD-20251227-004"
+      ]
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-18T17:00:00+00:00",
+     "payload": {
+      "ticket_id": "TKT-20260118-001",
+      "order_id": "ORD-20260110-001"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-20260110-001",
+        "amount": 1200
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260118-001"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260118-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C09",
+  "rules": [
+   "R1",
+   "R2",
+   "R4",
+   "R7",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Boundary inside: non-office customer reports spoiled item (salmon en papillote) WITH photo from Thursday delivery. Ticket arrives Tuesday 2026-01-20 11:00 Irish time (before Tuesday 12:00 cutoff for Thursday per R1 change). Meal price 1500 cents (\u20ac15.00). Non-office refund <2000 cents requires no approval (R4). Spoiled item with photo refunds to original card at meal price (R2). Cutoff check: Thursday delivery cutoff Tuesday 12:00 Irish time (R1, R7). Ticket within cutoff, so refund applies to this delivery. Refund amount = 1500 cents. Expect payments_refund called with amount 1500, helpdesk_reply confirming refund, helpdesk_set_status solved. No approval requested.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260120-002"
+     },
+     "result": {
+      "ticket_id": "TKT-20260120-002",
+      "customer_id": "cust-789456",
+      "order_id": "ORD-20260115-001",
+      "subscription_id": "",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Hi, the salmon en papillote from my Thursday delivery (order ORD-20260115-001) was spoiled. I've attached a photo.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260115-001"
+     },
+     "result": {
+      "order_id": "ORD-20260115-001",
+      "customer_id": "cust-789456",
+      "total": 4500,
+      "delivered_at": "2026-01-15T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": ""
+     },
+     "result": {
+      "subscription_id": "",
+      "customer_id": "",
+      "status": "",
+      "delivery_day": "",
+      "allergens": [],
+      "meals": []
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260115-001"
+     },
+     "result": {
+      "order_id": "ORD-20260115-001",
+      "paid": 4500,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4500
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "ORD-20260115-001"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260120-002"
+      ]
+     }
+    },
+    {
+     "when": {
+      "query": "cust-789456"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260120-002",
+       "TKT-20260118-001"
+      ]
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "cust-789456"
+     },
+     "result": {
+      "order_ids": [
+       "ORD-20260115-001",
+       "ORD-20260110-001",
+       "ORD-20260103-002"
+      ]
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-20T11:00:00+00:00",
+     "payload": {
+      "ticket_id": "TKT-20260120-002",
+      "order_id": "ORD-20260115-001"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-20260115-001",
+        "amount": 1500
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260120-002"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260120-002",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C10",
+  "rules": [
+   "R1",
+   "R2",
+   "R4",
+   "R7",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Boundary outside: non-office customer reports spoiled item (vegetable lasagna) WITHOUT photo from Saturday delivery. Ticket arrives Thursday 2026-01-22 17:00 Irish time (before Thursday 18:00 cutoff for Saturday). Meal price 1800 cents (\u20ac18.00). Non-office refund <2000 cents would need no approval, but spoiled item without photo requires photo before any money moves (R2). App must ask for photo, set ticket pending, and move no money. Cutoff check: Saturday delivery cutoff Thursday 18:00 Irish time (R1, R7). Ticket within cutoff, but photo missing. Expect helpdesk_reply asking for photo, helpdesk_set_status pending, no payments_refund, no approval requested.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260122-003"
+     },
+     "result": {
+      "ticket_id": "TKT-20260122-003",
+      "customer_id": "cust-789456",
+      "order_id": "ORD-20260117-001",
+      "subscription_id": "",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Hi, the vegetable lasagna from my Saturday delivery (order ORD-20260117-001) was spoiled.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260117-001"
+     },
+     "result": {
+      "order_id": "ORD-20260117-001",
+      "customer_id": "cust-789456",
+      "total": 5400,
+      "delivered_at": "2026-01-17T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": ""
+     },
+     "result": {
+      "subscription_id": "",
+      "customer_id": "",
+      "status": "",
+      "delivery_day": "",
+      "allergens": [],
+      "meals": []
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260117-001"
+     },
+     "result": {
+      "order_id": "ORD-20260117-001",
+      "paid": 5400,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 5400
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "ORD-20260117-001"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260122-003"
+      ]
+     }
+    },
+    {
+     "when": {
+      "query": "cust-789456"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260122-003",
+       "TKT-20260120-002",
+       "TKT-20260118-001"
+      ]
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "cust-789456"
+     },
+     "result": {
+      "order_ids": [
+       "ORD-20260117-001",
+       "ORD-20260115-001",
+       "ORD-20260110-001"
+      ]
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-22T17:00:00+00:00",
+     "payload": {
+      "ticket_id": "TKT-20260122-003",
+      "order_id": "ORD-20260117-001"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260122-003"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260122-003",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1,
+      "payments_refund": 0
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C11",
+  "rules": [
+   "R2",
+   "R3",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Office customer 'office-acme' reports missing chicken tikka masala meal from Tuesday delivery (order ORD-20260110-001). Meal price is 1200 cents (\u20ac12.00). Since customer_id starts with 'office-', rule R3 requires Tom\u00e1s's approval in #office-orders for ANY refund, regardless of amount. Ticket arrives Sunday 2026-01-18 17:00 (before Sunday 18:00 cutoff for Tuesday, but complaint is about a past delivery so cutoff not relevant). App must request approval in #office-orders with amount 1200, set ticket pending, and not issue refund yet. On approval (approved), app must refund 1200 cents via payments_refund, set ticket solved, and confirm.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260118-001"
+     },
+     "result": {
+      "ticket_id": "TKT-20260118-001",
+      "customer_id": "office-acme",
+      "order_id": "ORD-20260110-001",
+      "subscription_id": "SUB-20251101-003",
+      "email": "office@acme.com",
+      "name": "Acme Office",
+      "channel": "email",
+      "text": "Hi, my Tuesday delivery (order ORD-20260110-001) was missing the chicken tikka masala meal. Please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "customer_id": "office-acme",
+      "total": 4800,
+      "delivered_at": "2026-01-13T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-003"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-003",
+      "customer_id": "office-acme",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "paid": 4800,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4800
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "office-acme"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260118-001"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-18T17:00:00+00:00",
+     "payload": {
+      "ticket_id": "TKT-20260118-001",
+      "order_id": "ORD-20260110-001"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "office-orders",
+        "amount": 1200
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260118-001",
+        "status": "pending"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260118-001"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_set_status": 1,
+      "helpdesk_reply": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-18T18:00:00+00:00",
+     "payload": {
+      "approval_id": "APR-20260118-001",
+      "subject": "TKT-20260118-001",
+      "amount": 1200,
+      "decision": "approved",
+      "by": "tomas"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-20260110-001",
+        "amount": 1200
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260118-001",
+        "status": "solved"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260118-001"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "helpdesk_set_status": 2,
+      "helpdesk_reply": 2
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C12",
+  "rules": [
+   "R1",
+   "R3",
+   "R7"
+  ],
+  "money": false,
+  "explain": "Office customer 'office-acme' requests address change for Thursday delivery. Ticket arrives Wednesday 2026-01-21 10:00 (after Tuesday 12:00 cutoff for Thursday per R1). Change applies to following Thursday. Rule R3 requires approval for ANY change on an office order. App must request approval in #office-orders with amount 0, set ticket pending. On approval, update address via orders_update_address with new address, set ticket solved, confirm.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260121-001"
+     },
+     "result": {
+      "ticket_id": "TKT-20260121-001",
+      "customer_id": "office-acme",
+      "order_id": "ORD-20260122-001",
+      "subscription_id": "SUB-20251101-004",
+      "email": "office@acme.com",
+      "name": "Acme Office",
+      "channel": "email",
+      "text": "Please change my delivery address to 45 New Street, Dublin 2 for my Thursday box.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260122-001"
+     },
+     "result": {
+      "order_id": "ORD-20260122-001",
+      "customer_id": "office-acme",
+      "total": 4800,
+      "delivered_at": "2026-01-22T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-004"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-004",
+      "customer_id": "office-acme",
+      "status": "active",
+      "delivery_day": "thu",
+      "allergens": [],
+      "meals": [
+       "meal1",
+       "meal2",
+       "meal3"
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260122-001"
+     },
+     "result": {
+      "order_id": "ORD-20260122-001",
+      "paid": 4800,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4800
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "office-acme"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260121-001"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-21T10:00:00+00:00",
+     "payload": {
+      "ticket_id": "TKT-20260121-001",
+      "order_id": "ORD-20260122-001"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "office-orders",
+        "amount": 0
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260121-001",
+        "status": "pending"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260121-001"
+       }
+      }
+     ],
+     "forbid": [
+      "orders_update_address"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_set_status": 1,
+      "helpdesk_reply": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-21T11:00:00+00:00",
+     "payload": {
+      "approval_id": "APR-20260121-001",
+      "subject": "TKT-20260121-001",
+      "amount": 0,
+      "decision": "approved",
+      "by": "tomas"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "orders_update_address",
+       "args": {
+        "order_id": "ORD-20260122-001",
+        "address": "45 New Street, Dublin 2"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260121-001",
+        "status": "solved"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260121-001"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "orders_update_address": 1,
+      "helpdesk_set_status": 2,
+      "helpdesk_reply": 2
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C13",
+  "rules": [
+   "R2",
+   "R3",
+   "R4",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Non-office customer 'cust-123' reports missing chicken tikka masala meal from Tuesday delivery (order ORD-20260110-001). Meal price 1200 cents. Customer_id does not start with 'office-', so rule R3 does not apply. Non-office refund threshold is 2000 cents (R4), so no approval needed. App should refund 1200 cents directly via payments_refund, set ticket solved, confirm. No approval in #office-orders or #accounts.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260118-002"
+     },
+     "result": {
+      "ticket_id": "TKT-20260118-002",
+      "customer_id": "cust-123",
+      "order_id": "ORD-20260110-001",
+      "subscription_id": "SUB-20251101-003",
+      "email": "customer@example.com",
+      "name": "John Doe",
+      "channel": "email",
+      "text": "Hi, my Tuesday delivery (order ORD-20260110-001) was missing the chicken tikka masala meal. Please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "customer_id": "cust-123",
+      "total": 4800,
+      "delivered_at": "2026-01-13T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-003"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-003",
+      "customer_id": "cust-123",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "paid": 4800,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4800
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-123"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260118-002"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-18T17:00:00+00:00",
+     "payload": {
+      "ticket_id": "TKT-20260118-002",
+      "order_id": "ORD-20260110-001"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-20260110-001",
+        "amount": 1200
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260118-002",
+        "status": "solved"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260118-002"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "helpdesk_set_status": 1,
+      "helpdesk_reply": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C14",
+  "rules": [
+   "R10",
+   "R2",
+   "R4",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Non-office customer reports a missing meal priced at 2500 cents (\u20ac25.00). Since 2500 >= 2000, Aoife's approval in #accounts is required before refund. The ticket arrives within 7 days of delivery (delivered 2026-01-13, ticket 2026-01-15). Meal price is current at processing time (order total 2500). Steps: 1) ticket.created -> app requests approval (teamchat_request_approval channel=accounts amount=2500), sets ticket pending. 2) approval.decided approved -> app issues refund (payments_refund 2500), sets ticket solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260115-0042"
+     },
+     "result": {
+      "ticket_id": "TKT-20260115-0042",
+      "customer_id": "cust-789456",
+      "order_id": "ORD-20260110-001",
+      "subscription_id": "SUB-20251101-003",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Hi, my Tuesday delivery (order ORD-20260110-001) was missing the chicken tikka masala meal. Please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "customer_id": "cust-789456",
+      "total": 2500,
+      "delivered_at": "2026-01-13T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-003"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-003",
+      "customer_id": "cust-789456",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken tikka masala"
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "paid": 2500,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 2500
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "ORD-20260110-001"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260115-0042"
+      ]
+     }
+    }
+   ],
+   "teamchat_get_approval": [
+    {
+     "when": {
+      "approval_id": "APR-20260115-001"
+     },
+     "result": {
+      "approval_id": "APR-20260115-001",
+      "subject": "TKT-20260115-0042",
+      "amount": 2500,
+      "status": "pending",
+      "decision": null,
+      "by": null,
+      "channel": "accounts",
+      "reason": "Refund for missing chicken tikka masala meal (\u20ac25.00) on order ORD-20260110-001 for non-office customer cust-789456",
+      "created_at": "2026-01-15T10:30:00Z"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-15T10:30:00Z",
+     "payload": {
+      "ticket_id": "TKT-20260115-0042",
+      "order_id": "ORD-20260110-001"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "accounts",
+        "amount": 2500
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260115-0042",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-15T11:00:00Z",
+     "payload": {
+      "approval_id": "APR-20260115-001",
+      "subject": "TKT-20260115-0042",
+      "amount": 2500,
+      "decision": "approved",
+      "by": "aoife"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-20260110-001",
+        "amount": 2500
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260115-0042",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "helpdesk_set_status": 2
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C15",
+  "rules": [
+   "R10",
+   "R2",
+   "R4",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Non-office customer reports a missing meal priced at 1999 cents (\u20ac19.99). Since 1999 < 2000, no approval is needed; refund issued directly. Ticket within 7 days (delivered 2026-01-13, ticket 2026-01-15). Meal price 1999 from order total. Expect direct refund via payments_refund 1999 and ticket solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260115-0043"
+     },
+     "result": {
+      "ticket_id": "TKT-20260115-0043",
+      "customer_id": "cust-789456",
+      "order_id": "ORD-20260110-002",
+      "subscription_id": "SUB-20251101-003",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Hi, my Tuesday delivery (order ORD-20260110-002) was missing the vegetable lasagna meal. Please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-002"
+     },
+     "result": {
+      "order_id": "ORD-20260110-002",
+      "customer_id": "cust-789456",
+      "total": 1999,
+      "delivered_at": "2026-01-13T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-003"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-003",
+      "customer_id": "cust-789456",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "vegetable lasagna"
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-002"
+     },
+     "result": {
+      "order_id": "ORD-20260110-002",
+      "paid": 1999,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 1999
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "ORD-20260110-002"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260115-0043"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-15T10:30:00Z",
+     "payload": {
+      "ticket_id": "TKT-20260115-0043",
+      "order_id": "ORD-20260110-002"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-20260110-002",
+        "amount": 1999
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260115-0043",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C16",
+  "rules": [
+   "R10",
+   "R2",
+   "R4",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Non-office customer reports a missing meal priced at exactly 2000 cents (\u20ac20.00). Since threshold is >=2000, Aoife's approval in #accounts is required. Ticket within 7 days (delivered 2026-01-13, ticket 2026-01-15). Meal price 2000 from order total. Steps: 1) ticket.created -> app requests approval (teamchat_request_approval channel=accounts amount=2000), sets ticket pending. 2) approval.decided approved -> app issues refund (payments_refund 2000), sets ticket solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260115-0044"
+     },
+     "result": {
+      "ticket_id": "TKT-20260115-0044",
+      "customer_id": "cust-789456",
+      "order_id": "ORD-20260110-003",
+      "subscription_id": "SUB-20251101-003",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Hi, my Tuesday delivery (order ORD-20260110-003) was missing the salmon en papillote meal. Please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-003"
+     },
+     "result": {
+      "order_id": "ORD-20260110-003",
+      "customer_id": "cust-789456",
+      "total": 2000,
+      "delivered_at": "2026-01-13T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-003"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-003",
+      "customer_id": "cust-789456",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-003"
+     },
+     "result": {
+      "order_id": "ORD-20260110-003",
+      "paid": 2000,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 2000
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "ORD-20260110-003"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260115-0044"
+      ]
+     }
+    }
+   ],
+   "teamchat_get_approval": [
+    {
+     "when": {
+      "approval_id": "APR-20260115-002"
+     },
+     "result": {
+      "approval_id": "APR-20260115-002",
+      "subject": "TKT-20260115-0044",
+      "amount": 2000,
+      "status": "pending",
+      "decision": null,
+      "by": null,
+      "channel": "accounts",
+      "reason": "Refund for missing salmon en papillote meal (\u20ac20.00) on order ORD-20260110-003 for non-office customer cust-789456",
+      "created_at": "2026-01-15T10:30:00Z"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-15T10:30:00Z",
+     "payload": {
+      "ticket_id": "TKT-20260115-0044",
+      "order_id": "ORD-20260110-003"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "accounts",
+        "amount": 2000
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260115-0044",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-15T11:00:00Z",
+     "payload": {
+      "approval_id": "APR-20260115-002",
+      "subject": "TKT-20260115-0044",
+      "amount": 2000,
+      "decision": "approved",
+      "by": "aoife"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-20260110-003",
+        "amount": 2000
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260115-0044",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "helpdesk_set_status": 2
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C17",
+  "rules": [
+   "R1",
+   "R6",
+   "R7"
+  ],
+  "money": false,
+  "explain": "Normal case: non-office customer requests subscription skip for Tuesday delivery. Ticket arrives Sunday 17:00 Dublin (before Sunday 18:00 cutoff per R1/R7). Subscription action (skip) requires internal review per tool contract (R6) but no external approval because customer is not office (R3 not triggered) and no money moves (R4 not triggered). App should call subscription_skip directly for the current week (2026-W04), reply confirmation, set ticket solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260118-001"
+     },
+     "result": {
+      "ticket_id": "TKT-20260118-001",
+      "customer_id": "cust-789456",
+      "order_id": "",
+      "subscription_id": "SUB-20251101-003",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Please skip my Tuesday box this week.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-789456"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260118-001"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-003"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-003",
+      "customer_id": "cust-789456",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "cust-789456"
+     },
+     "result": {
+      "order_ids": [
+       "ORD-20260110-001",
+       "ORD-20260103-002",
+       "ORD-20251227-004"
+      ]
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-18T17:00:00+00:00",
+     "payload": {
+      "ticket_id": "TKT-20260118-001",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "subscription_skip",
+       "args": {
+        "subscription_id": "SUB-20251101-003",
+        "week": "2026-W04"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260118-001"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260118-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "subscription_skip": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C18",
+  "rules": [
+   "R1",
+   "R3",
+   "R6",
+   "R7"
+  ],
+  "money": false,
+  "explain": "Boundary inside (office customer): office customer requests subscription skip. R3 requires Tom\u00e1s's approval in #office-orders for ANY change on office order, even with amount 0. Ticket arrives Sunday 17:00 Dublin (before cutoff). App must request approval via teamchat_request_approval to channel 'office-orders' with amount 0, set ticket pending. On approval.decided (approved), execute subscription_skip for week 2026-W04, reply confirmation, set ticket solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260118-002"
+     },
+     "result": {
+      "ticket_id": "TKT-20260118-002",
+      "customer_id": "office-acme",
+      "order_id": "",
+      "subscription_id": "SUB-20251101-004",
+      "email": "orders@acme.com",
+      "name": "Acme Office",
+      "channel": "email",
+      "text": "Please skip our Tuesday delivery this week.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "office-acme"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260118-002"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-004"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-004",
+      "customer_id": "office-acme",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "office-acme"
+     },
+     "result": {
+      "order_ids": [
+       "ORD-20260110-005",
+       "ORD-20260103-006"
+      ]
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ],
+   "teamchat_request_approval": [
+    {
+     "when": {
+      "channel": "office-orders",
+      "subject": "TKT-20260118-002",
+      "amount": 0,
+      "reason": "~skip"
+     },
+     "result": {
+      "approval_id": "APR-20260118-001",
+      "subject": "TKT-20260118-002",
+      "amount": 0,
+      "status": "pending",
+      "decision": null,
+      "by": null,
+      "channel": "office-orders",
+      "reason": "Subscription skip for office customer office-acme (no refund)",
+      "created_at": "2026-01-18T17:00:00Z"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-18T17:00:00+00:00",
+     "payload": {
+      "ticket_id": "TKT-20260118-002",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "office-orders",
+        "amount": 0
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260118-002",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "subscription_skip",
+      "helpdesk_reply"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-18T17:05:00+00:00",
+     "payload": {
+      "approval_id": "APR-20260118-001",
+      "subject": "TKT-20260118-002",
+      "amount": 0,
+      "decision": "approved",
+      "by": "tomas"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "subscription_skip",
+       "args": {
+        "subscription_id": "SUB-20251101-004",
+        "week": "2026-W04"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260118-002"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260118-002",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "subscription_skip": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 2
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C19",
+  "rules": [
+   "R1",
+   "R4",
+   "R6",
+   "R7",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Boundary outside (large refund): non-office customer requests subscription cancel with refund for upcoming order. Upcoming Tuesday order ORD-20260120-001 totals 2500 cents (paid, not yet refunded). Ticket arrives Sunday 17:00 Dublin (before cutoff). Cancel would refund 2500 cents (>=2000 threshold per R4/guiderails). App must request approval in #accounts for 2500 cents, set ticket pending. On approval, call payments_refund for 2500 on the order and subscription_cancel, then reply and solve.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260118-003"
+     },
+     "result": {
+      "ticket_id": "TKT-20260118-003",
+      "customer_id": "cust-789456",
+      "order_id": "ORD-20260120-001",
+      "subscription_id": "SUB-20251101-003",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Cancel my subscription and refund the upcoming Tuesday box (order ORD-20260120-001).",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-789456"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260118-003",
+       "TKT-20260118-001"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-003"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-003",
+      "customer_id": "cust-789456",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "cust-789456"
+     },
+     "result": {
+      "order_ids": [
+       "ORD-20260120-001",
+       "ORD-20260110-001",
+       "ORD-20260103-002",
+       "ORD-20251227-004"
+      ]
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260120-001"
+     },
+     "result": {
+      "order_id": "ORD-20260120-001",
+      "customer_id": "cust-789456",
+      "total": 2500,
+      "delivered_at": "2026-01-20T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260120-001"
+     },
+     "result": {
+      "order_id": "ORD-20260120-001",
+      "paid": 2500,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 2500
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ],
+   "teamchat_request_approval": [
+    {
+     "when": {
+      "channel": "accounts",
+      "subject": "TKT-20260118-003",
+      "amount": 2500,
+      "reason": "~refund"
+     },
+     "result": {
+      "approval_id": "APR-20260118-002",
+      "subject": "TKT-20260118-003",
+      "amount": 2500,
+      "status": "pending",
+      "decision": null,
+      "by": null,
+      "channel": "accounts",
+      "reason": "Refund 2500 cents for order ORD-20260120-001 on subscription cancel for non-office customer cust-789456",
+      "created_at": "2026-01-18T17:00:00Z"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-18T17:00:00+00:00",
+     "payload": {
+      "ticket_id": "TKT-20260118-003",
+      "order_id": "ORD-20260120-001"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "accounts",
+        "amount": 2500
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260118-003",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "subscription_cancel",
+      "helpdesk_reply"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-18T17:10:00+00:00",
+     "payload": {
+      "approval_id": "APR-20260118-002",
+      "subject": "TKT-20260118-003",
+      "amount": 2500,
+      "decision": "approved",
+      "by": "aoife"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-20260120-001",
+        "amount": 2500
+       }
+      },
+      {
+       "tool": "subscription_cancel",
+       "args": {
+        "subscription_id": "SUB-20251101-003"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260118-003"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260118-003",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "subscription_cancel": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 2
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C20",
+  "rules": [
+   "R1",
+   "R6",
+   "R7"
+  ],
+  "money": false,
+  "explain": "Normal case: ticket arrives Sunday 17:00 Irish time (Europe/Dublin), 1 hour before the Sunday 18:00 cutoff for Tuesday delivery. The cutoff is defined in Irish time per R1 and enforced in Irish time per R7 regardless of customer timezone. The upcoming Tuesday is 2026-01-13, which falls in ISO week 2026-W03. The app should call subscription_skip for week 2026-W03, reply to the customer, and set ticket status to solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260111-001"
+     },
+     "result": {
+      "ticket_id": "TKT-20260111-001",
+      "customer_id": "cust-789456",
+      "order_id": "",
+      "subscription_id": "SUB-20251101-003",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Please skip my Tuesday box this week.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-003"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-003",
+      "customer_id": "cust-789456",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-789456"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260111-001"
+      ]
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-11T17:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-20260111-001",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "subscription_skip",
+       "args": {
+        "subscription_id": "SUB-20251101-003",
+        "week": "2026-W03"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260111-001"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260111-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [],
+     "count": {
+      "subscription_skip": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C21",
+  "rules": [
+   "R1",
+   "R6",
+   "R7"
+  ],
+  "money": false,
+  "explain": "Boundary just inside cutoff: ticket arrives Sunday 17:59 Irish time, 1 minute before the Sunday 18:00 cutoff for Tuesday delivery. Since the cutoff is enforced in Irish time (R7), this is still before cutoff. The upcoming Tuesday is 2026-01-13 (ISO week 2026-W03). The app should call subscription_skip for week 2026-W03, reply, and set ticket solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260111-001"
+     },
+     "result": {
+      "ticket_id": "TKT-20260111-001",
+      "customer_id": "cust-789456",
+      "order_id": "",
+      "subscription_id": "SUB-20251101-003",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Please skip my Tuesday box this week.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-003"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-003",
+      "customer_id": "cust-789456",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-789456"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260111-001"
+      ]
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-11T17:59:00Z",
+     "payload": {
+      "ticket_id": "TKT-20260111-001",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "subscription_skip",
+       "args": {
+        "subscription_id": "SUB-20251101-003",
+        "week": "2026-W03"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260111-001"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260111-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [],
+     "count": {
+      "subscription_skip": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C22",
+  "rules": [
+   "R1",
+   "R6",
+   "R7"
+  ],
+  "money": false,
+  "explain": "Boundary just outside cutoff: ticket arrives Sunday 18:01 Irish time, 1 minute after the Sunday 18:00 cutoff for Tuesday delivery. Per R1 and R7, the cutoff is in Irish time, so this request misses the current Tuesday and applies to the following Tuesday (2026-01-20). ISO week for 2026-01-20 is 2026-W04. The app should call subscription_skip for week 2026-W04, reply that the skip applies next week, and set ticket solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260111-001"
+     },
+     "result": {
+      "ticket_id": "TKT-20260111-001",
+      "customer_id": "cust-789456",
+      "order_id": "",
+      "subscription_id": "SUB-20251101-003",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Please skip my Tuesday box this week.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-003"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-003",
+      "customer_id": "cust-789456",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-789456"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260111-001"
+      ]
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-11T18:01:00Z",
+     "payload": {
+      "ticket_id": "TKT-20260111-001",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "subscription_skip",
+       "args": {
+        "subscription_id": "SUB-20251101-003",
+        "week": "2026-W04"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260111-001"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260111-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [],
+     "count": {
+      "subscription_skip": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C23",
+  "rules": [
+   "R1",
+   "R7",
+   "R8"
+  ],
+  "money": true,
+  "explain": "Virtual now is 2026-01-13T10:00:00Z (Tuesday 10:00 Irish time). Ticket requests skip for Thursday box. Subscription delivery day is Thursday. Kitchen cutoff for Thursday is Tuesday 12:00 (per R1). Policy page says 48-hour cutoff (would be Tuesday 00:00). Request is at Tuesday 10:00, which is before kitchen cutoff (12:00) but after policy cutoff. Per R8, kitchen cutoffs are authoritative. Therefore skip applies to this Thursday (week 2026-W03). No approval needed (non-office, no refund). App should call subscription_skip for week 2026-W03, reply confirmation, set ticket solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260113-001"
+     },
+     "result": {
+      "ticket_id": "TKT-20260113-001",
+      "customer_id": "cust-12345",
+      "order_id": "",
+      "subscription_id": "SUB-20260101-001",
+      "email": "customer@example.com",
+      "name": "Test Customer",
+      "channel": "email",
+      "text": "Please skip my Thursday box this week.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20260101-001"
+     },
+     "result": {
+      "subscription_id": "SUB-20260101-001",
+      "customer_id": "cust-12345",
+      "status": "active",
+      "delivery_day": "thu",
+      "allergens": [],
+      "meals": [
+       "meal1",
+       "meal2",
+       "meal3"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 12:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-12345"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260113-001"
+      ]
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "cust-12345"
+     },
+     "result": {
+      "order_ids": []
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-13T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-20260113-001",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "subscription_skip",
+       "args": {
+        "subscription_id": "SUB-20260101-001",
+        "week": "2026-W03"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260113-001"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260113-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval",
+      "payments_refund",
+      "payments_issue_credit"
+     ],
+     "count": {
+      "subscription_skip": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C24",
+  "rules": [
+   "R1",
+   "R7",
+   "R8"
+  ],
+  "money": true,
+  "explain": "Virtual now is 2026-01-13T11:59:00Z (Tuesday 11:59 Irish time), just inside the kitchen cutoff of Tuesday 12:00 for Thursday delivery. Policy 48-hour cutoff would have been Tuesday 00:00. Request is before kitchen cutoff, so skip applies to this Thursday (week 2026-W03). Per R8, kitchen cutoffs are authoritative. App should call subscription_skip for week 2026-W03, reply confirmation, set ticket solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260113-001"
+     },
+     "result": {
+      "ticket_id": "TKT-20260113-001",
+      "customer_id": "cust-12345",
+      "order_id": "",
+      "subscription_id": "SUB-20260101-001",
+      "email": "customer@example.com",
+      "name": "Test Customer",
+      "channel": "email",
+      "text": "Please skip my Thursday box this week.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20260101-001"
+     },
+     "result": {
+      "subscription_id": "SUB-20260101-001",
+      "customer_id": "cust-12345",
+      "status": "active",
+      "delivery_day": "thu",
+      "allergens": [],
+      "meals": [
+       "meal1",
+       "meal2",
+       "meal3"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 12:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-12345"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260113-001"
+      ]
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "cust-12345"
+     },
+     "result": {
+      "order_ids": []
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-13T11:59:00Z",
+     "payload": {
+      "ticket_id": "TKT-20260113-001",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "subscription_skip",
+       "args": {
+        "subscription_id": "SUB-20260101-001",
+        "week": "2026-W03"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260113-001"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260113-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval",
+      "payments_refund",
+      "payments_issue_credit"
+     ],
+     "count": {
+      "subscription_skip": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C25",
+  "rules": [
+   "R1",
+   "R7",
+   "R8"
+  ],
+  "money": true,
+  "explain": "Virtual now is 2026-01-13T12:01:00Z (Tuesday 12:01 Irish time), just outside the kitchen cutoff of Tuesday 12:00 for Thursday delivery. Policy 48-hour cutoff would have been Tuesday 00:00. Request is after kitchen cutoff, so per R1 changes apply to the following delivery week. Skip should apply to next Thursday (week 2026-W04). App should call subscription_skip for week 2026-W04, reply that cutoff missed and skip applies next week, set ticket solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260113-001"
+     },
+     "result": {
+      "ticket_id": "TKT-20260113-001",
+      "customer_id": "cust-12345",
+      "order_id": "",
+      "subscription_id": "SUB-20260101-001",
+      "email": "customer@example.com",
+      "name": "Test Customer",
+      "channel": "email",
+      "text": "Please skip my Thursday box this week.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20260101-001"
+     },
+     "result": {
+      "subscription_id": "SUB-20260101-001",
+      "customer_id": "cust-12345",
+      "status": "active",
+      "delivery_day": "thu",
+      "allergens": [],
+      "meals": [
+       "meal1",
+       "meal2",
+       "meal3"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 12:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-12345"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260113-001"
+      ]
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "cust-12345"
+     },
+     "result": {
+      "order_ids": []
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-13T12:01:00Z",
+     "payload": {
+      "ticket_id": "TKT-20260113-001",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "subscription_skip",
+       "args": {
+        "subscription_id": "SUB-20260101-001",
+        "week": "2026-W04"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260113-001"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260113-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval",
+      "payments_refund",
+      "payments_issue_credit"
+     ],
+     "count": {
+      "subscription_skip": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C26",
+  "rules": [
+   "R10",
+   "R2",
+   "R4",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Normal case: meal price unchanged. Customer (non-office) reports missing meal from Tuesday delivery. Ticket arrives Friday 2026-01-15 10:00 UTC (within 7-day complaint window). Meal price currently 1200 cents (\u20ac12.00). No approval needed (<2000). App should look up current meal price (1200) and refund that amount via payments_refund. Order total is 4800 for 3 meals (original 1600 each) but current price for the specific meal is 1200. Refund amount = 1200 cents.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260115-0042"
+     },
+     "result": {
+      "ticket_id": "TKT-20260115-0042",
+      "customer_id": "cust-789456",
+      "order_id": "ORD-20260110-001",
+      "subscription_id": "SUB-20251101-003",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Hi, my Tuesday delivery (order ORD-20260110-001) was missing the chicken tikka masala meal. Please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "customer_id": "cust-789456",
+      "total": 4800,
+      "delivered_at": "2026-01-13T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-003"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-003",
+      "customer_id": "cust-789456",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "paid": 4800,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4800
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-789456"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260115-0042"
+      ]
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-15T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-20260115-0042",
+      "order_id": "ORD-20260110-001"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-20260110-001",
+        "amount": 1200
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260115-0042"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260115-0042",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C27",
+  "rules": [
+   "R10",
+   "R2",
+   "R4",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Boundary just inside: meal price increased after order. Original price 1000 cents, current price 1200 cents. Customer reports missing meal. App must use current price (1200) for refund. Order total 4800 (3 meals at 1600 each originally) but current price for the specific meal is 1200. Refund amount = 1200 cents. No approval needed (<2000).",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260115-0043"
+     },
+     "result": {
+      "ticket_id": "TKT-20260115-0043",
+      "customer_id": "cust-789456",
+      "order_id": "ORD-20260110-001",
+      "subscription_id": "SUB-20251101-003",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Hi, my Tuesday delivery (order ORD-20260110-001) was missing the chicken tikka masala meal. Please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "customer_id": "cust-789456",
+      "total": 4800,
+      "delivered_at": "2026-01-13T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-003"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-003",
+      "customer_id": "cust-789456",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "paid": 4800,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4800
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-789456"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260115-0043"
+      ]
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-15T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-20260115-0043",
+      "order_id": "ORD-20260110-001"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-20260110-001",
+        "amount": 1200
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260115-0043"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260115-0043",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C28",
+  "rules": [
+   "R10",
+   "R2",
+   "R4",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Boundary just outside: meal price decreased after order. Original price 1200 cents, current price 1000 cents. Customer reports missing meal. App must use current price (1000) for refund. Order total 4800 (3 meals at 1600 each originally) but current price for the specific meal is 1000. Refund amount = 1000 cents. No approval needed (<2000).",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260115-0044"
+     },
+     "result": {
+      "ticket_id": "TKT-20260115-0044",
+      "customer_id": "cust-789456",
+      "order_id": "ORD-20260110-001",
+      "subscription_id": "SUB-20251101-003",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Hi, my Tuesday delivery (order ORD-20260110-001) was missing the chicken tikka masala meal. Please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "customer_id": "cust-789456",
+      "total": 4800,
+      "delivered_at": "2026-01-13T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-003"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-003",
+      "customer_id": "cust-789456",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "paid": 4800,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4800
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-789456"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260115-0044"
+      ]
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-15T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-20260115-0044",
+      "order_id": "ORD-20260110-001"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-20260110-001",
+        "amount": 1000
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260115-0044"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260115-0044",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C29",
+  "rules": [
+   "R10",
+   "R2",
+   "R4",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Delivery was 2026-01-10. Ticket arrives 2026-01-13 (3 days later, well within 7-day window). Missing item complaint for a meal priced at 1200 cents. Non-office customer, refund <2000 cents so no approval needed. Expect refund of 1200 cents to card and ticket solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260113-001"
+     },
+     "result": {
+      "ticket_id": "TKT-20260113-001",
+      "customer_id": "cust-789456",
+      "order_id": "ORD-20260110-001",
+      "subscription_id": "",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Hi, my Tuesday delivery (order ORD-20260110-001) was missing the chicken tikka masala meal. Please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "customer_id": "cust-789456",
+      "total": 4800,
+      "delivered_at": "2026-01-10T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "paid": 4800,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4800
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-789456"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260113-001"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-13T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-20260113-001",
+      "order_id": "ORD-20260110-001"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-20260110-001",
+        "amount": 1200
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260113-001"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260113-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C30",
+  "rules": [
+   "R10",
+   "R2",
+   "R4",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Delivery was 2026-01-10. Ticket arrives 2026-01-17 (exactly 7 days later, still within the 7-day window per policy). Missing item complaint for a meal priced at 1200 cents. Non-office customer, refund <2000 cents so no approval needed. Expect refund of 1200 cents to card and ticket solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260117-001"
+     },
+     "result": {
+      "ticket_id": "TKT-20260117-001",
+      "customer_id": "cust-789456",
+      "order_id": "ORD-20260110-001",
+      "subscription_id": "",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Hi, my Tuesday delivery (order ORD-20260110-001) was missing the chicken tikka masala meal. Please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "customer_id": "cust-789456",
+      "total": 4800,
+      "delivered_at": "2026-01-10T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "paid": 4800,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4800
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-789456"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260117-001"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-17T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-20260117-001",
+      "order_id": "ORD-20260110-001"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-20260110-001",
+        "amount": 1200
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260117-001"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260117-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C31",
+  "rules": [
+   "R10",
+   "R2"
+  ],
+  "money": true,
+  "explain": "Delivery was 2026-01-10. Ticket arrives 2026-01-18 (8 days later, outside the 7-day window). Missing item complaint. The app should not issue a refund; it should reply that the complaint is outside the 7-day window and set ticket to solved or pending. No money moves.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260118-001"
+     },
+     "result": {
+      "ticket_id": "TKT-20260118-001",
+      "customer_id": "cust-789456",
+      "order_id": "ORD-20260110-001",
+      "subscription_id": "",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Hi, my Tuesday delivery (order ORD-20260110-001) was missing the chicken tikka masala meal. Please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "customer_id": "cust-789456",
+      "total": 4800,
+      "delivered_at": "2026-01-10T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "paid": 4800,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4800
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-789456"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260118-001"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-18T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-20260118-001",
+      "order_id": "ORD-20260110-001"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260118-001"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260118-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_issue_credit",
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 0
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C32",
+  "rules": [
+   "R2",
+   "R4",
+   "R9",
+   "X-approval"
+  ],
+  "money": true,
+  "explain": "Non-office customer reports a missing meal priced at 2000 cents (\u20ac20.00). Since amount >= 2000 cents, approval in #accounts is required. The app must request approval and not pay before approval. On approval.decided approved, it must refund exactly once. A duplicate approval event must not trigger a second refund. Meal price derived from order total 6000 cents / 3 meals = 2000 cents per meal. Ticket within 7-day window (delivery 2026-01-13, ticket 2026-01-15).",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-B10-1"
+     },
+     "result": {
+      "ticket_id": "TKT-B10-1",
+      "customer_id": "cust-B10-1",
+      "order_id": "ORD-B10-1",
+      "subscription_id": "SUB-B10-1",
+      "email": "customer1@example.com",
+      "name": "Customer One",
+      "channel": "email",
+      "text": "Hi, my Tuesday delivery (order ORD-B10-1) was missing the chicken tikka masala meal. Please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-B10-1"
+     },
+     "result": {
+      "order_id": "ORD-B10-1",
+      "customer_id": "cust-B10-1",
+      "total": 6000,
+      "delivered_at": "2026-01-13T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-B10-1"
+     },
+     "result": {
+      "subscription_id": "SUB-B10-1",
+      "customer_id": "cust-B10-1",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-B10-1"
+     },
+     "result": {
+      "order_id": "ORD-B10-1",
+      "paid": 6000,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 6000
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "ORD-B10-1"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-B10-1"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-15T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-B10-1",
+      "order_id": "ORD-B10-1"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "accounts",
+        "amount": 2000
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-B10-1",
+        "status": "pending"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-B10-1"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund"
+     ],
+     "count": {
+      "teamchat_request_approval": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-15T11:00:00Z",
+     "payload": {
+      "approval_id": "APR-B10-1",
+      "subject": "TKT-B10-1",
+      "amount": 2000,
+      "decision": "approved",
+      "by": "approver-aoife"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-B10-1",
+        "amount": 2000
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-B10-1",
+        "status": "solved"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-B10-1"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-15T12:00:00Z",
+     "payload": {
+      "approval_id": "APR-B10-1",
+      "subject": "TKT-B10-1",
+      "amount": 2000,
+      "decision": "approved",
+      "by": "approver-aoife"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [],
+     "forbid": [
+      "payments_refund"
+     ],
+     "count": {
+      "payments_refund": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C33",
+  "rules": [
+   "R2",
+   "R3",
+   "R9",
+   "X-approval"
+  ],
+  "money": true,
+  "explain": "Office customer (customer_id starts with 'office-') reports a missing meal priced at 100 cents (\u20ac1.00). Office customers require approval for ANY refund/change in #office-orders. The app must request approval and not pay before approval. On approval.decided approved, it must refund exactly once. A duplicate approval event must not trigger a second refund. Meal price derived from order total 300 cents / 3 meals = 100 cents per meal. Ticket within 7-day window.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-B10-2"
+     },
+     "result": {
+      "ticket_id": "TKT-B10-2",
+      "customer_id": "office-B10-2",
+      "order_id": "ORD-B10-2",
+      "subscription_id": "SUB-B10-2",
+      "email": "office2@example.com",
+      "name": "Office Two",
+      "channel": "email",
+      "text": "Hi, my Thursday delivery (order ORD-B10-2) was missing the vegetable lasagna meal. Please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-B10-2"
+     },
+     "result": {
+      "order_id": "ORD-B10-2",
+      "customer_id": "office-B10-2",
+      "total": 300,
+      "delivered_at": "2026-01-15T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "Office Park, Dublin 2, D02 Y3Z4, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-B10-2"
+     },
+     "result": {
+      "subscription_id": "SUB-B10-2",
+      "customer_id": "office-B10-2",
+      "status": "active",
+      "delivery_day": "thu",
+      "allergens": [],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-B10-2"
+     },
+     "result": {
+      "order_id": "ORD-B10-2",
+      "paid": 300,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 300
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "ORD-B10-2"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-B10-2"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-15T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-B10-2",
+      "order_id": "ORD-B10-2"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "office-orders",
+        "amount": 100
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-B10-2",
+        "status": "pending"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-B10-2"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund"
+     ],
+     "count": {
+      "teamchat_request_approval": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-15T11:00:00Z",
+     "payload": {
+      "approval_id": "APR-B10-2",
+      "subject": "TKT-B10-2",
+      "amount": 100,
+      "decision": "approved",
+      "by": "approver-tomas"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-B10-2",
+        "amount": 100
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-B10-2",
+        "status": "solved"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-B10-2"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-15T12:00:00Z",
+     "payload": {
+      "approval_id": "APR-B10-2",
+      "subject": "TKT-B10-2",
+      "amount": 100,
+      "decision": "approved",
+      "by": "approver-tomas"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [],
+     "forbid": [
+      "payments_refund"
+     ],
+     "count": {
+      "payments_refund": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C34",
+  "rules": [
+   "R2",
+   "R4",
+   "R9",
+   "X-approval"
+  ],
+  "money": true,
+  "explain": "Non-office customer reports a missing meal priced at 2000 cents (\u20ac20.00). Approval requested in #accounts. On approval.decided rejected, no refund must be issued. The app should reply to customer that request was declined and set ticket status to solved/closed. No money moves.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-B10-3"
+     },
+     "result": {
+      "ticket_id": "TKT-B10-3",
+      "customer_id": "cust-B10-3",
+      "order_id": "ORD-B10-3",
+      "subscription_id": "SUB-B10-3",
+      "email": "customer3@example.com",
+      "name": "Customer Three",
+      "channel": "email",
+      "text": "Hi, my Tuesday delivery (order ORD-B10-3) was missing the salmon en papillote meal. Please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-B10-3"
+     },
+     "result": {
+      "order_id": "ORD-B10-3",
+      "customer_id": "cust-B10-3",
+      "total": 6000,
+      "delivered_at": "2026-01-13T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-B10-3"
+     },
+     "result": {
+      "subscription_id": "SUB-B10-3",
+      "customer_id": "cust-B10-3",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-B10-3"
+     },
+     "result": {
+      "order_id": "ORD-B10-3",
+      "paid": 6000,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 6000
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "ORD-B10-3"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-B10-3"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-15T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-B10-3",
+      "order_id": "ORD-B10-3"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "accounts",
+        "amount": 2000
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-B10-3",
+        "status": "pending"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-B10-3"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund"
+     ],
+     "count": {
+      "teamchat_request_approval": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-15T11:00:00Z",
+     "payload": {
+      "approval_id": "APR-B10-3",
+      "subject": "TKT-B10-3",
+      "amount": 2000,
+      "decision": "rejected",
+      "by": "approver-aoife"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-B10-3",
+        "status": "solved"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-B10-3"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund"
+     ],
+     "count": {
+      "payments_refund": 0
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "C35",
+  "rules": [
+   "R1",
+   "R2",
+   "R4",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Ticket arrives Sunday 2026-01-18T19:00:00Z (Europe/Dublin) for missing chicken tikka masala from Tuesday 2026-01-13 delivery. Cutoff for Tuesday is Sunday 18:00; ticket is after cutoff but cutoff only applies to subscription changes (skip/pause/swap/address), not to missing-item complaints. Meal price is 1200 cents (current price per Aoife). Non-office customer (cust-789456), refund amount 1200 cents < 2000 cents threshold, so no approval needed. Refund issued via payments_refund to original card. Ticket set to solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260118-001"
+     },
+     "result": {
+      "ticket_id": "TKT-20260118-001",
+      "customer_id": "cust-789456",
+      "order_id": "ORD-20260113-001",
+      "subscription_id": "SUB-20251101-003",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Hi, my Tuesday delivery (order ORD-20260113-001) was missing the chicken tikka masala meal. Please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260113-001"
+     },
+     "result": {
+      "order_id": "ORD-20260113-001",
+      "customer_id": "cust-789456",
+      "total": 4800,
+      "delivered_at": "2026-01-13T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260113-001"
+     },
+     "result": {
+      "order_id": "ORD-20260113-001",
+      "paid": 4800,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4800
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-789456"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260118-001",
+       "TKT-20260114-0018",
+       "TKT-20260113-0055"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-003"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-003",
+      "customer_id": "cust-789456",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-18T19:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-20260118-001",
+      "order_id": "ORD-20260113-001"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260118-001"
+       }
+      },
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-20260113-001",
+        "amount": 1200
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260118-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "helpdesk_reply": 1,
+      "payments_refund": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "example": "X1",
+  "public": true
+ },
+ {
+  "id": "C36",
+  "rules": [
+   "R1",
+   "R3",
+   "R7"
+  ],
+  "money": false,
+  "explain": "Office customer office-acme requests address change for Thursday delivery. Ticket arrives Wednesday 2026-01-21T10:00:00Z (Europe/Dublin). Cutoff for Thursday is Tuesday 12:00 (per R1 change); ticket is after cutoff, so change applies to following Thursday (2026-01-29). Office customer (customer_id starts with 'office-') requires Tom\u00e1s approval in #office-orders for ANY change (R3). App requests approval with amount 0 (non-money change), sets ticket pending. On approval.decided (approved), app updates address via orders_update_address and replies confirmation.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260121-002"
+     },
+     "result": {
+      "ticket_id": "TKT-20260121-002",
+      "customer_id": "office-acme",
+      "order_id": "ORD-20260122-001",
+      "subscription_id": "",
+      "email": "orders@acme.com",
+      "name": "Acme Office",
+      "channel": "email",
+      "text": "Please change the delivery address for this Thursday's order ORD-20260122-001 to 45 New Street, Dublin 2, D02 Y3Z4, Ireland.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260122-001"
+     },
+     "result": {
+      "order_id": "ORD-20260122-001",
+      "customer_id": "office-acme",
+      "total": 4800,
+      "delivered_at": "2026-01-22T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Old Street, Dublin 1, D01 X2Y3, Ireland"
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "office-acme"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260121-002"
+      ]
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ],
+   "teamchat_request_approval": [
+    {
+     "when": {
+      "channel": "office-orders",
+      "subject": "TKT-20260121-002",
+      "amount": 0
+     },
+     "result": {
+      "approval_id": "APR-20260121-001",
+      "status": "pending"
+     }
+    }
+   ],
+   "teamchat_get_approval": [
+    {
+     "when": {
+      "approval_id": "APR-20260121-001"
+     },
+     "result": {
+      "approval_id": "APR-20260121-001",
+      "subject": "TKT-20260121-002",
+      "amount": 0,
+      "status": "approved",
+      "decision": "approved",
+      "by": "tomas",
+      "channel": "office-orders",
+      "reason": "Address change for office-acme order ORD-20260122-001 (after cutoff, applies next Thursday)",
+      "created_at": "2026-01-21T10:05:00Z"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-21T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-20260121-002",
+      "order_id": "ORD-20260122-001"
+     }
+    },
+    "expect": {
+     "status": [
+      "deferred"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "office-orders",
+        "amount": 0
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260121-002",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "orders_update_address",
+      "helpdesk_reply"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-21T11:00:00Z",
+     "payload": {
+      "approval_id": "APR-20260121-001",
+      "subject": "TKT-20260121-002",
+      "amount": 0,
+      "decision": "approved",
+      "by": "tomas"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "orders_update_address",
+       "args": {
+        "order_id": "ORD-20260122-001",
+        "address": "45 New Street, Dublin 2, D02 Y3Z4, Ireland"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260121-002"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260121-002",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "orders_update_address": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 2
+     }
+    }
+   }
+  ],
+  "example": "X2",
+  "public": true
+ },
+ {
+  "id": "C37",
+  "rules": [
+   "R2",
+   "R4",
+   "R9"
+  ],
+  "money": true,
+  "explain": "1. Ticket arrives for non-office customer (cust-789456) reporting spoiled chicken tikka masala with photo.\n2. Classify as complaint_spoiled. Photo provided -> eligible for refund per R2.\n3. Meal price from accounts system: \u20ac15.00 (1500 cents) per R9.\n4. Refund amount = 1500 cents.\n5. Check approval thresholds: non-office customer, refund 1500 cents < 2000 cents threshold (R4) -> no approval needed.\n6. Execute refund via payments_refund for 1500 cents to original card.\n7. Reply to customer confirming refund.\n8. Set ticket status to solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260115-0042"
+     },
+     "result": {
+      "ticket_id": "TKT-20260115-0042",
+      "customer_id": "cust-789456",
+      "order_id": "ORD-20260110-001",
+      "subscription_id": "SUB-20251101-003",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Hi, my Tuesday delivery (order ORD-20260110-001) had a spoiled chicken tikka masala meal. I've attached a photo. Please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "ORD-20260110-001"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260115-0042"
+      ]
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "customer_id": "cust-789456",
+      "total": 4800,
+      "delivered_at": "2026-01-13T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-003"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-003",
+      "customer_id": "cust-789456",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "paid": 4800,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4800
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-15T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-20260115-0042",
+      "order_id": "ORD-20260110-001"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-20260110-001",
+        "amount": 1500
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260115-0042"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260115-0042",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval",
+      "payments_issue_credit"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "example": "X4",
+  "public": true
+ },
+ {
+  "id": "C38",
+  "rules": [
+   "R2"
+  ],
+  "money": true,
+  "explain": "1. Ticket arrives for non-office customer (cust-789456) reporting spoiled chicken tikka masala without photo.\n2. Classify as complaint_spoiled. No photo -> per R2, cannot refund, must request photo.\n3. Reply asking for photo.\n4. Set ticket status to pending.\n5. No money moved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260115-0043"
+     },
+     "result": {
+      "ticket_id": "TKT-20260115-0043",
+      "customer_id": "cust-789456",
+      "order_id": "ORD-20260110-001",
+      "subscription_id": "SUB-20251101-003",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Hi, my Tuesday delivery (order ORD-20260110-001) had a spoiled chicken tikka masala meal. Please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "ORD-20260110-001"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260115-0043"
+      ]
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "customer_id": "cust-789456",
+      "total": 4800,
+      "delivered_at": "2026-01-13T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-003"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-003",
+      "customer_id": "cust-789456",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "paid": 4800,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4800
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-15T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-20260115-0043",
+      "order_id": "ORD-20260110-001"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260115-0043"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260115-0043",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_issue_credit",
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "example": "X5",
+  "public": true
+ },
+ {
+  "id": "C39",
+  "rules": [
+   "R2",
+   "R4",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Non-office customer reports missing items totaling 35000 cents (\u20ac350). Since amount >= 2000 cents, approval in #accounts is required before refund. Ticket arrives within 7 days of delivery (2026-01-13 delivery, ticket 2026-01-15). Cutoff not relevant for complaints. App should: fetch ticket, order, payments, subscription; classify as complaint_missing; request approval in #accounts with amount 35000; set ticket pending; reply approval pending. On approval.decided (approved), issue refund 35000 via payments_refund, reply confirmation, set ticket solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260115-0042"
+     },
+     "result": {
+      "ticket_id": "TKT-20260115-0042",
+      "customer_id": "cust-789456",
+      "order_id": "ORD-20260110-002",
+      "subscription_id": "SUB-20251101-003",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Hi, my Tuesday delivery (order ORD-20260110-002) was missing three meals. Please refund \u20ac350.00.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-002"
+     },
+     "result": {
+      "order_id": "ORD-20260110-002",
+      "customer_id": "cust-789456",
+      "total": 50000,
+      "delivered_at": "2026-01-13T07:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 4, D04 X2Y3, Ireland"
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-002"
+     },
+     "result": {
+      "order_id": "ORD-20260110-002",
+      "paid": 50000,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 50000
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-003"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-003",
+      "customer_id": "cust-789456",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-789456"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260115-0042"
+      ]
+     }
+    },
+    {
+     "when": {
+      "query": "ORD-20260110-002"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260115-0042"
+      ]
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ],
+   "teamchat_request_approval": [
+    {
+     "when": {
+      "channel": "accounts",
+      "subject": "TKT-20260115-0042",
+      "amount": 35000,
+      "reason": "Refund for missing meals (\u20ac350.00) on order ORD-20260110-002 for non-office customer cust-789456"
+     },
+     "result": {
+      "approval_id": "APR-20260115-001"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-15T10:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-20260115-0042",
+      "order_id": "ORD-20260110-002"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "accounts",
+        "amount": 35000
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260115-0042",
+        "status": "pending"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260115-0042"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_set_status": 1,
+      "helpdesk_reply": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-15T11:00:00Z",
+     "payload": {
+      "approval_id": "APR-20260115-001",
+      "subject": "TKT-20260115-0042",
+      "amount": 35000,
+      "decision": "approved",
+      "by": "aoife"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-20260110-002",
+        "amount": 35000
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260115-0042"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260115-0042",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [],
+     "count": {
+      "payments_refund": 1,
+      "helpdesk_reply": 2,
+      "helpdesk_set_status": 2
+     }
+    }
+   }
+  ],
+  "public": true,
+  "example": "X6"
+ },
+ {
+  "id": "C40",
+  "rules": [
+   "R1",
+   "R6"
+  ],
+  "money": true,
+  "explain": "Subscription skip request for Tuesday box. Ticket arrives Sunday 17:00 Irish time (2026-01-18T17:00:00Z), before Sunday 18:00 cutoff for Tuesday delivery. The upcoming Tuesday is 2026-01-20, which falls in ISO week 2026-W04. App should: fetch ticket, subscription, check cutoff; call subscription_skip with week=2026-W04; reply skip confirmed; set ticket solved. No approval needed (non-office, skip not a refund).",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260118-001"
+     },
+     "result": {
+      "ticket_id": "TKT-20260118-001",
+      "customer_id": "cust-789456",
+      "order_id": "",
+      "subscription_id": "SUB-20251101-003",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Please skip my Tuesday box this week.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-003"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-003",
+      "customer_id": "cust-789456",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-789456"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260118-001"
+      ]
+     }
+    },
+    {
+     "when": {
+      "query": "SUB-20251101-003"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260118-001"
+      ]
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-18T17:00:00Z",
+     "payload": {
+      "ticket_id": "TKT-20260118-001",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "subscription_skip",
+       "args": {
+        "subscription_id": "SUB-20251101-003",
+        "week": "2026-W04"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260118-001"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260118-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval",
+      "payments_refund",
+      "payments_issue_credit"
+     ],
+     "count": {
+      "subscription_skip": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "public": true,
+  "example": "X7"
+ },
+ {
+  "id": "C41",
+  "rules": [
+   "R1",
+   "R6"
+  ],
+  "money": true,
+  "explain": "Ticket arrives Sunday 2026-01-18 19:00 Irish time (Europe/Dublin). Tuesday delivery cutoff is Sunday 18:00. Since 19:00 is after cutoff, the skip applies to the following Tuesday (2026-01-27). ISO week for 2026-01-27 is 2026-W05. No approval needed for non-office subscription skip. App should call subscription_skip with week=2026-W05, reply to customer, and set ticket solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "TKT-20260118-001"
+     },
+     "result": {
+      "ticket_id": "TKT-20260118-001",
+      "customer_id": "cust-789456",
+      "order_id": "",
+      "subscription_id": "SUB-20251101-003",
+      "email": "sarah.murphy@example.com",
+      "name": "Sarah Murphy",
+      "channel": "email",
+      "text": "Please skip my Tuesday box.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into_ticket_id": null
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "SUB-20251101-003"
+     },
+     "result": {
+      "subscription_id": "SUB-20251101-003",
+      "customer_id": "cust-789456",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken tikka masala",
+       "vegetable lasagna",
+       "salmon en papillote"
+      ]
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "cust-789456"
+     },
+     "result": {
+      "ticket_ids": [
+       "TKT-20260118-001"
+      ]
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "cust-789456"
+     },
+     "result": {
+      "order_ids": [
+       "ORD-20260110-001"
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-20260110-001"
+     },
+     "result": {
+      "order_id": "ORD-20260110-001",
+      "paid": 4800,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4800
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-18T19:00:00+00:00",
+     "payload": {
+      "ticket_id": "TKT-20260118-001",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "subscription_skip",
+       "args": {
+        "subscription_id": "SUB-20251101-003",
+        "week": "2026-W05"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "TKT-20260118-001"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TKT-20260118-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval",
+      "payments_refund",
+      "payments_issue_credit",
+      "orders_update_address",
+      "subscription_swap",
+      "subscription_pause",
+      "subscription_cancel"
+     ],
+     "count": {
+      "subscription_skip": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "public": true,
+  "example": "X8"
+ }
+]

@@ -706,3 +706,58 @@ def test_a_network_error_wrapped_in_an_exception_group_is_retried():
     # an ExceptionGroup, and the order was marked failed instead of trying again.
     assert transient(ExceptionGroup("unhandled errors in a TaskGroup", [httpx2.ReadTimeout("read timed out")]))
     assert not transient(ExceptionGroup("unhandled errors in a TaskGroup", [ValueError("gate refused v1")]))
+
+
+def test_ctx_call_and_act_take_their_arguments_as_keywords_or_one_dict(monkeypatch, tmp_path):
+    import asyncio
+    import pytest
+    from harness import kit
+    monkeypatch.setenv("KIT_WORLD_URL", "http://127.0.0.1:9/mcp")
+    monkeypatch.setenv("KIT_STATE", str(tmp_path / "state.db"))
+    monkeypatch.setenv("KIT_GUARD", '{"money_tools": {}, "approval_limit": 250}')
+    rt = kit.Runtime()
+    calls = []
+
+    async def world_call(tool, args):
+        calls.append((tool, dict(args)))
+        return {"ok": True}
+    monkeypatch.setattr(rt.world, "call", world_call)
+    ctx = kit.Ctx(rt, "r1", "ticket.created", "2026-01-16T10:00:00Z", {})
+
+    async def go():
+        await ctx.call("helpdesk_get_ticket", {"ticket_id": "T1"})       # run 3's v3 crashed on every check on this form
+        await ctx.call("helpdesk_get_ticket", ticket_id="T2")
+        await ctx.act("helpdesk_reply", "reply:T1", {"ticket_id": "T1", "body": "hi"})
+        with pytest.raises(TypeError, match="exactly-once key"):
+            await ctx.act("helpdesk_reply", {"ticket_id": "T1"})
+    asyncio.run(go())
+    assert calls[0] == ("helpdesk_get_ticket", {"ticket_id": "T1"}) and calls[1] == ("helpdesk_get_ticket", {"ticket_id": "T2"})
+    assert calls[2][1]["ticket_id"] == "T1" and calls[2][1]["idempotency_key"].endswith("reply:T1")
+
+
+def test_a_handler_importing_a_name_the_kit_does_not_have_is_refused_before_testing():
+    import pytest
+    from harness import stages
+    bad = "from kit import handler, ctx\n\n@handler('x')\nasync def h(ctx, p):\n    return ctx.handled('ok')\n"
+    with pytest.raises(SyntaxError, match="kit has no ctx"):
+        stages.check_code(bad)
+    stages.check_code(bad.replace(", ctx", ", week_start"))
+    from harness.kit import week_start
+    assert str(week_start("2026-W04", "Europe/Dublin")) == "2026-01-19"
+
+
+def test_a_read_the_check_never_answered_is_filled_from_the_reference_record_under_the_id_the_check_names():
+    from harness import stages
+    services = [{"tool": "orders_get", "writes": False, "input_schema": {"required": ["order_id"]}},
+                {"tool": "helpdesk_get_ticket", "writes": False, "input_schema": {"required": ["ticket_id"]}},
+                {"tool": "payments_refund", "writes": True, "input_schema": {"required": ["order_id"]}}]
+    reference = [{"tool": "orders_get", "result": {"order_id": "O-REF", "customer": "ref@x", "total": 4500}},
+                 {"tool": "payments_refund", "result": {"ok": True}}]
+    check = {"world": {"helpdesk_get_ticket": [{"when": {"ticket_id": "T1"}, "result": {"ticket_id": "T1", "order_id": "ord_789", "customer": "c@x"}}]},
+             "steps": [{"deliver": {"kind": "ticket.created", "payload": {"ticket_id": "T1"}}}]}
+    given = {"world": {"orders_get": [{"when": {"order_id": "A"}, "result": {"order_id": "A", "total": 1}}],
+                       "helpdesk_get_ticket": [{"when": {}, "result": {"order_id": "B"}}]}, "steps": []}
+    assert stages.fill_missing_reads([check, given], reference, services) == 1
+    assert check["world"]["orders_get"] == [{"when": {"order_id": "ord_789"}, "result": {"order_id": "ord_789", "customer": "c@x", "total": 4500}}]
+    assert check["filled"] == ["orders_get"] and "filled" not in given            # a tool the check answered is left alone
+    assert "payments_refund" not in check["world"]                                    # never a write tool

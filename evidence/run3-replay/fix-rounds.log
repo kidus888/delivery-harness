@@ -1,0 +1,11 @@
+builder sees reference records: True
+  check data: 56 missing read results filled from the reference records
+conformed: 48 checks kept; dropped: []
+round 1: 10/28 pass; builder tokens so far 0 in, 0 out
+  model implement nvidia/nemotron-3-ultra-550b-a55b: 24077 in, 16000 out, 281.1 s, length
+  model implement nvidia/nemotron-3-ultra-550b-a55b: 24024 in, 9652 out, 131.0 s, stop
+round 2: 11/28 pass; builder tokens so far 48101 in, 25652 out
+  model implement nvidia/nemotron-3-ultra-550b-a55b: 23740 in, 18981 out, 273.9 s, stop
+round 3: 10/28 pass; builder tokens so far 71841 in, 44633 out
+  model implement nvidia/nemotron-3-ultra-550b-a55b: 24053 in, 17495 out, 291.3 s, stop
+round 4: 10/28 pass; builder tokens so far 95894 in, 62128 out

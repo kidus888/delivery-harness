@@ -55,3 +55,8 @@
   reason: "Run 2 of the Final: NVIDIA's Ultra stopped answering, and the second fix went through every backup and took 1,368 s (ledger), so only 3 fix rounds fit before the release deadline. The front door's log (not in the repository) shows why: the free Ultra was rate-limited (429), the free Super ran out of tokens after 411 s, and Kimi failed twice (500) before answering after 659 s"
   effect: "Not measured in a Sim Hours run yet. Trial 2026-12-18 on the same 9,566-token prompt as the free models: 7.1 s, 839 tokens out, $0.0078 as OpenRouter reported it (free Ultra: 17 s). At $0.30 in and $1.20 out per million tokens a fix call of about 20,000 tokens in and 15,000 out costs about $0.024; the key's limit is $3 a week"
   evidence: "config/routes.yaml; ledger/larkspur-pantry-ec092e.jsonl (stage fix: the models that answered and the seconds); tests/test_harness.py::test_a_backup_whose_key_is_not_set_is_skipped"
+- date: "2026-12-19"
+  change: "large and examiner backups: paid Ultra moved from last to second (after NVIDIA's Super); thinking off on every OpenRouter route (reasoning: {enabled: false})"
+  reason: "Run 3 of the Final (2026-12-18): with thinking on, the free Ultra on OpenRouter sent nothing for 301 s and the free Super spent all 16,000 tokens thinking (226 s); Kimi then took 438 s. Paid Ultra, last in the chain, was never reached"
+  effect: "Not measured in a Sim Hours run yet. Trial 2026-12-19 on one short question: reasoning tokens 65 -> 0 on the free Super and 124 -> 0 on paid Ultra, the same answer, 1.9 -> 0.7 s and 4.5 -> 0.9 s"
+  evidence: "config/routes.yaml; ledger/larkspur-pantry-79db03.jsonl (stage fix)"

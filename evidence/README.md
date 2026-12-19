@@ -100,3 +100,9 @@ fee), and two cases with a shipping line were added.
 Not from the stand-in: offline replays on the Final's own mold and checks (Larkspur Pantry, 2026-12-18), testing the
 calendar helpers, the adjudication of checks that expect values their records do not hold, and KIT.md rule 8.
 Details in `final-replay/README.md` (claims 33 to 35).
+
+## run3-replay/
+
+Run 3's best v1 code (product commit b1b112c, 10 of 28 in its last round) and its checks, with missing read results
+filled from the reference records (`scripts/rebuild.py --conform`, claim 39), then three fix rounds
+(`fix-rounds.log`): 10, 11, 10, 10 of 28. `gate-start-filled.json` and `gate-after-3-fixes.json` are the gate records.

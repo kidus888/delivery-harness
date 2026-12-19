@@ -70,7 +70,9 @@ async def main() -> None:
     if a.conform:
         dropped: list[dict] = []
         er = StageRun(id="cf", product_id=pid, order_id="rebuild", run_id="rebuild", stage="examine", harness="examiner", model="")
-        checks = await stages.conform_fixtures(models, order, er, "examine", checks, mold, dropped)
+        ref = json.loads(ref_file.read_text()) if ref_file.exists() else {}
+        checks = await stages.conform_fixtures(models, order, er, "examine", checks, mold, dropped,
+                                               reference=[{"tool": t, "result": r} for t, r in (ref.get("records") or {}).items()])
         gate.save_checks(pid, a.version, checks)
         (a.out / "conform-dropped.json").write_text(json.dumps(dropped, indent=1))
         print(f"conformed: {len(checks)} checks kept; dropped: {[d['check'] for d in dropped]}", flush=True)

@@ -18,7 +18,8 @@ async def failed(ctx, payload, exc): ...
 
 - `ctx.now`: the scenario's time for this delivery (a datetime, from `virtual_now`). Every date rule uses it.
   Never use the machine clock. `ctx.payload`, `ctx.kind`, `ctx.request_id`, `ctx.version` are there too.
-- `await ctx.call(tool, **args)`: a READ on the client's services. Service errors are retried for you.
+- `await ctx.call(tool, **args)`: a READ on the client's services. Service errors are retried for you. The arguments
+  may also be one dict: `ctx.call("orders_get", {"order_id": oid})`; the same holds for `ctx.act(tool, key, {...})`.
 - `await ctx.act(tool, key, **args)`: a call that CHANGES something (refund, reply, status, approval
   request, post). Done exactly once per `key`: a second `act` with the same key returns the first result
   and calls nothing. Build `key` from business ids, e.g. `f"refund:{ticket_id}:{line_id}"`,

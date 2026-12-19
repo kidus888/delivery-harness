@@ -53,8 +53,8 @@ def iso_week(d: date | datetime | str, tz="UTC") -> str:
     return f"{y}-W{w:02d}"
 
 
-def week_start(week: str) -> date:
-    """The Monday of an ISO week such as "2026-W04"."""
+def week_start(week: str, tz=None) -> date:
+    """The Monday of an ISO week such as "2026-W04". (`tz` is accepted and not needed: a week names dates, not moments.)"""
     y, w = re.fullmatch(r"(\d{4})-W(\d{1,2})", week.strip()).groups()
     return date.fromisocalendar(int(y), int(w), 1)
 

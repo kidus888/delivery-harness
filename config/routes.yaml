@@ -10,9 +10,9 @@ providers:
 
 models:   # USD per million tokens at published prices (OpenRouter /api/v1/models, read 2026-12-14). NVIDIA's free API charges $0;
           # the ledger's cost is what these models would cost at those prices.
-  large:    {provider: nvidia, id: "nvidia/nemotron-3-ultra-550b-a55b", in: 0.30, out: 1.20, backup: [super, or_ultra, or_super, kimi, ultra_paid]}
+  large:    {provider: nvidia, id: "nvidia/nemotron-3-ultra-550b-a55b", in: 0.30, out: 1.20, backup: [super, ultra_paid, or_ultra, or_super, kimi]}
   small:    {provider: nvidia, id: "poolside/laguna-xs-2.1", in: 0.06, out: 0.12}     # unofficial listing price (Week 1 prices.json)
-  examiner: {provider: nvidia, id: "nvidia/nemotron-3-ultra-550b-a55b", in: 0.30, out: 1.20, backup: [super, or_ultra, or_super, kimi, ultra_paid]}
+  examiner: {provider: nvidia, id: "nvidia/nemotron-3-ultra-550b-a55b", in: 0.30, out: 1.20, backup: [super, ultra_paid, or_ultra, or_super, kimi]}
             # Was Mistral Large 4 until NVIDIA retired it (HTTP 410, 2026-12-15). Kimi K3.1 Pro was overloaded, GLM 5.3 Flash
             # took ~140 s for a one-line answer, and Groq's free tier caps gpt-oss-120b at 8,000 tokens a minute and refuses
             # a larger request. So locally the examiner is the builder's model; on a metered service it is still another one.
@@ -30,14 +30,18 @@ models:   # USD per million tokens at published prices (OpenRouter /api/v1/model
   # Trial 2026-12-18, a 9,562-token prompt: Ultra 17 s, Super 7 s; GLM 5.3 and Gemma 4 31B were refused (429,
   # rate-limited upstream). A key with no credit bought gets about 50 free requests a day, so these are backups only.
   # OpenRouter reports what a call cost ($0 on a free model), and the ledger records that.
-  or_ultra: {provider: openrouter, id: "nvidia/nemotron-3-ultra-550b-a55b:free", in: 0.30, out: 1.20}
-  or_super: {provider: openrouter, id: "nvidia/nemotron-3.5-super-vl:free", in: 3.0, out: 15.0}
+  or_ultra: {provider: openrouter, id: "nvidia/nemotron-3-ultra-550b-a55b:free", in: 0.30, out: 1.20, params: {reasoning: {enabled: false}}}
+  or_super: {provider: openrouter, id: "nvidia/nemotron-3.5-super-vl:free", in: 3.0, out: 15.0, params: {reasoning: {enabled: false}}}
   # The last backup: Nemotron 3 Ultra paid, on an OpenRouter account with $3 of credit and a key limit. Run 2 of the
   # Final (2026-12-18): NVIDIA's Ultra stopped answering, the free Ultra was rate-limited (429), the free Super ran out
   # of tokens and Kimi failed twice (500) before answering after 659 s. ":nitro" routes to OpenRouter's fastest
   # provider at the same price, and gives this route its own id (models are told apart by id). Skipped while its key
   # is not set.
-  ultra_paid: {provider: openrouter_paid, id: "nvidia/nemotron-3-ultra-550b-a55b:nitro", in: 0.30, out: 1.20}
+  # Thinking off on every OpenRouter route (OpenRouter's `reasoning: {enabled: false}`). Run 3 (2026-12-18): with it on,
+  # the free Ultra sent nothing for 301 s and the free Super spent all 16,000 tokens thinking (226 s). Trial 2026-12-19
+  # on one short question: reasoning tokens 65 -> 0 (Super) and 124 -> 0 (paid Ultra), the same answer.
+  # Paid Ultra comes second, right after NVIDIA's Super: it answered a 9,566-token trial in 7.1 s for $0.0078.
+  ultra_paid: {provider: openrouter_paid, id: "nvidia/nemotron-3-ultra-550b-a55b:nitro", in: 0.30, out: 1.20, params: {reasoning: {enabled: false}}}
 
 routes:
   analyse:        {harness: native,   model: large}     # interview + mold: few calls; a rule missed here is wrong everywhere after

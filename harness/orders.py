@@ -302,6 +302,8 @@ class Factory:
             # only failures of the best version so far count towards re-judging a check.
             if best["sha"] == sha:
                 for r in record["results"]:
+                    if r["fails"] and all(f.startswith("crash") for f in r["fails"]):
+                        continue        # the app did not start or crashed: says nothing about the check (run 3, 2026-12-18)
                     failing_streak[r["id"]] = 0 if r["passed"] else failing_streak.get(r["id"], 0) + 1
                 stuck = [cid for cid, n in failing_streak.items() if n >= 2]
                 late = deadline and time.time() + 2 * round_secs > deadline      # re-judging takes minutes: not near the deadline
@@ -395,10 +397,14 @@ class Factory:
         changed = False
         stage = "examine_change" if order.get("kind") == "change" else "examine"
         with self._stage(order, models, stage) as sr:
+            sem = asyncio.Semaphore(6)       # run 3: 42 at once and NVIDIA answered 429 to every one
+
             async def one(c):
+                user = (f"MOLD:\n{slim}\n\nDUTIES:\n{duties}\n\nCHECK:\n{json.dumps(c, indent=1)}"
+                        f"\n\nNUMBERS IN THE CHECK'S WORLD: {world_numbers(c)}\n\nCALENDAR:\n{stages.calendar_for(json.dumps(c), 8)}")
                 try:
-                    return await models.chat_json(stage, order, sr, ADJUDICATE, f"MOLD:\n{slim}\n\nDUTIES:\n{duties}\n\nCHECK:\n{json.dumps(c, indent=1)}"
-                                                  f"\n\nNUMBERS IN THE CHECK'S WORLD: {world_numbers(c)}\n\nCALENDAR:\n{stages.calendar_for(json.dumps(c), 8)}", max_tokens=5000)
+                    async with sem:
+                        return await models.chat_json(stage, order, sr, ADJUDICATE, user, max_tokens=12000)
                 except Exception:
                     return {"check_is_correct": True}
             todo = [c for c in checks if c["id"] in stuck and not c.get("quarantined") and not c.get("adjudicated")]

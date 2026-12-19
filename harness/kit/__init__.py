@@ -183,18 +183,25 @@ class Ctx:
         return self.rt.locks.setdefault(name, asyncio.Lock())
 
     # --- the world -----------------------------------------------------------------------------
-    async def call(self, tool: str, **args) -> Any:
-        """A read-only call. Retries service errors for a short while, then raises Transient."""
+    async def call(self, tool: str, args: dict | None = None, /, **kw) -> Any:
+        """A read-only call. Retries service errors for a short while, then raises Transient. Arguments as keywords
+        (`ctx.call("orders_get", order_id=o)`) or as one dict (`ctx.call("orders_get", {"order_id": o})`)."""
+        args = {**(args or {}), **kw}
         if tool in (self.rt.guard.get("money_tools") or {}):
             raise GuardError(f"{tool} moves money: use ctx.act, which checks the approval limit")
         return await self._call(tool, args)
 
-    async def act(self, tool: str, key: str, *, approval_id: str | None = None, **args) -> Any:
+    async def act(self, tool: str, key: str, args: dict | None = None, /, *, approval_id: str | None = None, **kw) -> Any:
         """A call that changes something, done exactly once per key.
 
         `key` must be built from business ids (ticket, line, step), never from the request id, so a
         repeat of the same work under a new request id finds the first result and changes nothing.
+        Arguments as keywords or as one dict after the key, as for `call`.
         """
+        if not isinstance(key, str):
+            raise TypeError(f"ctx.act({tool!r}, key, ...): the second argument is the exactly-once key, a string built from "
+                            f"business ids (e.g. f\"refund:{{ticket_id}}\"), not {type(key).__name__}")
+        args = {**(args or {}), **kw}
         full = f"{self.rt.product}:{key}"
         seen = self.rt.state.act_get(full)
         if seen and seen[1]:

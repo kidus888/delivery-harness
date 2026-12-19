@@ -845,6 +845,67 @@ def conform_shapes(checks: list[dict], samples: list[dict]) -> int:
     return changed
 
 
+def _scalar(v) -> bool:
+    return isinstance(v, (str, int)) and not isinstance(v, bool) and v != ""
+
+
+def _records_naming(arg: str, c: dict, skip: str) -> list[tuple[object, dict]]:
+    """(value, the dict it sits in) for every `arg` key with a plain value in a check's other records and payloads."""
+    out: list[tuple[object, dict]] = []
+
+    def walk(v):
+        if isinstance(v, dict):
+            if _scalar(v.get(arg)):
+                out.append((v[arg], v))
+            for x in v.values():
+                walk(x)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x)
+    for tool, fixtures in (c.get("world") or {}).items():
+        if tool != skip:
+            walk([f.get("result") for f in fixtures if isinstance(f, dict)])
+    walk([s.get("deliver", {}).get("payload") for s in c.get("steps") or [] if isinstance(s, dict)])
+    return out
+
+
+def fill_missing_reads(checks: list[dict], reference: list[dict] | None, services: list[dict]) -> int:
+    """A check whose own data names a record (a ticket with order_id "ord_789") but gives the read tool that fetches
+    it (orders_get) no result at all fails a correct app on "not found": run 3 of the Final (2026-12-18), 39 of 48
+    checks, 12 of the 22 failing in its last v1 round. Give such a tool the reference record under each id the check
+    names, with the fields it shares with the record that named it copied over. Only read tools that take one
+    required argument; a tool the check gives any result is left alone. Each check lists what was filled."""
+    ref = {r["tool"]: r["result"] for r in reference or [] if isinstance(r, dict) and isinstance(r.get("result"), dict)}
+    filled = 0
+    for t in services or []:
+        req = (t.get("input_schema") or {}).get("required") or []
+        if t.get("writes") or t.get("tool") not in ref or len(req) != 1:
+            continue
+        tool, arg = t["tool"], req[0]
+        for c in checks:
+            world = c.setdefault("world", {})
+            if world.get(tool):
+                continue
+            named: dict = {}
+            for v, src in _records_naming(arg, c, tool):
+                named.setdefault(v, src)
+            if not named:
+                continue
+            fixtures = []
+            for v, src in sorted(named.items(), key=lambda kv: str(kv[0])):
+                rec = json.loads(json.dumps(ref[tool]))
+                for k in rec:
+                    if k == arg:
+                        rec[k] = v
+                    elif k in src and _scalar(src[k]) and _scalar(rec[k]):
+                        rec[k] = src[k]
+                fixtures.append({"when": {arg: v}, "result": rec})
+            world[tool] = fixtures
+            c.setdefault("filled", []).append(tool)
+            filled += 1
+    return filled
+
+
 FIELD_TYPES = """Checks for an app were written with made-up records of the client's systems, and they disagree on the
 type of some fields. From the tool descriptions, decide which type each field has in the real systems.
 An amount (a fee, a price, an amount already refunded) is a number; a yes/no property is a bool.
@@ -860,6 +921,9 @@ async def conform_fixtures(models: Models, order: dict, run: StageRun, stage: st
     reshaped = conform_shapes(checks, (mold.get("samples") or []) + [r for r in reference or [] if r["tool"] not in real])
     if reshaped:
         print(f"  check data: {reshaped} results reshaped to the tool's usual fields", flush=True)
+    filled = fill_missing_reads(checks, reference, mold.get("services") or [])
+    if filled:
+        print(f"  check data: {filled} missing read results filled from the reference records", flush=True)
     types = observed_types(mold.get("samples") or [])
     seen = fixture_types(checks)
     open_ = {k: n for k, n in seen.items() if k not in types and len(n) > 1}
@@ -998,6 +1062,9 @@ def apply_edits(current: str, text: str) -> str:
 
 ALLOWED_IMPORTS = {"kit", "datetime", "decimal", "json", "re", "math", "typing", "dataclasses", "collections", "itertools",
                    "functools", "enum", "calendar", "zoneinfo", "uuid", "hashlib", "string", "textwrap", "logging", "time"}
+KIT_NAMES = {n for n in dir(__import__("harness.kit", fromlist=["kit"])) if not n.startswith("_")} - {
+    "annotations", "asyncio", "hashlib", "json", "re", "os", "sqlite3", "threading", "time", "datetime", "Any", "Awaitable", "Callable",
+    "Remote", "ToolError", "mcpx", "HANDLERS", "ON_ERROR", "TRANSIENT"}
 ASYNC_KIT = {"call", "act", "llm_json", "llm_pick"}
 SYNC_KIT = {"get", "set", "setdefault", "did", "approval_decided", "handled", "deferred", "rejected"}   # kit calls that are not async
 FORBIDDEN_NAMES = {"eval", "exec", "compile", "open", "__import__", "getattr", "setattr", "delattr", "globals", "locals",
@@ -1023,6 +1090,11 @@ def check_code(code: str) -> None:
         for m in mods:
             if m.split(".")[0] not in ALLOWED_IMPORTS:
                 raise SyntaxError(f"import of {m!r} is not allowed (allowed: kit and {', '.join(sorted(ALLOWED_IMPORTS - {'kit'}))})")
+        if isinstance(node, ast.ImportFrom) and node.module == "kit" and not node.level:
+            missing = [a.name for a in node.names if a.name != "*" and a.name not in KIT_NAMES]
+            if missing:   # run 3 of the Final (2026-12-18): `from kit import ctx` crashed every check on start
+                raise SyntaxError(f"line {node.lineno}: kit has no {', '.join(missing)} (ctx is each handler's first argument, not an "
+                                  f"import). kit offers: {', '.join(sorted(KIT_NAMES))}")
         if isinstance(node, ast.Attribute) and ((node.attr.startswith("_") and node.attr != "__name__") or node.attr == "rt"):
             raise SyntaxError(f"line {node.lineno}: .{node.attr} is not part of the kit's API")
         if isinstance(node, ast.Name) and node.id in FORBIDDEN_NAMES:

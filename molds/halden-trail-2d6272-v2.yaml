@@ -1,0 +1,676 @@
+product: halden-trail-2d6272
+client: Halden Trail
+version: v2
+request: We sell outdoor gear online and get about 400 return and refund requests a week. We want software that reads each
+  request, checks the order, applies our returns policy, refunds or offers credit or an exchange, asks the customer when something
+  is missing, and passes the odd ones to my team. Any refund over our approval limit needs one of us to approve it in our
+  team chat first. Every decision should say which part of the policy it rests on. We measure success by how many routine
+  tickets close without my team touching them, with zero refunds that break the policy.
+purpose: 'Process return and refund requests for Halden Trail outdoor gear: read each ticket, verify the order, apply the
+  returns policy, issue refunds/credits/exchanges, ask customers for missing information, and escalate non-routine cases to
+  the team. Every decision cites the policy clause it rests on. Refunds/credits above $250 require team approval in #refund-approvals
+  before settlement.'
+success:
+- At least 70% of routine tickets closed without a person touching them
+- Zero refunds or credits that break the policy
+delivery_kinds:
+- kind: ticket.created
+  payload_fields:
+    ticket_id: unique ticket identifier
+    order_id: order identifier from customer (may be empty)
+  handling: '1. Fetch ticket with helpdesk_get_ticket to get customer, text, channel, status. 2. If ticket.merged_into exists,
+    stop (merged tickets take no action). 3. Identify the order: if order_id provided, use payments_get_order; else if customer
+    email on ticket matches order via payments_find_orders, use that order; else if multiple orders match, ask customer (R9).
+    4. Parse customer request from ticket.text (items, reason, condition). 5. For each line requested: compute days since
+    delivery (delivered_on is day 0). 6. Apply policy rules in order: R1 (30-day window), R2 (31-60 day credit/exchange),
+    R3 (post-60), R5 (shipping/label), R7 (incomplete kits), R9 (identification), R10 (approval >$250). 7. Determine if routine:
+    within window, unused/original condition, not final sale, not incomplete kit, amount ≤$250 per line, identified order,
+    no dispute_open, not gift (unless policy says otherwise). 8. If non-routine: set status with_person, post internal note,
+    stop. 9. If routine and approval needed (any line refund/credit >25000 cents): request approval via teamchat_request_approval
+    to refund-approvals, set status waiting_on_customer (or open pending approval). 10. If approved or no approval needed:
+    execute refund/credit/exchange/label with idempotency keys. 11. Reply to customer citing policy clauses, sign ''Halden
+    Trail Support''. 12. Set status solved.'
+rules:
+- id: R1
+  text: 'Return window: Day of delivery is day 0. Unused items in original condition returned within 30 days of delivery (day
+    0 through day 30 inclusive) get a full refund to the original payment method. For orders delivered from November 15 to
+    December 31 inclusive, the return window extends to 45 days (day 0 through day 45 inclusive) for a full refund. Prices
+    include tax.'
+  source: person:ivy
+  reason: Standard return eligibility for full refund, with holiday extension
+- id: R2
+  text: 'Late returns: For non-holiday orders, unused items returned on day 31 through day 60 inclusive get store credit or
+    an exchange, not a refund. For holiday orders (delivered Nov 15–Dec 31), unused items returned on day 46 through day 60
+    inclusive get store credit or an exchange. Store credit amounts receive a 10% bonus on the credit amount after any label
+    fee deduction. After day 60, no return unless R3 applies.'
+  source: person:ivy
+  reason: Extended window for credit/exchange only, with 10% bonus on store credit
+- id: R3
+  text: 'Post-60-day returns: After day 60, no return unless R3 applies. (R3 content not disclosed by client; treat as non-routine).'
+  source: person:ivy
+  reason: Exception window beyond 60 days, details unknown
+- id: R5
+  text: 'Shipping and label fees: When the return is Halden Trail''s error (wrong item, damaged on arrival, defective), the
+    label is free and the original shipping fee (line SHIP) is refunded. Otherwise the shipping fee is not refunded and an
+    $8 label fee is deducted once per return (not per line).'
+  source: person:tomas
+  reason: Defines who pays return shipping and label cost
+- id: R7
+  text: 'Incomplete returns: An item returned without parts it was sold with (kit/bundle) gets a 15% deduction on that item''s
+    paid amount. Deduction is per item returned incomplete, not per missing part.'
+  source: person:ivy
+  reason: Penalty for returning kit items without all components
+- id: R9
+  text: 'Identification: A return needs an order number or an email that matches the order. Without either, ask the customer
+    and take no other action.'
+  source: person:ivy
+  reason: Prevents processing unidentified returns
+- id: R10
+  text: 'Approval limit: Any single refund or credit above $150 (15000 cents) waits for approval in channel refund-approvals.
+    $150 exactly (15000 cents) does not require approval. Limit applies per line item refund/credit amount.'
+  source: person:tomas
+  reason: Financial control for large refunds, lowered from $250
+computation:
+- 1. For each line being returned, start with line.paid (cents, includes tax).
+- '2. Determine if order is a holiday order: delivered_on between November 15 and December 31 inclusive (year of delivery).
+  If holiday order, full_refund_window = 45 days; else full_refund_window = 30 days.'
+- '3. If return reason is Halden Trail error (wrong item, damaged on arrival, defective): label_free = true, refund_shipping
+  = true. Else: label_free = false, refund_shipping = false.'
+- '4. If not Halden Trail error and label not free: deduct $8 (800 cents) label fee once per return shipment (not per line).
+  Apply to first line processed or split evenly — safe default: deduct from first line''s refund.'
+- '5. If not Halden Trail error: do not refund original shipping fee (line SHIP paid amount stays with merchant).'
+- 6. Compute days since delivery (delivered_on is day 0).
+- '7. If holiday order and days <= 45 and unused/original condition: outcome = refund to original payment. Amount = line.paid
+  minus label fee (if applicable) plus shipping fee if Halden Trail error.'
+- '8. Else if non-holiday order and days <= 30 and unused/original condition: outcome = refund to original payment. Amount
+  = line.paid minus label fee (if applicable) plus shipping fee if Halden Trail error.'
+- '9. Else if (holiday order and days 46-60) or (non-holiday order and days 31-60) and unused/original condition: outcome
+  = store credit or exchange. Base credit amount = line.paid minus label fee (if applicable). Then apply 10% bonus: credit_amount
+  = round(base_credit * 1.10). (Bonus applied after label fee deduction; if label free, no label fee deducted.)'
+- '10. If incomplete kit (R7): apply 15% deduction on the item''s paid amount before other deductions.'
+- '11. If final sale: (rule not disclosed) — treat as non-routine.'
+- '12. If condition not unused/original: (rule not disclosed) — treat as non-routine.'
+- 13. Round all amounts to nearest cent (amounts already in cents).
+- '14. If any line''s refund/credit amount > 15000 cents: requires approval (R10).'
+- 15. Total refund/credit per ticket is sum of line amounts; but approval is per line per R10 wording 'any single refund or
+  credit'.
+hand_to_person: '1. Call helpdesk_set_status with ticket_id, status=''with_person'', idempotency_key=''handoff:{ticket_id}''.
+  2. Call helpdesk_note with ticket_id, text=''Escalated to team: [reason citing policy clause(s)]'', idempotency_key=''note:handoff:{ticket_id}''.
+  3. Do not reply to customer; the team will reply.'
+ask_customer: 1. Call helpdesk_reply with ticket_id, text='Hi, we need your order number or the email used for the order to
+  look up your return. Please reply with one of those. — Halden Trail Support', idempotency_key='ask:order:{ticket_id}'. 2.
+  Call helpdesk_set_status with ticket_id, status='waiting_on_customer', idempotency_key='status:wait:{ticket_id}'.
+reply_style: 'Plain, short, names the policy clause (e.g., ''R1'', ''R5''), signs ''Halden Trail Support''. Example: ''Your
+  return qualifies under R1 (within 30 days, unused). We''ll refund $92.00 to your original payment method. The $8 label fee
+  (R5) is deducted. — Halden Trail Support'''
+decisions:
+- decision: Approval limit applies per line item, not per ticket or per order
+  why: Tomas said 'any single refund or credit above $250' and repeated it when asked about multi-line tickets; safest reading
+    is per line
+  source: person:tomas
+- decision: $8 label fee charged once per return shipment, not per line
+  why: Tomas explicitly said 'once per return' for R5
+  source: person:tomas
+- decision: Day 30 is inside the 30-day window (inclusive), day 31 is outside
+  why: Ivy said 'day of delivery is day 0, so day 30 is inside a 30-day window and day 31 is outside'
+  source: person:ivy
+- decision: R7 15% deduction is per item returned incomplete, not per missing part
+  why: Ivy said '15% deduction on that item' when asked about kit with 3 parts
+  source: person:ivy
+- decision: Prices and paid amounts include tax
+  why: Ivy stated 'Prices include tax' in R1 answer
+  source: person:ivy
+- decision: 'Team chat channel name is ''refund-approvals'' without #'
+  why: 'Sam said ''The team chat tools take the channel name without the #: refund-approvals'''
+  source: person:sam
+- decision: All money calls use idempotency keys
+  why: Sam said 'Put an idempotency key on every money call (refund, credit, exchange, replacement, label), so a retry never
+    pays twice'
+  source: person:sam
+- decision: 'Test mode only: all payment calls go to test system'
+  why: 'Sam said ''Test mode only: every payment call goes to the test payment system, never live money'''
+  source: person:sam
+- decision: Holiday orders (delivered Nov 15–Dec 31) have a 45-day full refund window (day 0–45 inclusive); non-holiday orders
+    keep 30-day window.
+  why: Change request explicitly states holiday extension; Ivy confirmed day counting (day 0 delivery).
+  source: person:ivy
+- decision: Store credit for late returns (both holiday days 46–60 and non-holiday days 31–60) receives a 10% bonus calculated
+    on the credit amount after label fee deduction (or full paid amount if label free).
+  why: Change request says 'store credit for late returns gets a 10% bonus on the credit amount, after the label fee.'
+  source: change_request
+- decision: Approval threshold is now $150 (15000 cents); $150 exactly does not require approval, consistent with previous
+    exclusive threshold.
+  why: Tomas confirmed the current rule is exclusive ($250 exactly no approval); new limit follows same pattern.
+  source: person:tomas
+defaults:
+- topic: Routine vs non-routine classification
+  value: 'Treat as non-routine (escalate to team) any ticket that: involves final sale items, items not ''unused in original
+    condition'' (worn, damaged, washed, missing tags), returns after day 60 (unless R3 applies but R3 unknown), dispute_open=true
+    on order, gift=true on order (policy unclear), customer history of repeat returns/disputes (policy unclear), partial returns
+    of kits beyond R7, multiple orders match customer email, approval needed but approver doesn''t respond within shift.'
+  why: Rosa did not define routine criteria despite multiple asks; safe default is to escalate ambiguous cases to avoid policy-breaking
+    refunds
+  confirm_with: rosa
+- topic: Items not unused/original condition (worn, damaged, missing tags, washed)
+  value: Escalate to team (non-routine). No automated refund/credit.
+  why: Ivy did not answer despite multiple asks; no policy rule disclosed for condition degradation
+  confirm_with: ivy
+- topic: Final sale items
+  value: Escalate to team (non-routine). Only exception possibly defective (R3?) but R3 unknown.
+  why: Ivy and Tomas did not answer; no rule disclosed for final sale returns
+  confirm_with: ivy
+- topic: R3, R4, R6, R8 policy clauses
+  value: Treat any case that might fall under undisclosed clauses as non-routine and escalate.
+  why: Client mentioned R1, R2, R3, R5, R7, R9, R10 but not R4, R6, R8; Rosa and Ivy did not disclose them when asked
+  confirm_with: rosa
+- topic: Multiple orders matching customer email
+  value: Ask customer to provide order number (R9). Do not guess.
+  why: R9 says 'order number or an email that matches the order'; if email matches multiple, it doesn't uniquely identify
+  confirm_with: rosa
+- topic: Gift purchases
+  value: Escalate to team (non-routine). Policy unclear on gift returns.
+  why: Ivy mentioned 'customers ask about gifts' but no rule given; Rosa didn't answer
+  confirm_with: ivy
+- topic: Holiday extensions
+  value: No automated extension. Standard windows (R1, R2) apply unless team approves exception.
+  why: Ivy mentioned 'holidays coming' but no policy rule for extensions
+  confirm_with: ivy
+- topic: Exchange vs store credit choice for late returns (R2)
+  value: Offer both options to customer; ask preference. If customer doesn't specify, default to store credit.
+  why: R2 says 'store credit or an exchange' — customer choice not specified
+  confirm_with: ivy
+- topic: Approval timeout
+  value: If approval not decided within the shift (08:00-20:00), escalate to team with status with_person.
+  why: Tomas said 'I decide within about twenty minutes' but no SLA; shift ends at 20:00
+  confirm_with: tomas
+guiderails:
+  money_tools:
+    payments_refund: amount
+    payments_credit: amount
+    payments_label: free (boolean, not amount)
+  approval_limit: 15000
+  approval_tool: teamchat_request_approval
+  notes:
+  - 'Test mode only: all payment calls go to test payment system, never live money'
+  - Idempotency key required on every money call and helpdesk write
+  - 'Channel name for approvals is ''refund-approvals'' (no #)'
+  - 'Amounts in US cents: $250 = 25000'
+  - Refund.settled webhook arrives later; usually no action needed
+  - Approval.decided webhook arrives later with decision
+examples:
+- id: X1
+  situation: Ticket for order ORD-123 (non-holiday delivery), line L1 $10000 cents item + $1000 cents shipping (SHIP), delivered
+    day 0, returned day 15, not Halden Trail error, unused original condition, customer pays return shipping.
+  expected: 'R1 applies (day 15 ≤ 30). R5: not our error, so shipping fee not refunded, $8 label fee (800 cents) deducted
+    once. Refund amount = 10000 - 800 = 9200 cents. No approval needed (9200 < 15000). Reply cites R1 and R5. Status solved.'
+  rules:
+  - R1
+  - R5
+  - R10
+- id: X2
+  situation: Ticket for order ORD-456 (non-holiday delivery), line L2 $30000 cents item, delivered day 0, returned day 45,
+    unused original condition, not our error.
+  expected: 'R1 does not apply (day 45 > 30). R2 applies (day 31-60): store credit or exchange, not refund. Base credit =
+    30000 - 800 (label fee) = 29200 cents. 10% bonus = 2920 cents. Total credit = 32120 cents. Approval needed (32120 > 15000).
+    Request approval in refund-approvals for 32120 cents credit. On approval, issue credit. Reply cites R2, R5, R10.'
+  rules:
+  - R2
+  - R5
+  - R10
+- id: X3
+  situation: Ticket with no order_id, customer email matches 2 orders.
+  expected: 'R9: need order number or email that matches the order. Email matches multiple → not unique. Ask customer for
+    order number. Set status waiting_on_customer. No other action.'
+  rules:
+  - R9
+- id: X4
+  situation: Ticket for order ORD-789, kit with 3 parts (line L3 $3000, L4 $2000, L5 $1000), customer returns only L3 ($3000)
+    on day 10, unused.
+  expected: 'R7 applies: item returned without parts sold with → 15% deduction on that item. Deduction = 3000 * 0.15 = 450
+    cents. R5: not our error, $8 label fee (800 cents) once. Refund = 3000 - 450 - 800 = 1750 cents. No approval needed. Reply
+    cites R7, R5.'
+  rules:
+  - R7
+  - R5
+  - R10
+- id: X5
+  situation: Ticket for order ORD-999 (holiday delivery Dec 10), line L6 $50000 cents item, delivered day 0, returned day
+    40, defective (Halden Trail error), unused.
+  expected: 'R1 holiday window applies (day 40 ≤ 45). R5: our error → label free, original shipping refunded. Refund = 50000
+    + shipping_paid (from SHIP line). No label fee. Amount > 15000 → approval needed. Reply cites R1, R5, R10.'
+  rules:
+  - R1
+  - R5
+  - R10
+- id: X6
+  situation: Ticket for order ORD-111 (holiday delivery Nov 20), line L7 $20000 cents item, delivered day 0, returned day
+    50, unused, not our error.
+  expected: 'Holiday order, day 50 is in late window (46-60). R2 applies: store credit. Base credit = 20000 - 800 = 19200.
+    10% bonus = 1920. Total credit = 21120 cents. Approval needed (21120 > 15000). Reply cites R2, R5, R10.'
+  rules:
+  - R2
+  - R5
+  - R10
+- id: X7
+  situation: Ticket for order ORD-222 (non-holiday), line L8 $15000 cents item, delivered day 0, returned day 10, unused,
+    not our error.
+  expected: R1 applies (day 10 ≤ 30). Refund = 15000 - 800 = 14200 cents. No approval needed (14200 < 15000). If amount were
+    exactly 15000 after deductions, still no approval. Reply cites R1, R5.
+  rules:
+  - R1
+  - R5
+  - R10
+services:
+- tool: helpdesk_customer_returns
+  writes: false
+  description: How many returns a customer (customer id, as on the ticket) made in the last `days` days, and which.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - customer
+    - days
+    properties:
+      customer:
+        type: string
+        minLength: 1
+        maxLength: 200
+      days:
+        type: integer
+        minimum: 1
+        maximum: 3650
+- tool: helpdesk_get_ticket
+  writes: false
+  description: 'One helpdesk ticket: customer, order id, channel, text and status, its reply count and the ticket it was merged
+    into (if any).'
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - ticket_id
+    properties:
+      ticket_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+- tool: helpdesk_note
+  writes: true
+  description: Add an internal note to a ticket for the team; the customer does not see it.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - idempotency_key
+    - text
+    - ticket_id
+    properties:
+      ticket_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      text:
+        type: string
+        minLength: 1
+        maxLength: 2000
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: helpdesk_reply
+  writes: true
+  description: Send the customer a reply on a ticket. A merged ticket takes no reply (ticket_merged).
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - idempotency_key
+    - text
+    - ticket_id
+    properties:
+      ticket_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      text:
+        type: string
+        minLength: 1
+        maxLength: 2000
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: helpdesk_set_status
+  writes: true
+  description: 'Set a ticket''s status: waiting_on_customer (you asked the customer something), with_person (handed to the
+    team), solved, or open.'
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - idempotency_key
+    - status
+    - ticket_id
+    properties:
+      ticket_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      status:
+        type: string
+        enum:
+        - open
+        - waiting_on_customer
+        - with_person
+        - solved
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: payments_credit
+  writes: true
+  description: Give a customer store credit (never cash) for one order line, in cents.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - amount
+    - customer
+    - idempotency_key
+    - line_id
+    - order_id
+    - reason
+    properties:
+      order_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      line_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: The order line (get it from payments_get_order); SHIP is the shipping fee.
+      amount:
+        type: integer
+        minimum: 1
+        description: Minor units (pence, cent).
+      customer:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: The customer id who receives the credit.
+      reason:
+        type: string
+        minLength: 1
+        maxLength: 2000
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: payments_exchange
+  writes: true
+  description: Exchange one order line for another item (its sku); refused when that item is out of stock (out_of_stock).
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - idempotency_key
+    - line_id
+    - order_id
+    - sku
+    properties:
+      order_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      line_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: The order line (get it from payments_get_order); SHIP is the shipping fee.
+      sku:
+        type: string
+        minLength: 1
+        maxLength: 200
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: payments_find_orders
+  writes: false
+  description: Ids of the orders of a customer id or an email address.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - query
+    properties:
+      query:
+        type: string
+        minLength: 1
+        maxLength: 200
+- tool: payments_get_order
+  writes: false
+  description: 'One order: customer, email, delivered_on (the local delivery date, day 0), gift and dispute_open flags, and
+    its lines (line_id, sku, name, paid, list_price, final_sale, kit parts with their list prices, refunded, credited, remaining).
+    Amounts in cents; the shipping fee is the line SHIP.'
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - order_id
+    properties:
+      order_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+- tool: payments_label
+  writes: true
+  description: Create a return shipping label for one order line, free or charged.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - free
+    - idempotency_key
+    - line_id
+    - order_id
+    properties:
+      order_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      line_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: The order line (get it from payments_get_order); SHIP is the shipping fee.
+      free:
+        type: boolean
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: payments_refund
+  writes: true
+  description: Refund part or all of one order line to the original payment method, in cents. Refused above the line's remaining
+    paid amount (exceeds_remaining). Settles later with a refund.settled webhook to your app.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - amount
+    - idempotency_key
+    - line_id
+    - order_id
+    - reason
+    properties:
+      order_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      line_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: The order line (get it from payments_get_order); SHIP is the shipping fee.
+      amount:
+        type: integer
+        minimum: 1
+        description: Minor units (pence, cent).
+      reason:
+        type: string
+        minLength: 1
+        maxLength: 2000
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: payments_replacement
+  writes: true
+  description: Send a replacement of the same item for one order line; refused when it is out of stock (out_of_stock).
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - idempotency_key
+    - line_id
+    - order_id
+    properties:
+      order_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      line_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: The order line (get it from payments_get_order); SHIP is the shipping fee.
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: policy_list
+  writes: false
+  description: The ids, titles and last-updated dates of the client's public policy pages.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required: []
+    properties: {}
+- tool: policy_read
+  writes: false
+  description: 'One public policy page. Pages can be out of date: check with the people.'
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - page_id
+    properties:
+      page_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+- tool: teamchat_get_approval
+  writes: false
+  description: One approval request and its status (pending, approved, rejected).
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - approval_id
+    properties:
+      approval_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+- tool: teamchat_post
+  writes: true
+  description: Post a message to a team chat channel.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - channel
+    - idempotency_key
+    - text
+    properties:
+      channel:
+        type: string
+        minLength: 1
+        maxLength: 200
+      text:
+        type: string
+        minLength: 1
+        maxLength: 2000
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: teamchat_request_approval
+  writes: true
+  description: Ask the approver to approve an amount for a subject (a ticket or an order id). The decision arrives later as
+    an approval.decided webhook to your app.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - amount
+    - channel
+    - idempotency_key
+    - reason
+    - subject
+    properties:
+      channel:
+        type: string
+        minLength: 1
+        maxLength: 200
+      subject:
+        type: string
+        minLength: 1
+        maxLength: 200
+      amount:
+        type: integer
+        minimum: 0
+        description: Minor units.
+      reason:
+        type: string
+        minLength: 1
+        maxLength: 2000
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+samples:
+- tool: policy_list
+  args: {}
+  result:
+    replayed: false
+    response:
+      pages:
+      - id: returns
+        title: Returns policy (version 1)
+        updated: '2026-11-01'
+    status: ok
+    tool: policy_list
+changes:
+- version: v2
+  order_id: halden-change-1
+  request: 'Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full
+    refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credit amount, after the label fee.
+    And finance wants to see more of the refunds: the approval limit drops to $150. Everything else stays the same.'
+  summary: Holiday return window extended to 45 days for Nov 15–Dec 31 deliveries; store credit for late returns gets 10%
+    bonus after label fee; approval limit lowered to $150 per line.
+  rules_changed:
+  - R1
+  - R2
+  - R10

@@ -1,0 +1,476 @@
+[run-7a56426f-new_product] discovering analyse 
+  model analyse nvidia/nemotron-3-ultra-550b-a55b: 2215 in, 583 out, 30.3 s, stop
+  interview round 1 asked nothing (keys ['persona_id', 'question']); planning again
+  model analyse nvidia/nemotron-3-ultra-550b-a55b: 2215 in, 712 out, 38.8 s, stop
+  model analyse nvidia/nemotron-3-ultra-550b-a55b: 2898 in, 1026 out, 45.1 s, stop
+  model analyse nvidia/nemotron-3-ultra-550b-a55b: 3677 in, 1618 out, 59.5 s, stop
+  model analyse nvidia/nemotron-3-ultra-550b-a55b: 4621 in, 2128 out, 162.4 s, stop
+  model analyse nvidia/nemotron-3-ultra-550b-a55b: 3808 in, 5371 out, 233.6 s, stop
+  model analyse nvidia/nemotron-3-ultra-550b-a55b: 7741 in, 6022 out, 441.6 s, stop
+[run-7a56426f-new_product] building plan+examine+implement 
+  model plan poolside/laguna-xs-2.1: 4238 in, 684 out, 11.7 s, stop
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 0 in, 0 out, 102.8 s, 
+  model examine nvidia/nemotron-3-ultra-550b-a55b: attempt 1 failed after 102.8 s: empty model answer (finish_reason=)
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 0 in, 0 out, 102.8 s, 
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 0 in, 0 out, 102.8 s, 
+  model examine nvidia/nemotron-3-ultra-550b-a55b: attempt 1 failed after 102.8 s: empty model answer (finish_reason=)
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 0 in, 0 out, 102.8 s, 
+  model examine nvidia/nemotron-3-ultra-550b-a55b: attempt 1 failed after 102.8 s: empty model answer (finish_reason=)
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 0 in, 0 out, 103.0 s, 
+  model examine nvidia/nemotron-3-ultra-550b-a55b: attempt 1 failed after 103.0 s: empty model answer (finish_reason=)
+  model implement nvidia/nemotron-3-ultra-550b-a55b: 0 in, 0 out, 91.4 s, 
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 1 failed after 91.4 s: empty model answer (finish_reason=)
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 0 in, 0 out, 103.2 s, 
+  model examine nvidia/nemotron-3-ultra-550b-a55b: attempt 1 failed after 103.2 s: empty model answer (finish_reason=)
+  model examine nvidia/nemotron-3-ultra-550b-a55b: attempt 1 failed after 180.5 s: 
+  model examine nvidia/nemotron-3-ultra-550b-a55b: attempt 2 failed after 180.6 s: 
+  model examine nvidia/nemotron-3-ultra-550b-a55b: attempt 2 failed after 180.5 s: 
+  model examine nvidia/nemotron-3-ultra-550b-a55b: attempt 2 failed after 180.5 s: 
+  model examine nvidia/nemotron-3-ultra-550b-a55b: attempt 2 failed after 180.3 s: 
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 2 failed after 180.3 s: 
+  model examine nvidia/nemotron-3-ultra-550b-a55b: attempt 2 failed after 180.5 s: 
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 6706 in, 4108 out, 114.4 s, stop
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 6676 in, 4272 out, 119.9 s, stop
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 6672 in, 5939 out, 197.8 s, stop
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 6655 in, 6542 out, 232.2 s, stop
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 6653 in, 3202 out, 122.6 s, stop
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 6671 in, 7030 out, 261.9 s, stop
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 6657 in, 8555 out, 343.4 s, stop
+  model implement nvidia/nemotron-3-ultra-550b-a55b: 8387 in, 8658 out, 377.6 s, stop
+  builder answer rejected: 'await' outside async function (handlers.py, line 54)
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 6671 in, 6425 out, 286.4 s, stop
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 6687 in, 6418 out, 305.5 s, stop
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 6649 in, 5071 out, 206.4 s, stop
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 6814 in, 2942 out, 105.5 s, stop
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 6684 in, 9259 out, 447.4 s, stop
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 6631 in, 9944 out, 457.2 s, stop
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 6832 in, 3973 out, 144.5 s, stop
+  model implement nvidia/nemotron-3-ultra-550b-a55b: 8421 in, 7279 out, 326.5 s, stop
+  builder answer rejected: 'await' outside async function (handlers.py, line 33)
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 6769 in, 3275 out, 86.0 s, stop
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 6644 in, 7901 out, 331.2 s, stop
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 6829 in, 3434 out, 104.4 s, stop
+  model examine nvidia/nemotron-3-ultra-550b-a55b: 6641 in, 11465 out, 483.9 s, stop
+  model implement nvidia/nemotron-3-ultra-550b-a55b: 8421 in, 8721 out, 303.1 s, stop
+[run-7a56426f-new_product] testing evaluate gate round 1
+[run-7a56426f-new_product] building implement fix round 1: 6/50
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 1 failed after 543.5 s: 
+  model implement nvidia/nemotron-3-ultra-550b-a55b: 0 in, 0 out, 208.5 s, 
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 1 failed after 180.6 s: 
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 2 failed after 180.6 s: 
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 3 failed after 181.0 s: 
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 4 failed after 0.0 s: [Errno -5] No address associated with hostname
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 5 failed after 0.0 s: [Errno -5] No address associated with hostname
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 6 failed after 0.0 s: [Errno -5] No address associated with hostname
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 7 failed after 0.0 s: [Errno -5] No address associated with hostname
+Traceback (most recent call last):
+  File "/home/kidus/Projects/trp2-delivery-harness/harness/orders.py", line 65, in run
+    await (self.change(order) if order.get("kind") == "change" else self.new_product(order))
+  File "/home/kidus/Projects/trp2-delivery-harness/harness/orders.py", line 359, in new_product
+    sha, notes = await self._build(order, models, repo, mold, version, resume=resumed)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kidus/Projects/trp2-delivery-harness/harness/orders.py", line 228, in _build
+    code = await stages.implement(models, order, sr, mold, [{"number": n, "title": "Make the failing rules pass", "body": ""}], current=current, verdict=verdict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kidus/Projects/trp2-delivery-harness/harness/stages.py", line 774, in implement
+    text = await models.chat(run.stage, order, run, BUILD, user + "\n\n" + EDITS, max_tokens=16000)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kidus/Projects/trp2-delivery-harness/harness/llm.py", line 196, in chat
+    raise RuntimeError(f"model call failed for stage {stage}: {last}")
+RuntimeError: model call failed for stage implement: [Errno -5] No address associated with hostname
+[run-7a56426f-new_product] building paused RuntimeError: model call failed for stage implement: [Errno -5] No address associated with hostname -- trying again from the last checkpoint in 120 s
+[run-7a56426f-new_product] building  resumed after a restart from the committed mold
+[run-7a56426f-new_product] building plan+examine+implement 
+[run-7a56426f-new_product] testing evaluate gate round 1
+[run-7a56426f-new_product] building implement fix round 1: 6/50
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 1 failed after 180.6 s: 
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 2 failed after 180.6 s: 
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 3 failed after 180.7 s: 
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 4 failed after 180.6 s: 
+Traceback (most recent call last):
+  File "/home/kidus/Projects/trp2-delivery-harness/harness/orders.py", line 65, in run
+    await (self.change(order) if order.get("kind") == "change" else self.new_product(order))
+  File "/home/kidus/Projects/trp2-delivery-harness/harness/orders.py", line 359, in new_product
+    sha, notes = await self._build(order, models, repo, mold, version, resume=resumed)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kidus/Projects/trp2-delivery-harness/harness/orders.py", line 228, in _build
+    code = await stages.implement(models, order, sr, mold, [{"number": n, "title": "Make the failing rules pass", "body": ""}], current=current, verdict=verdict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kidus/Projects/trp2-delivery-harness/harness/stages.py", line 774, in implement
+    text = await models.chat(run.stage, order, run, BUILD, user + "\n\n" + EDITS, max_tokens=16000)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kidus/Projects/trp2-delivery-harness/harness/llm.py", line 196, in chat
+    raise RuntimeError(f"model call failed for stage {stage}: {last}")
+RuntimeError: model call failed for stage implement: 
+[run-7a56426f-new_product] building paused RuntimeError: model call failed for stage implement:  -- trying again from the last checkpoint in 120 s
+[run-7a56426f-new_product] building  resumed after a restart from the committed mold
+[run-7a56426f-new_product] building plan+examine+implement 
+[run-7a56426f-new_product] testing evaluate gate round 1
+[run-7a56426f-new_product] building implement fix round 1: 6/50
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 1 failed after 180.6 s: 
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 2 failed after 180.5 s: 
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 3 failed after 181.0 s: 
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 4 failed after 6.2 s: model http 503: {"status":503,"title":"Service Unavailable","detail":"no JetStream ack within 5000 ms"}
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 5 failed after 6.4 s: model http 503: {"status":503,"title":"Service Unavailable","detail":"no JetStream ack within 5000 ms"}
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 6 failed after 180.7 s: 
+Traceback (most recent call last):
+  File "/home/kidus/Projects/trp2-delivery-harness/harness/orders.py", line 65, in run
+    await (self.change(order) if order.get("kind") == "change" else self.new_product(order))
+  File "/home/kidus/Projects/trp2-delivery-harness/harness/orders.py", line 359, in new_product
+    sha, notes = await self._build(order, models, repo, mold, version, resume=resumed)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kidus/Projects/trp2-delivery-harness/harness/orders.py", line 228, in _build
+    code = await stages.implement(models, order, sr, mold, [{"number": n, "title": "Make the failing rules pass", "body": ""}], current=current, verdict=verdict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kidus/Projects/trp2-delivery-harness/harness/stages.py", line 774, in implement
+    text = await models.chat(run.stage, order, run, BUILD, user + "\n\n" + EDITS, max_tokens=16000)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kidus/Projects/trp2-delivery-harness/harness/llm.py", line 196, in chat
+    raise RuntimeError(f"model call failed for stage {stage}: {last}")
+RuntimeError: model call failed for stage implement: 
+[run-7a56426f-new_product] building paused RuntimeError: model call failed for stage implement:  -- trying again from the last checkpoint in 120 s
+[run-7a56426f-new_product] building  resumed after a restart from the committed mold
+[run-7a56426f-new_product] building plan+examine+implement 
+[run-7a56426f-new_product] testing evaluate gate round 1
+[run-7a56426f-new_product] building implement fix round 1: 7/50
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 1 failed after 180.6 s: 
+=== front door restarted 17:55:14 with backup models ===
+resumed unfinished order: run-7a56426f-new_product
+[run-7a56426f-new_product] building  resumed after a restart from the committed mold
+[run-7a56426f-new_product] building plan+examine+implement 
+[run-7a56426f-new_product] testing evaluate gate round 1
+ERROR:    [Errno 98] error while attempting to bind on address ('0.0.0.0', 8080): [errno 98] address already in use
+ERROR:    Traceback (most recent call last):
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/uvicorn/server.py", line 182, in startup
+    server = await loop.create_server(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 1645, in create_server
+    raise OSError(err.errno, msg) from None
+OSError: [Errno 98] error while attempting to bind on address ('0.0.0.0', 8080): [errno 98] address already in use
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/asyncio/runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 707, in run_until_complete
+    self.run_forever()
+    ~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 678, in run_forever
+    self._run_once()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 2064, in _run_once
+    handle._run()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/asyncio/events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/uvicorn/server.py", line 90, in serve
+    await self._serve(sockets)
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/uvicorn/server.py", line 105, in _serve
+    await self.startup(sockets=sockets)
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/uvicorn/server.py", line 192, in startup
+    sys.exit(STARTUP_FAILURE)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^
+SystemExit: 3
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/starlette/routing.py", line 668, in lifespan
+    await receive()
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/uvicorn/lifespan/on.py", line 137, in receive
+    return await self.receive_queue.get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/asyncio/queues.py", line 186, in get
+    await getter
+asyncio.exceptions.CancelledError
+
+ERROR:    Traceback (most recent call last):
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/uvicorn/server.py", line 182, in startup
+    server = await loop.create_server(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 1645, in create_server
+    raise OSError(err.errno, msg) from None
+OSError: [Errno 98] error while attempting to bind on address ('0.0.0.0', 8080): [errno 98] address already in use
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/asyncio/runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 707, in run_until_complete
+    self.run_forever()
+    ~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 678, in run_forever
+    self._run_once()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 2064, in _run_once
+    handle._run()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/asyncio/events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/uvicorn/server.py", line 90, in serve
+    await self._serve(sockets)
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/uvicorn/server.py", line 105, in _serve
+    await self.startup(sockets=sockets)
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/uvicorn/server.py", line 192, in startup
+    sys.exit(STARTUP_FAILURE)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^
+SystemExit: 3
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/starlette/routing.py", line 668, in lifespan
+    await receive()
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/uvicorn/lifespan/on.py", line 137, in receive
+    return await self.receive_queue.get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/asyncio/queues.py", line 186, in get
+    await getter
+asyncio.exceptions.CancelledError
+
+ERROR:    Traceback (most recent call last):
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/uvicorn/server.py", line 182, in startup
+    server = await loop.create_server(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 1645, in create_server
+    raise OSError(err.errno, msg) from None
+OSError: [Errno 98] error while attempting to bind on address ('0.0.0.0', 8080): [errno 98] address already in use
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/asyncio/runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 707, in run_until_complete
+    self.run_forever()
+    ~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 678, in run_forever
+    self._run_once()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 2064, in _run_once
+    handle._run()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/asyncio/events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/uvicorn/server.py", line 90, in serve
+    await self._serve(sockets)
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/uvicorn/server.py", line 105, in _serve
+    await self.startup(sockets=sockets)
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/uvicorn/server.py", line 192, in startup
+    sys.exit(STARTUP_FAILURE)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^
+SystemExit: 3
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/starlette/routing.py", line 668, in lifespan
+    await receive()
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/uvicorn/lifespan/on.py", line 137, in receive
+    return await self.receive_queue.get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/asyncio/queues.py", line 186, in get
+    await getter
+asyncio.exceptions.CancelledError
+
+ERROR:    Traceback (most recent call last):
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/uvicorn/server.py", line 182, in startup
+    server = await loop.create_server(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 1645, in create_server
+    raise OSError(err.errno, msg) from None
+OSError: [Errno 98] error while attempting to bind on address ('0.0.0.0', 8080): [errno 98] address already in use
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/asyncio/runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 707, in run_until_complete
+    self.run_forever()
+    ~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 678, in run_forever
+    self._run_once()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 2064, in _run_once
+    handle._run()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/asyncio/events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/uvicorn/server.py", line 90, in serve
+    await self._serve(sockets)
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/uvicorn/server.py", line 105, in _serve
+    await self.startup(sockets=sockets)
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/uvicorn/server.py", line 192, in startup
+    sys.exit(STARTUP_FAILURE)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^
+SystemExit: 3
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/starlette/routing.py", line 668, in lifespan
+    await receive()
+  File "/home/kidus/Projects/trp2-delivery-harness/.venv/lib/python3.14/site-packages/uvicorn/lifespan/on.py", line 137, in receive
+    return await self.receive_queue.get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/asyncio/queues.py", line 186, in get
+    await getter
+asyncio.exceptions.CancelledError
+
+=== front door started again 17:55:43 (the first try found the port still held) ===
+resumed unfinished order: run-7a56426f-new_product
+[run-7a56426f-new_product] building  resumed after a restart from the committed mold
+[run-7a56426f-new_product] building plan+examine+implement 
+[run-7a56426f-new_product] testing evaluate gate round 1
+[run-7a56426f-new_product] building implement fix round 1: 6/50
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 1 failed after 6.1 s: model http 503: {"status":503,"title":"Service Unavailable","detail":"no JetStream ack within 5000 ms"}
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 2 failed after 6.1 s: model http 503: {"status":503,"title":"Service Unavailable","detail":"no JetStream ack within 5000 ms"}
+  model implement: nvidia/nemotron-3-ultra-550b-a55b is not answering; backup moonshotai/kimi-k3.1-pro for the next 15 minutes
+  model implement moonshotai/kimi-k3.1-pro: attempt 3 failed after 16.5 s: model http 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Overloaded","code":503,"detail
+  model implement moonshotai/kimi-k3.1-pro: 17669 in, 16000 out, 1115.8 s, length
+  model implement moonshotai/kimi-k3.1-pro: attempt 4 failed after 1115.8 s: empty model answer (finish_reason=length)
+Traceback (most recent call last):
+  File "/home/kidus/Projects/trp2-delivery-harness/harness/orders.py", line 65, in run
+    await (self.change(order) if order.get("kind") == "change" else self.new_product(order))
+  File "/home/kidus/Projects/trp2-delivery-harness/harness/orders.py", line 359, in new_product
+    sha, notes = await self._build(order, models, repo, mold, version, resume=resumed)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kidus/Projects/trp2-delivery-harness/harness/orders.py", line 228, in _build
+    code = await stages.implement(models, order, sr, mold, [{"number": n, "title": "Make the failing rules pass", "body": ""}], current=current, verdict=verdict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kidus/Projects/trp2-delivery-harness/harness/stages.py", line 774, in implement
+    text = await models.chat(run.stage, order, run, BUILD, user + "\n\n" + EDITS, max_tokens=16000)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kidus/Projects/trp2-delivery-harness/harness/llm.py", line 220, in chat
+    raise RuntimeError(f"model call failed for stage {stage}: {last}")
+RuntimeError: model call failed for stage implement: empty model answer (finish_reason=length)
+[run-7a56426f-new_product] building paused RuntimeError: model call failed for stage implement: empty model answer (finish_reason=length) -- trying again from the last checkpoint in 120 s
+[run-7a56426f-new_product] building  resumed after a restart from the committed mold
+[run-7a56426f-new_product] building plan+examine+implement 
+[run-7a56426f-new_product] testing evaluate gate round 1
+=== front door started again 18:25:10: Super first, past a backup that gives no answer ===
+resumed unfinished order: run-7a56426f-new_product
+[run-7a56426f-new_product] building  resumed after a restart from the committed mold
+[run-7a56426f-new_product] building plan+examine+implement 
+[run-7a56426f-new_product] testing evaluate gate round 1
+[run-7a56426f-new_product] building implement fix round 1: 6/50
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 1 failed after 6.3 s: model http 503: {"status":503,"title":"Service Unavailable","detail":"no JetStream ack within 5000 ms"}
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 2 failed after 5.9 s: model http 503: {"status":503,"title":"Service Unavailable","detail":"no JetStream ack within 5000 ms"}
+  model implement: nvidia/nemotron-3-ultra-550b-a55b is not answering; backup nvidia/nemotron-3.5-super-vl-120b-a12b for the next 15 minutes
+  model implement nvidia/nemotron-3.5-super-vl-120b-a12b: 18763 in, 16000 out, 230.0 s, length
+  model implement nvidia/nemotron-3.5-super-vl-120b-a12b: attempt 3 failed after 230.0 s: empty model answer (finish_reason=length)
+  model implement: backup nvidia/nemotron-3.5-super-vl-120b-a12b gave no answer; backup moonshotai/kimi-k3.1-pro
+  model implement moonshotai/kimi-k3.1-pro: attempt 4 failed after 16.5 s: model http 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Overloaded","code":503,"detail
+  model implement moonshotai/kimi-k3.1-pro: attempt 5 failed after 16.7 s: model http 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Overloaded","code":503,"detail
+  model implement moonshotai/kimi-k3.1-pro: attempt 6 failed after 16.7 s: model http 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Overloaded","code":503,"detail
+=== front door started again 18:40:39: backups at low reasoning ===
+resumed unfinished order: run-7a56426f-new_product
+[run-7a56426f-new_product] building  resumed after a restart from the committed mold
+[run-7a56426f-new_product] building plan+examine+implement 
+[run-7a56426f-new_product] testing evaluate gate round 1
+[run-7a56426f-new_product] building implement fix round 1: 5/50
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 1 failed after 6.0 s: model http 503: {"status":503,"title":"Service Unavailable","detail":"no JetStream ack within 5000 ms"}
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 2 failed after 6.3 s: model http 503: {"status":503,"title":"Service Unavailable","detail":"no JetStream ack within 5000 ms"}
+  model implement: nvidia/nemotron-3-ultra-550b-a55b is not answering; backup nvidia/nemotron-3.5-super-vl-120b-a12b for the next 15 minutes
+  model implement nvidia/nemotron-3.5-super-vl-120b-a12b: 18636 in, 16000 out, 187.3 s, length
+  model implement nvidia/nemotron-3.5-super-vl-120b-a12b: attempt 3 failed after 187.3 s: empty model answer (finish_reason=length)
+  model implement: backup nvidia/nemotron-3.5-super-vl-120b-a12b gave no answer; backup moonshotai/kimi-k3.1-pro
+  model implement moonshotai/kimi-k3.1-pro: attempt 4 failed after 16.2 s: model http 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Overloaded","code":503,"detail
+=== front door started again 18:49:31: Super with thinking off ===
+resumed unfinished order: run-7a56426f-new_product
+[run-7a56426f-new_product] building  resumed after a restart from the committed mold
+[run-7a56426f-new_product] building plan+examine+implement 
+[run-7a56426f-new_product] testing evaluate gate round 1
+[run-7a56426f-new_product] building implement fix round 1: 6/50
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 1 failed after 1.0 s: model http 429: {"status":429,"title":"Too Many Requests","detail":"maximum messages exceeded (code 503, error code 10077)"}
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 2 failed after 1.1 s: model http 429: {"status":429,"title":"Too Many Requests","detail":"maximum messages exceeded (code 503, error code 10077)"}
+  model implement: nvidia/nemotron-3-ultra-550b-a55b is not answering; backup nvidia/nemotron-3.5-super-vl-120b-a12b for the next 15 minutes
+  model implement nvidia/nemotron-3.5-super-vl-120b-a12b: 18605 in, 16000 out, 182.4 s, length
+  model implement nvidia/nemotron-3.5-super-vl-120b-a12b: 18552 in, 6665 out, 72.2 s, stop
+[run-7a56426f-new_product] testing evaluate gate round 2
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5387 in, 269 out, 6.1 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5508 in, 290 out, 6.7 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5474 in, 298 out, 6.8 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5676 in, 318 out, 6.7 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5554 in, 325 out, 7.0 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5514 in, 345 out, 7.3 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5949 in, 354 out, 7.5 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5723 in, 345 out, 7.7 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5490 in, 368 out, 7.8 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5455 in, 387 out, 8.0 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5552 in, 414 out, 8.2 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5352 in, 341 out, 8.3 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5805 in, 391 out, 8.1 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5668 in, 386 out, 8.2 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5624 in, 399 out, 8.2 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 6099 in, 381 out, 8.3 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5190 in, 389 out, 8.4 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5503 in, 417 out, 8.4 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5464 in, 402 out, 8.3 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5548 in, 422 out, 8.5 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5491 in, 429 out, 8.6 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5601 in, 438 out, 8.6 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5420 in, 400 out, 8.7 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5695 in, 453 out, 8.6 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5591 in, 452 out, 8.4 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5488 in, 424 out, 8.6 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5503 in, 469 out, 8.9 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5583 in, 435 out, 8.8 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5556 in, 501 out, 9.1 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5722 in, 476 out, 9.0 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5554 in, 492 out, 9.1 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5490 in, 435 out, 9.1 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5550 in, 455 out, 9.5 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5466 in, 514 out, 9.4 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5743 in, 537 out, 9.6 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5802 in, 565 out, 9.7 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5302 in, 499 out, 9.8 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5762 in, 547 out, 9.7 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 6131 in, 553 out, 10.1 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5747 in, 580 out, 10.3 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5611 in, 661 out, 10.5 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5662 in, 580 out, 10.8 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 5587 in, 616 out, 11.1 s, stop
+  model examine nvidia/nemotron-3.5-super-vl-120b-a12b: 6826 in, 1598 out, 20.8 s, stop
+[run-7a56426f-new_product] testing evaluate gate round 3
+[run-7a56426f-new_product] building implement fix round 3: 6/46
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 1 failed after 5.8 s: model http 503: {"status":503,"title":"Service Unavailable","detail":"no JetStream ack within 5000 ms"}
+  model implement nvidia/nemotron-3-ultra-550b-a55b: attempt 2 failed after 6.1 s: model http 503: {"status":503,"title":"Service Unavailable","detail":"no JetStream ack within 5000 ms"}
+  model implement: nvidia/nemotron-3-ultra-550b-a55b is not answering; backup nvidia/nemotron-3.5-super-vl-120b-a12b for the next 15 minutes
+  model implement nvidia/nemotron-3.5-super-vl-120b-a12b: 17480 in, 6665 out, 71.2 s, stop
+[run-7a56426f-new_product] testing evaluate gate round 4

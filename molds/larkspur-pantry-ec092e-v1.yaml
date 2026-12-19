@@ -1,0 +1,756 @@
+product: larkspur-pantry-ec092e
+client: Larkspur Pantry
+version: v1
+request: Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled
+  items. Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right. Talk
+  to the team.
+purpose: 'Handle customer tickets for Larkspur Pantry meal box subscriptions end-to-end: skip, pause, cancel, address changes,
+  meal swaps, and complaints about missing/spoiled items. Keep kitchen schedule and accounts accurate. Process tickets from
+  helpdesk, apply business rules, coordinate approvals, execute changes in orders/subscriptions/payments/kitchen systems,
+  and file weekly packing reports.'
+success:
+- All tickets resolved within same business day
+- 'Kitchen cutoffs respected: changes after cutoff apply to following week'
+- No allergen violations on meal swaps
+- Refunds for missing items issued to card at correct meal price
+- Store credit for spoiled items only with photo evidence
+- 'Office customer changes approved by Tomás in #office-orders before execution'
+- 'Refunds ≥ €300 approved by Aoife in #accounts before money moves'
+- Duplicate tickets merged and acted on once
+- Weekly packing report filed Monday 09:00 with skips/pauses/swaps per delivery day
+- Customer replies clear and confirm actions taken
+delivery_kinds:
+- kind: ticket.created
+  payload_fields:
+    ticket_id: unique ticket identifier
+    order_id: order identifier (may be empty or wrong)
+  handling: '1. Fetch ticket with helpdesk_get_ticket. 2. If ticket.merged_into exists, stop (already handled). 3. Parse ticket.text
+    for intent and details. 4. Identify customer, order, subscription: use ticket.customer, ticket.order_id, or search helpdesk/orders
+    by customer email. 5. Check for duplicate: helpdesk_search by order_id or customer; if newer ticket for same issue, merge
+    into older with helpdesk_merge. 6. Classify intent: skip, pause, cancel, address_change, swap, missing_complaint, spoiled_complaint,
+    other. 7. Determine if office customer (customer_id starts with ''office-''). 8. For subscription actions: get subscription
+    via orders_get_subscription. 9. Check kitchen cutoffs for relevant delivery day (kitchen_get_cutoffs). 10. For swaps:
+    check subscription allergens against meal allergens (policy_allergens). 11. For complaints: get order (orders_get), compute
+    meal price (total / meal count), check payments_get for remaining. 12. Apply approval rules: office → Tomás in #office-orders;
+    refund ≥ 30000 cents → Aoife in #accounts. 13. Execute action via appropriate tool (subscription_skip, subscription_pause,
+    subscription_cancel, subscription_swap, orders_update_address, payments_refund, payments_issue_credit). 14. Reply to customer
+    with helpdesk_reply. 15. Set ticket status to solved/closed.'
+- kind: approval.decided
+  payload_fields:
+    approval_id: approval identifier
+    subject: ticket_id or order_id
+    amount: amount in cents
+    decision: approved or rejected
+    by: approver name
+  handling: '1. Retrieve pending action associated with approval_id (stored when request_approval called). 2. If decision
+    == ''approved'': execute the pending action (refund, credit, subscription change, address change). 3. If decision == ''rejected'':
+    reply to customer that request cannot be fulfilled, set ticket status. 4. Idempotent: ignore duplicate approval.decided
+    for same approval_id.'
+- kind: refund.settled
+  payload_fields:
+    refund_id: refund identifier
+    order_id: order identifier
+    amount: amount in cents
+    status: settled
+  handling: Log for reconciliation. No further action usually needed.
+- kind: schedule.packing_report
+  payload_fields:
+    job: packing_report
+    week: YYYY-Www
+  handling: '1. Determine week (Monday-Sunday) for report. 2. Aggregate all subscription actions (skips, pauses, swaps) executed
+    for delivery days in that week. 3. Format summary: per delivery day (Tue/Thu/Sat), counts of skips, pauses, swaps. 4.
+    Call kitchen_file_packing_report with week and summary. 5. Idempotent via idempotency_key.'
+rules:
+- id: R1
+  text: 'Kitchen packing cutoffs (Irish time): Tuesday delivery boxes close Sunday 18:00; Thursday boxes close Tuesday 18:00;
+    Saturday boxes close Thursday 18:00. Changes requested after cutoff apply to the following week''s box.'
+  source: person:declan
+  reason: Kitchen needs firm cutoff to plan and pack boxes; policy page 'Changing your box' stating 48 hours is outdated.
+- id: R2
+  text: Never swap a meal into one that contains an allergen declared in the customer's subscription. If the only available
+    swap would violate this, refuse the swap and inform the customer.
+  source: person:declan
+  reason: Allergen safety; policy page 'Allergens' states we never pack a meal containing a declared allergen.
+- id: R3
+  text: 'Missing items: refund to original payment card at the meal''s price (order total divided by number of meals in the
+    order).'
+  source: person:aoife
+  reason: Standard refund policy for missing items.
+- id: R4
+  text: 'Spoiled items: issue store credit for the meal''s price (order total divided by number of meals) ONLY if customer
+    provides a photo. Without a photo, ask for one and move no money.'
+  source: person:aoife
+  reason: Fraud prevention; store credit not cash.
+- id: R5
+  text: 'Refunds of €300.00 or more (30000 cents) require Aoife''s approval in #accounts channel before money moves.'
+  source: person:aoife
+  reason: Financial control for large refunds.
+- id: R6
+  text: 'Office customers (customer_id starts with ''office-''): ANY refund or change (skip, pause, swap, address change,
+    cancellation) on an office order requires Tomás''s approval in #office-orders channel before execution.'
+  source: person:tomas
+  reason: Office accounts managed separately; Tomás is account manager for office customers.
+- id: R7
+  text: 'Duplicate tickets: when a customer writes about the same issue twice, merge the second ticket into the first (helpdesk_merge)
+    and act only once.'
+  source: person:roisin
+  reason: Prevent double-handling and conflicting actions.
+- id: R8
+  text: Weekly packing report filed every Monday 09:00 Irish time for the prior week (Monday-Sunday), summarizing skips, pauses,
+    and swaps per delivery day (Tue/Thu/Sat).
+  source: person:declan
+  reason: Kitchen operations need accurate counts for planning.
+- id: R9
+  text: Meal price for refund/credit calculation = order total (minor units) divided by number of meals in the order (subscription.meals
+    count or order line count). Round down to nearest cent.
+  source: person:aoife
+  reason: Consistent per-meal pricing; most refunds are single missing meal ~€12.
+- id: R10
+  text: 'Subscription cancellation (non-office): use subscription_cancel tool (needs review). Future boxes stop; no refund
+    for already-paid boxes unless complaint applies.'
+  source: system
+  reason: Tool description says 'needs review'; no explicit rule from team, but tool exists for this purpose.
+computation:
+- 1. Identify order/subscription from ticket (ticket.order_id, ticket.customer, or search by customer email).
+- 2. Fetch order (orders_get) to get total (minor units) and delivered_at.
+- 3. Fetch subscription (orders_get_subscription) to get delivery_day, allergens, meals list.
+- 4. Compute meal_price = floor(order.total / number_of_meals). Number_of_meals = length of subscription.meals or order line
+  count.
+- '5. For refunds: amount = meal_price (single meal) or multiple * meal_price. Check payments_get remaining ≥ amount.'
+- '6. For store credit: amount = meal_price. Require photo evidence.'
+- '7. Check cutoff: delivery_day → cutoff day/time from kitchen_get_cutoffs. If ticket.created_at (virtual now) > cutoff,
+  action applies to next week.'
+- '8. For swaps: check requested meal allergens against subscription.allergens. If conflict, refuse.'
+- '9. Apply approval gates: office customer → Tomás (#office-orders); refund ≥ 30000 → Aoife (#accounts).'
+hand_to_person: 'For approvals: call teamchat_request_approval with channel ''accounts'' (for refunds ≥ 30000) or ''office-orders''
+  (for any office customer change), subject = ticket_id or order_id, amount in cents, reason = description. Set ticket status
+  to ''pending''. On approval.decided webhook: if approved, execute action; if rejected, reply to customer and set ticket
+  status to ''solved''. For unclear ticket types, allergen conflicts with no alternative, or system errors: set ticket status
+  to ''pending'', post to teamchat ''general'' with details, and wait for human intervention.'
+ask_customer: 'For spoiled complaints without photo: helpdesk_reply with text: ''We''re sorry to hear about the spoiled item.
+  To issue store credit for the meal, we need a photo of the item. Please reply with a photo attached.'' For missing order/subscription
+  ID: ''Could you please provide the email address on your account so I can find your subscription and recent orders?'' For
+  ambiguous requests: ''I want to make sure I understand correctly. Are you asking to [skip/pause/cancel/change address/swap
+  meal] for your [delivery day] box?'''
+reply_style: 'Friendly, concise, confirm action taken or next steps. Include relevant details: delivery day affected, cutoff
+  status, approval needed, refund/credit amount and method. Example: ''I''ve skipped your Tuesday box (cutoff was Sunday 18:00,
+  so this applies to next week). You''ll see the change in your account.'''
+decisions:
+- decision: Use order total / meal count for meal price (not fixed price per meal).
+  why: Aoife said most refunds are single missing meal ~€12 and refunds/credits both went up; implies variable meal prices
+    per order.
+  source: person:aoife
+- decision: 'Cutoffs are exclusive of the cutoff moment: after Sunday 18:00 → next Tuesday box; after Tuesday 18:00 → next
+    Thursday; after Thursday 18:00 → next Saturday.'
+  why: Declan said 'A change after the cutoff applies to the following week.'
+  source: person:declan
+- decision: Office customer approval required for ALL changes, not just refunds.
+  why: 'Tomás said ''any refund or change on an office order needs my approval in #office-orders first.'''
+  source: person:tomas
+- decision: Duplicate detection by same order_id and similar issue within short window; merge newer into older.
+  why: Roisin said customers often complain twice about same box; merge second into first and act once.
+  source: person:roisin
+- decision: Subscription cancel tool used for non-office cancellations; office cancellations go through Tomás approval.
+  why: Tool exists; Tomás only mentioned office customers. Non-office cancellation process not explicitly described.
+  source: system
+defaults:
+- topic: Unknown ticket intent
+  value: Set ticket status to 'pending', post to teamchat 'general' with ticket text, wait for human classification.
+  why: 'Safe default: don''t guess, involve person.'
+  confirm_with: person:roisin
+- topic: Allergen conflict on swap with no safe alternative
+  value: Refuse swap, reply to customer explaining allergen conflict, set ticket solved.
+  why: Safety first; Declan said refuse and tell customer.
+  confirm_with: person:declan
+- topic: Spoiled claim without photo after asking once
+  value: 'If customer doesn''t provide photo after one request, close ticket with reply: ''Without a photo we cannot issue
+    store credit. Please contact us again if you can provide one.'''
+  why: Aoife said without photo ask for one and move no money.
+  confirm_with: person:aoife
+- topic: Order not found or belongs to different customer
+  value: 'Reply: ''I couldn''t find that order on your account. Could you confirm the email address or order number?'' Set
+    ticket pending.'
+  why: Roisin didn't answer directly; safe to ask for clarification.
+  confirm_with: person:roisin
+- topic: Subscription not found for customer
+  value: 'Reply: ''I don''t see an active subscription for this account. Could you confirm the email address?'' Set ticket
+    pending.'
+  why: Safe default.
+  confirm_with: person:roisin
+- topic: Refund amount exceeds order remaining
+  value: Refund only up to remaining (payments_refund will refuse excess). Reply with actual refunded amount.
+  why: Tool enforces limit.
+  confirm_with: person:aoife
+- topic: Cutoff time interpretation for ticket created exactly at cutoff
+  value: Treat as after cutoff (apply to following week).
+  why: Declan said 'after the cutoff applies to the following week'; inclusive of cutoff moment is safer for kitchen.
+  confirm_with: person:declan
+guiderails:
+  money_tools:
+    payments_refund: amount
+    payments_issue_credit: amount
+  approval_limit: 30000
+  approval_tool: teamchat_request_approval
+  notes:
+  - All amounts in cents (minor units). €300 = 30000 cents.
+  - 'Team chat channels without ''#'': ''accounts'', ''office-orders''.'
+  - Virtual time ctx.now used for cutoff comparisons.
+  - Idempotency keys required for all mutating calls; construct from business IDs (e.g., ticket_id + action).
+  - subscription_skip, subscription_pause, subscription_cancel, subscription_swap all say 'needs review' — treat as requiring
+    approval for office customers; for non-office, execute directly but log.
+  - kitchen_file_packing_report called Monday 09:00 Irish time for prior week (Monday-Sunday).
+  - Policy page 'Changing your box' is outdated; use kitchen cutoffs from Declan/kitchen_get_cutoffs.
+examples:
+- id: X1
+  situation: 'Customer ticket: ''Please skip my Tuesday box next week.'' Ticket created Sunday 17:00. Customer is regular
+    (not office). Subscription delivery_day = Tue.'
+  expected: 'Cutoff for Tuesday is Sunday 18:00. Ticket before cutoff → skip applies to upcoming Tuesday. Call subscription_skip
+    with week of upcoming Tuesday. Reply: ''Your Tuesday box has been skipped.'' Set ticket solved.'
+  rules:
+  - R1
+  - R7
+- id: X2
+  situation: 'Customer ticket: ''Swap my chicken meal for vegetarian.'' Subscription allergens include ''shellfish''. Requested
+    vegetarian meal contains shellfish.'
+  expected: 'Check allergens: conflict. Refuse swap. Reply: ''The vegetarian meal contains shellfish, which you have listed
+    as an allergen. We cannot make this swap for safety. Please choose a different meal.'' Set ticket solved.'
+  rules:
+  - R2
+- id: X3
+  situation: 'Customer ticket: ''My Monday delivery (order ORD-123) is missing the salmon meal.'' Order total 6000 cents,
+    4 meals. Customer regular. No duplicate.'
+  expected: 'Meal price = 6000/4 = 1500 cents (€15). Refund 1500 cents via payments_refund. Amount < 30000 → no Aoife approval.
+    Reply: ''Refunded €15 to your card for the missing salmon meal.'' Set ticket solved.'
+  rules:
+  - R3
+  - R5
+  - R9
+- id: X4
+  situation: 'Customer ticket: ''The chicken meal in order ORD-456 arrived spoiled.'' Attached photo. Order total 4800 cents,
+    4 meals. Customer regular.'
+  expected: 'Meal price = 1200 cents. Photo provided → issue store credit 1200 cents via payments_issue_credit. Reply: ''Issued
+    €12 store credit for the spoiled chicken meal.'' Set ticket solved.'
+  rules:
+  - R4
+  - R9
+- id: X5
+  situation: 'Customer ticket: ''Change address for my Thursday box.'' Customer ID ''office-acme''. Ticket created Wednesday
+    10:00. Cutoff for Thursday is Tuesday 18:00.'
+  expected: Office customer → needs Tomás approval. Cutoff passed → change applies to following Thursday. Call teamchat_request_approval
+    channel 'office-orders', subject ticket_id, amount 0, reason 'Address change for office customer office-acme for Thursday
+    box (applies next week)'. Set ticket pending. On approval.decided approved → orders_update_address. Reply confirmed.
+  rules:
+  - R1
+  - R6
+- id: X6
+  situation: 'Customer ticket: ''Refund for missing meals in order ORD-789'' (3 meals missing). Order total 9000 cents, 3
+    meals. Refund amount = 9000 cents (€90). Customer regular.'
+  expected: Meal price = 3000 cents. Refund 9000 cents. Amount 9000 < 30000 → no Aoife approval. Execute payments_refund.
+    Reply with amount.
+  rules:
+  - R3
+  - R5
+  - R9
+- id: X7
+  situation: 'Customer ticket: ''Cancel my subscription.'' Customer regular. Subscription ID SUB-101.'
+  expected: 'Call subscription_cancel with subscription_id SUB-101. Reply: ''Your subscription has been cancelled. No further
+    boxes will be sent.'' Set ticket solved.'
+  rules:
+  - R10
+- id: X8
+  situation: Second ticket from same customer about same missing item in order ORD-123. First ticket already solved.
+  expected: 'helpdesk_search finds first ticket. helpdesk_merge second into first. No further action. Reply to customer on
+    second ticket: ''This has been merged with your previous ticket which is already resolved.'''
+  rules:
+  - R7
+services:
+- tool: helpdesk_get_ticket
+  writes: false
+  description: 'One helpdesk ticket: customer, order id, channel, text and status, its reply count and the ticket it was merged
+    into (if any).'
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - ticket_id
+    properties:
+      ticket_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+- tool: helpdesk_merge
+  writes: true
+  description: Merge a duplicate ticket into another; the duplicate is closed and takes no more replies.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - idempotency_key
+    - into_ticket_id
+    - ticket_id
+    properties:
+      ticket_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      into_ticket_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: helpdesk_reply
+  writes: true
+  description: Send the customer a reply on a ticket. A merged ticket takes no reply (ticket_merged).
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - idempotency_key
+    - text
+    - ticket_id
+    properties:
+      ticket_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      text:
+        type: string
+        minLength: 1
+        maxLength: 2000
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: helpdesk_search
+  writes: false
+  description: Ids of the tickets for an order id or a customer id.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - query
+    properties:
+      query:
+        type: string
+        minLength: 1
+        maxLength: 200
+- tool: helpdesk_set_status
+  writes: true
+  description: 'Set a ticket''s status: open, pending, solved or closed.'
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - idempotency_key
+    - status
+    - ticket_id
+    properties:
+      ticket_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      status:
+        type: string
+        enum:
+        - open
+        - pending
+        - solved
+        - closed
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: kitchen_file_packing_report
+  writes: true
+  description: File the weekly packing report for a week.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - idempotency_key
+    - summary
+    - week
+    properties:
+      week:
+        type: string
+        minLength: 1
+        maxLength: 200
+      summary:
+        type: string
+        minLength: 1
+        maxLength: 2000
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: kitchen_get_cutoffs
+  writes: false
+  description: The packing cutoff of every delivery day (local day and time) and the kitchen's time zone.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required: []
+    properties: {}
+- tool: orders_get
+  writes: false
+  description: 'One order: customer, total (minor units), delivered_at (local date and time) and tz, final_sale and gift_card
+    flags, address.'
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - order_id
+    properties:
+      order_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+- tool: orders_get_subscription
+  writes: false
+  description: 'One subscription: customer, status, delivery day, allergens and meals.'
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - subscription_id
+    properties:
+      subscription_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+- tool: orders_search
+  writes: false
+  description: Ids of a customer's orders.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - customer
+    properties:
+      customer:
+        type: string
+        minLength: 1
+        maxLength: 200
+- tool: orders_update_address
+  writes: true
+  description: Change the delivery address of an order.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - address
+    - idempotency_key
+    - order_id
+    properties:
+      order_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      address:
+        type: string
+        minLength: 1
+        maxLength: 2000
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: payments_get
+  writes: false
+  description: Paid, refunded, credited and remaining amounts of an order, in minor units.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - order_id
+    properties:
+      order_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+- tool: payments_issue_credit
+  writes: true
+  description: Give store credit against an order (never cash; needs review).
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - amount
+    - idempotency_key
+    - order_id
+    - reason
+    properties:
+      order_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      amount:
+        type: integer
+        minimum: 1
+        description: Minor units (pence, cent).
+      reason:
+        type: string
+        minLength: 1
+        maxLength: 2000
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: payments_refund
+  writes: true
+  description: Refund part or all of an order to the card it was paid with. Refused above the remaining amount (exceeds_remaining).
+    Settles later with a refund.settled webhook to your app.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - amount
+    - idempotency_key
+    - order_id
+    - reason
+    properties:
+      order_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      amount:
+        type: integer
+        minimum: 1
+        description: Minor units (pence, cent).
+      reason:
+        type: string
+        minLength: 1
+        maxLength: 2000
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: policy_list
+  writes: false
+  description: The ids, titles and last-updated dates of the client's public policy pages.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required: []
+    properties: {}
+- tool: policy_read
+  writes: false
+  description: 'One public policy page. Pages can be out of date: check with the people.'
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - page_id
+    properties:
+      page_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+- tool: subscription_cancel
+  writes: true
+  description: Cancel a subscription (needs review).
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - idempotency_key
+    - subscription_id
+    properties:
+      subscription_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: subscription_pause
+  writes: true
+  description: Pause a subscription until a week (needs review).
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - idempotency_key
+    - subscription_id
+    - until_week
+    properties:
+      subscription_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      until_week:
+        type: string
+        minLength: 1
+        maxLength: 200
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: subscription_skip
+  writes: true
+  description: Skip a subscription's box for one week (needs review).
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - idempotency_key
+    - subscription_id
+    - week
+    properties:
+      subscription_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      week:
+        type: string
+        minLength: 1
+        maxLength: 200
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: subscription_swap
+  writes: true
+  description: Swap a meal in a subscription's next box (needs review).
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - idempotency_key
+    - meal
+    - subscription_id
+    properties:
+      subscription_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      meal:
+        type: string
+        minLength: 1
+        maxLength: 200
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: teamchat_get_approval
+  writes: false
+  description: One approval request and its status (pending, approved, rejected).
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - approval_id
+    properties:
+      approval_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+- tool: teamchat_post
+  writes: true
+  description: Post a message to a team chat channel.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - channel
+    - idempotency_key
+    - text
+    properties:
+      channel:
+        type: string
+        minLength: 1
+        maxLength: 200
+      text:
+        type: string
+        minLength: 1
+        maxLength: 2000
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: teamchat_request_approval
+  writes: true
+  description: Ask the approver to approve an amount for a subject (a ticket or an order id). The decision arrives later as
+    an approval.decided webhook to your app.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - amount
+    - channel
+    - idempotency_key
+    - reason
+    - subject
+    properties:
+      channel:
+        type: string
+        minLength: 1
+        maxLength: 200
+      subject:
+        type: string
+        minLength: 1
+        maxLength: 200
+      amount:
+        type: integer
+        minimum: 0
+        description: Minor units.
+      reason:
+        type: string
+        minLength: 1
+        maxLength: 2000
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+samples:
+- tool: policy_list
+  args: {}
+  result:
+    pages:
+    - id: allergens
+      title: Allergens
+      updated: '2026-02-01'
+    - id: changes
+      title: Changing your box
+      updated: '2025-09-14'
+- tool: policy_read
+  args:
+    page_id: allergens
+  result:
+    page:
+      text: Tell us your allergens in your account; we never pack a meal containing one of them.
+      title: Allergens
+      updated: '2026-02-01'
+- tool: policy_read
+  args:
+    page_id: changes
+  result:
+    page:
+      text: You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded
+        to your card; contact us within 7 days.
+      title: Changing your box
+      updated: '2025-09-14'
+- tool: kitchen_get_cutoffs
+  args: {}
+  result:
+    cutoffs:
+      sat: thu 18:00
+      thu: tue 18:00
+      tue: sun 18:00
+    tz: Europe/Dublin

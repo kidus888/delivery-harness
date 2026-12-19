@@ -73,7 +73,8 @@ sandbox the `SIMHOURS_*` variables are read directly. Kill switch: create `var/K
   mold, then search/replace edits from the gate's verdict), `gate` (runs checks; no model), `kit` (the live app's reading of customer text).
 - Models (NVIDIA's free API, `NVIDIA_API_KEY`): Nemotron 3 Ultra (analyse, implement, fix rounds with thinking off,
   and the examiner since NVIDIA retired Mistral Large 4 on 2026-12-15), Laguna XS 2.1 (plan, the live app's reading of
-  customer text). Backups when Ultra stops answering: Nemotron 3.5 Super (thinking off), then Kimi K3.1 Pro. Why each:
+  customer text). Backups when Ultra stops answering: Nemotron 3.5 Super (thinking off), Ultra paid on OpenRouter
+  (`OPENROUTER_PAID_API_KEY`), the free Ultra and Super on OpenRouter (`OPENROUTER_API_KEY`), then Kimi K3.1 Pro. Why each:
   `config/routes.yaml`, `config/routing-changes.yaml` and `DESIGN.md`. In the Sim Hours sandbox every route goes to
   the metered service Sim Hours provides, picked by the preferences in `config/routes.yaml`.
 

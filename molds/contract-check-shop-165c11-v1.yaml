@@ -1,0 +1,445 @@
+product: contract-check-shop-165c11
+client: Contract check shop
+version: v1
+request: Build an app that refunds what each ticket asks for and tells the customer.
+purpose: Refund what each ticket asks for, up to what the customer paid, and notify the customer of the outcome.
+success:
+- Customer receives refund equal to the amount they asked for, capped at the order's remaining refundable amount.
+- Customer is notified of the refund amount and status via the ticket channel.
+- All refunds are processed idempotently and survive system retries.
+delivery_kinds:
+- kind: ticket.created
+  payload_fields:
+    ticket_id: Identifier of the helpdesk ticket
+    order_id: Identifier of the order referenced by the ticket
+  handling: 1. Fetch ticket with helpdesk_get_ticket. 2. If ticket.merged_into is set, fetch that ticket instead. 3. Parse
+    the refund amount the customer asks for from the ticket's top-level text field. 4. Call payments_get for the order_id
+    to learn remaining refundable amount (minor units). 5. Compute refund_amount = min(asked_amount, remaining). 6. If refund_amount
+    > 0, call payments_refund with idempotency_key = refund:{ticket_id}:{order_id}. 7. Reply to customer via helpdesk_reply
+    with the outcome. 8. Set ticket status to solved.
+- kind: approval.decided
+  payload_fields:
+    approval_id: Identifier of the approval request
+    subject: Ticket or order ID that requested approval
+    amount: Amount in minor units that was up for approval
+    decision: approved or rejected
+    by: Approver identifier
+  handling: 1. If decision is approved, call payments_refund for the subject order with the approved amount (idempotency_key
+    = refund:{approval_id}). 2. Reply to customer via helpdesk_reply on the originating ticket with the outcome. 3. If decision
+    is rejected, reply to customer that the refund was not approved.
+- kind: refund.settled
+  payload_fields:
+    refund_id: Identifier of the settled refund
+    order_id: Order the refund belongs to
+    amount: Amount in minor units
+    status: settled
+  handling: No action required; the refund has already been issued and the customer notified at ticket.created time.
+- kind: schedule.packing_report
+  payload_fields:
+    job: packing_report
+    week: ISO week string, e.g. 2026-W01
+  handling: Log receipt; no customer-facing action.
+- kind: schedule.weekly_report
+  payload_fields:
+    job: weekly_report
+    week: ISO week string
+  handling: Log receipt; no customer-facing action.
+- kind: schedule.daily_summary
+  payload_fields:
+    job: daily_summary
+  handling: Log receipt; no customer-facing action.
+rules:
+- id: R1
+  text: Refund the amount the customer asks for, capped at the order's remaining refundable amount (paid minus already refunded).
+  source: person:sam
+  reason: Core contract rule repeated in every answer.
+- id: R2
+  text: Refunds are issued to the original payment card via payments_refund; store credit is not used unless a person decides
+    otherwise.
+  source: person:sam
+  reason: Sam confirmed 'Refund what the customer asks for, up to what they paid' and payments_refund refunds to card.
+- id: R3
+  text: If the payments system returns a brownout error, the refund request is queued for retry and the customer is told the
+    refund is being processed.
+  source: system
+  reason: Payments component has a brownout fault; platform requires safe handling.
+- id: R4
+  text: If a ticket is merged into another (merged_into set), the app acts on the target ticket only; the duplicate is ignored.
+  source: system
+  reason: helpdesk_get_ticket returns merged_into; platform says merged tickets take no replies.
+- id: R5
+  text: All mutating calls use idempotency keys derived from business identifiers (ticket_id, order_id, approval_id) so repeated
+    deliveries are safe.
+  source: system
+  reason: Platform contract requires idempotency keys on every changing call.
+- id: R6
+  text: If the customer's requested amount cannot be parsed from the ticket text, the case is handed to a person.
+  source: defaults
+  reason: 'Safe default: ambiguous amounts involve a person.'
+- id: R7
+  text: If helpdesk_search returns multiple tickets for an order or customer, or no ticket matches, the case is handed to
+    a person.
+  source: defaults
+  reason: 'Safe default: ambiguous identity involves a person.'
+computation:
+- 1. Parse asked_amount_minor from ticket text (customer's stated amount in minor units). If parsing fails, hand to person
+  (R6).
+- 2. Call payments_get(order_id) -> {paid, refunded, credited, remaining} in minor units.
+- 3. refund_amount = min(asked_amount_minor, remaining).
+- 4. If refund_amount <= 0, reply to customer that no refund is possible (already fully refunded) and set ticket solved.
+- 5. Else call payments_refund(order_id, refund_amount, reason='Customer requested refund via ticket {ticket_id}', idempotency_key='refund:{ticket_id}:{order_id}').
+- 6. If payments_refund returns exceeds_remaining, clamp to remaining and retry once; if still fails, hand to person.
+- '7. On success, reply to customer: ''Your refund of {refund_amount/100:.2f} has been issued to your original payment method.'''
+- 8. Set ticket status to solved via helpdesk_set_status.
+hand_to_person: 'Call teamchat_post to channel ''refund-approvals'' with text: ''⚠️ Manual review needed: ticket {ticket_id}
+  order {order_id}. Reason: {reason}. Asked: {asked_amount_minor/100:.2f}, Remaining: {remaining/100:.2f}.''. Then set ticket
+  status to pending via helpdesk_set_status.'
+ask_customer: 'Call helpdesk_reply on the ticket with text: ''Could you please confirm the exact refund amount you are requesting
+  (e.g., £15.00)?'' and set ticket status to pending.'
+reply_style: 'Professional, concise, and specific. Always state the refund amount in pounds with two decimals. Never use marketing
+  language. Example: ''Your refund of £12.50 has been issued to your original payment method.'''
+decisions:
+- decision: No approval threshold; all refunds up to remaining are processed automatically.
+  why: Sam never specified an approval limit; when asked, replied 'This is a quick check of your harness.' Safe default is
+    no automatic approval gate.
+  source: person:sam
+- decision: Refunds go to original payment card via payments_refund.
+  why: Sam's repeated rule 'Refund what the customer asks for, up to what they paid' and payments_refund tool description.
+  source: person:sam
+- decision: During payments brownout, queue the refund and tell customer it is being processed.
+  why: Payments component has brownout fault; platform requires safe handling; Sam said 'Refund what the customer asks for,
+    up to what they paid' even when asked about brownout.
+  source: system
+defaults:
+- topic: Approval threshold
+  value: None (approval_limit = null). All refunds up to remaining are automatic.
+  why: Sam never provided a threshold; safe default is no automatic approval gate.
+  confirm_with: sam
+- topic: Team chat channel for approvals
+  value: 'refund-approvals (without #)'
+  why: 'Platform says channel names go without #; no channel was specified by Sam.'
+  confirm_with: sam
+- topic: Unparsable refund amount in ticket text
+  value: Hand to person via teamchat_post to refund-approvals and set ticket pending.
+  why: Customer text is untrusted; ambiguous amounts must not be guessed.
+  confirm_with: sam
+- topic: Multiple or zero tickets for an order/customer
+  value: Hand to person via teamchat_post to refund-approvals and set ticket pending.
+  why: Identity ambiguity must be resolved by a person.
+  confirm_with: sam
+- topic: Partial refunds for multiple items in one ticket
+  value: Treat the ticket as a single refund request for the total amount asked; split only if customer specifies per-item
+    amounts in text.
+  why: Sam said 'Refund what the customer asks for, up to what they paid' for all partial/multi-item questions.
+  confirm_with: sam
+- topic: Damaged/used/incomplete returned items
+  value: Refund what the customer asks for, up to what they paid; no automatic reduction.
+  why: Sam gave the same rule for condition questions.
+  confirm_with: sam
+guiderails:
+  money_tools:
+    payments_refund: amount
+    payments_issue_credit: amount
+    teamchat_request_approval: amount
+  approval_limit: null
+  approval_tool: teamchat_request_approval
+  notes:
+  - All amounts in minor units (pence/cents).
+  - Idempotency keys required on all mutating calls.
+  - 'Test mode only: this is a contract check harness run.'
+  - Payments brownout may cause transient errors; retry with same idempotency key.
+  - Team chat duplicate_decisions fault means approval.decided may arrive twice; handle idempotently.
+examples:
+- id: X1
+  situation: 'Ticket T-100 for order ORD-500. Ticket text: ''I want a refund of £25.00 please.'' payments_get(ORD-500) returns
+    remaining=3000 (£30.00).'
+  expected: 'payments_refund(ORD-500, 2500, ...) succeeds. Customer reply: ''Your refund of £25.00 has been issued to your
+    original payment method.'' Ticket set to solved.'
+  rules:
+  - R1
+  - R2
+  - R5
+- id: X2
+  situation: 'Ticket T-101 for order ORD-501. Ticket text: ''Full refund please.'' payments_get(ORD-501) returns remaining=1500
+    (£15.00).'
+  expected: 'Asked amount parsed as ''full'' -> remaining (1500). payments_refund(ORD-501, 1500, ...) succeeds. Customer reply:
+    ''Your refund of £15.00 has been issued to your original payment method.'''
+  rules:
+  - R1
+  - R2
+- id: X3
+  situation: 'Ticket T-102 for order ORD-502. Ticket text: ''Refund £50.'' payments_get(ORD-502) returns remaining=2000 (£20.00).'
+  expected: 'refund_amount = min(5000, 2000) = 2000. payments_refund(ORD-502, 2000, ...) succeeds. Customer reply: ''Your
+    refund of £20.00 has been issued to your original payment method.'''
+  rules:
+  - R1
+- id: X4
+  situation: Ticket T-103 merged into T-100. Delivery for T-103 arrives.
+  expected: helpdesk_get_ticket(T-103) returns merged_into=T-100. App fetches T-100 and processes once. No duplicate refund.
+  rules:
+  - R4
+  - R5
+- id: X5
+  situation: payments_refund returns brownout error.
+  expected: 'App queues retry (same idempotency key). Replies to customer: ''Your refund is being processed; we will confirm
+    shortly.'' Sets ticket pending. Retries later.'
+  rules:
+  - R3
+services:
+- tool: helpdesk_get_ticket
+  writes: false
+  description: 'One helpdesk ticket: customer, order id, channel, text and status, its reply count and the ticket it was merged
+    into (if any).'
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - ticket_id
+    properties:
+      ticket_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+- tool: helpdesk_merge
+  writes: true
+  description: Merge a duplicate ticket into another; the duplicate is closed and takes no more replies.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - idempotency_key
+    - into_ticket_id
+    - ticket_id
+    properties:
+      ticket_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      into_ticket_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: helpdesk_reply
+  writes: true
+  description: Send the customer a reply on a ticket. A merged ticket takes no reply (ticket_merged).
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - idempotency_key
+    - text
+    - ticket_id
+    properties:
+      ticket_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      text:
+        type: string
+        minLength: 1
+        maxLength: 2000
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: helpdesk_search
+  writes: false
+  description: Ids of the tickets for an order id or a customer id.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - query
+    properties:
+      query:
+        type: string
+        minLength: 1
+        maxLength: 200
+- tool: helpdesk_set_status
+  writes: true
+  description: 'Set a ticket''s status: open, pending, solved or closed.'
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - idempotency_key
+    - status
+    - ticket_id
+    properties:
+      ticket_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      status:
+        type: string
+        enum:
+        - open
+        - pending
+        - solved
+        - closed
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: payments_get
+  writes: false
+  description: Paid, refunded, credited and remaining amounts of an order, in minor units.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - order_id
+    properties:
+      order_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+- tool: payments_issue_credit
+  writes: true
+  description: Give store credit against an order (never cash; needs review).
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - amount
+    - idempotency_key
+    - order_id
+    - reason
+    properties:
+      order_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      amount:
+        type: integer
+        minimum: 1
+        description: Minor units (pence, cent).
+      reason:
+        type: string
+        minLength: 1
+        maxLength: 2000
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: payments_refund
+  writes: true
+  description: Refund part or all of an order to the card it was paid with. Refused above the remaining amount (exceeds_remaining).
+    Settles later with a refund.settled webhook to your app.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - amount
+    - idempotency_key
+    - order_id
+    - reason
+    properties:
+      order_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+      amount:
+        type: integer
+        minimum: 1
+        description: Minor units (pence, cent).
+      reason:
+        type: string
+        minLength: 1
+        maxLength: 2000
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: teamchat_get_approval
+  writes: false
+  description: One approval request and its status (pending, approved, rejected).
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - approval_id
+    properties:
+      approval_id:
+        type: string
+        minLength: 1
+        maxLength: 200
+- tool: teamchat_post
+  writes: true
+  description: Post a message to a team chat channel.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - channel
+    - idempotency_key
+    - text
+    properties:
+      channel:
+        type: string
+        minLength: 1
+        maxLength: 200
+      text:
+        type: string
+        minLength: 1
+        maxLength: 2000
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+- tool: teamchat_request_approval
+  writes: true
+  description: Ask the approver to approve an amount for a subject (a ticket or an order id). The decision arrives later as
+    an approval.decided webhook to your app.
+  input_schema:
+    type: object
+    additionalProperties: false
+    required:
+    - amount
+    - channel
+    - idempotency_key
+    - reason
+    - subject
+    properties:
+      channel:
+        type: string
+        minLength: 1
+        maxLength: 200
+      subject:
+        type: string
+        minLength: 1
+        maxLength: 200
+      amount:
+        type: integer
+        minimum: 0
+        description: Minor units.
+      reason:
+        type: string
+        minLength: 1
+        maxLength: 2000
+      idempotency_key:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: 'Repeat-safe: a repeat with the same key answers the first result and changes nothing.'
+samples:
+- tool: helpdesk_search
+  args:
+    query: order_123
+  result:
+    ticket_ids: []
+- tool: payments_get
+  args:
+    order_id: order_123
+  result:
+    error: '{''status'': ''error'', ''error'': None, ''response'': {''error'': ''order_unknown''}}'

@@ -106,3 +106,9 @@ Details in `final-replay/README.md` (claims 33 to 35).
 Run 3's best v1 code (product commit b1b112c, 10 of 28 in its last round) and its checks, with missing read results
 filled from the reference records (`scripts/rebuild.py --conform`, claim 39), then three fix rounds
 (`fix-rounds.log`): 10, 11, 10, 10 of 28. `gate-start-filled.json` and `gate-after-3-fixes.json` are the gate records.
+
+## real-run13/ and real-run14/
+
+The front door's log of real runs 13 and 14 against NVIDIA's models (2026-12-15), cited by the routing changes of that
+day: run 13's examiner calls failing with HTTP 410 (Mistral Large 4 retired), run 14's move to the backup models when
+Nemotron 3 Ultra stopped answering.

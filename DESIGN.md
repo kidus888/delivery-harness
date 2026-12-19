@@ -56,9 +56,13 @@ Backups (`backup` in `config/routes.yaml`): when a model fails twice in a row fo
 429, no connection), its calls go to the first backup, and calls in the next 15 minutes go there directly; a backup
 that thinks until its token limit with no answer passes the call to the next one. The ledger names the model that
 answered. Nemotron 3 Ultra stopped answering on 2026-12-15 from about 17:00 (UTC+3) for hours; its backups are
-Nemotron 3.5 Super (thinking off: with thinking on it spent all 16,000 tokens of a fix round thinking) and Kimi K3.1
-Pro (overloaded most of that day). A backup keeps a run moving; it is weaker: in run 14 Super's fix rounds did not
-raise the score. Not on a metered service, where the service's own models are chosen per role.
+Nemotron 3.5 Super (thinking off: with thinking on it spent all 16,000 tokens of a fix round thinking), then Nemotron 3
+Ultra paid on OpenRouter (its own key, `OPENROUTER_PAID_API_KEY`), then the free Ultra and Super on OpenRouter (thinking
+off), then Kimi K3.1 Pro (overloaded most of 2026-12-15). A backup whose key is not set is skipped. A backup keeps a run
+moving; it is weaker: in run 14 Super's fix rounds did not raise the score. Not on a metered service, where the
+service's own models are chosen per role. Claude Sonnet 5.5 was the builder for the last Larkspur run (2026-12-19) and
+is still defined in `config/routes.yaml`, unused: its files and edits ran past every output limit and spent the paid
+key (`RESULTS.md`, `config/routing-changes.yaml`).
 
 `mini` is the harness's own builder: model calls that return `app/handlers.py`. Its input is the mold, `KIT.md` (the
 chassis API) and the issues; on a fix round, the current file and the gate's verdict, and it answers with

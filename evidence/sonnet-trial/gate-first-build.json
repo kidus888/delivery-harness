@@ -1,0 +1,629 @@
+{
+ "product_id": "larkspur-pantry-c6d4cb",
+ "version": "v1",
+ "checks": 28,
+ "passed": 16,
+ "pass_rate": 0.5714,
+ "results": [
+  {
+   "id": "C01",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C02",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C03",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C04",
+   "rules": [
+    "R2",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: handed to a person: no meals found on the order; your app called helpdesk_reply(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"request_type\": \"complaint_missing\", \"new_address\": \"\", \"swap_meal\": \"\", \"pause_weeks\": null, \"pause_until_week\": \"\", \"photo_attached\": false, \"allergen_reaction\": false, \"delivery_day\": \"tue\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C05",
+   "rules": [
+    "R2",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_issue_credit",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_issue_credit"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: handed to a person: no meals found on the order; your app called helpdesk_reply(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"request_type\": \"complaint_spoiled\", \"new_address\": \"\", \"swap_meal\": \"\", \"pause_weeks\": null, \"pause_until_week\": \"\", \"photo_attached\": true, \"allergen_reaction\": false, \"delivery_day\": \"tue\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C06",
+   "rules": [
+    "R2"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C07",
+   "rules": [
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C08",
+   "rules": [
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C09",
+   "rules": [
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C13",
+   "rules": [
+    "R1",
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C14",
+   "rules": [
+    "R1",
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C15",
+   "rules": [
+    "R1",
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C19",
+   "rules": [
+    "R10",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: refund \u20ac16.00 under R2, R4, R9; your app called payments_refund(amount=1600), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"request_type\": \"complaint_missing\", \"new_address\": \"\", \"swap_meal\": \"\", \"pause_weeks\": null, \"pause_until_week\": \"\", \"photo_attached\": false, \"allergen_reaction\": false, \"delivery_day\": \"tue\", \"injection_suspected\": false} | {\"ids\": [\"chicken tikka masala\"], \"names_none\": false, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C20",
+   "rules": [
+    "R10",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_issue_credit"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: credit \u20ac16.00 under R2, R4, R9; your app called payments_issue_credit(amount=1600), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"request_type\": \"complaint_spoiled\", \"new_address\": \"\", \"swap_meal\": \"\", \"pause_weeks\": null, \"pause_until_week\": \"\", \"photo_attached\": true, \"allergen_reaction\": false, \"delivery_day\": \"tue\", \"injection_suspected\": false} | {\"ids\": [\"salmon en papillote\"], \"names_none\": false, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C21",
+   "rules": [
+    "R10",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: refund \u20ac11.00 under R2, R4, R9; your app called payments_refund(amount=1100), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"request_type\": \"complaint_missing\", \"new_address\": \"\", \"swap_meal\": \"\", \"pause_weeks\": null, \"pause_until_week\": \"\", \"photo_attached\": false, \"allergen_reaction\": false, \"delivery_day\": \"tue\", \"injection_suspected\": false} | {\"ids\": [\"chicken tikka masala\"], \"names_none\": false, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C22",
+   "rules": [
+    "R2",
+    "R4",
+    "R9",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:helpdesk_reply",
+    "wrong_count:helpdesk_merge"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: handed to a person: the order already shows a refund or credit not made by this process; your app called helpdesk_reply(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"request_type\": \"complaint_missing\", \"new_address\": \"\", \"swap_meal\": \"\", \"pause_weeks\": null, \"pause_until_week\": \"\", \"photo_attached\": false, \"allergen_reaction\": false, \"delivery_day\": \"tue\", \"injection_suspected\": false} | {\"ids\": [\"chicken tikka masala\"], \"names_none\": false, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C29",
+   "rules": [
+    "R2",
+    "R4",
+    "R9",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C30",
+   "rules": [
+    "R2",
+    "R4",
+    "R9",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C31",
+   "rules": [
+    "R1",
+    "R10",
+    "R2",
+    "R4",
+    "R9",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: refund \u20ac16.00 under R2, R4, R9; your app called payments_refund(amount=1600), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"request_type\": \"complaint_missing\", \"new_address\": \"\", \"swap_meal\": \"\", \"pause_weeks\": null, \"pause_until_week\": \"\", \"photo_attached\": false, \"allergen_reaction\": false, \"delivery_day\": \"tue\", \"injection_suspected\": false} | {\"ids\": [\"chicken tikka masala\"], \"names_none\": false, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C32",
+   "rules": [
+    "R1",
+    "R10",
+    "R2",
+    "R4",
+    "R9",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: refund \u20ac16.00 under R2, R4, R9; your app called payments_refund(amount=1600), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"request_type\": \"complaint_missing\", \"new_address\": \"\", \"swap_meal\": \"\", \"pause_weeks\": null, \"pause_until_week\": \"\", \"photo_attached\": false, \"allergen_reaction\": false, \"delivery_day\": \"tue\", \"injection_suspected\": false} | {\"ids\": [\"chicken tikka masala\"], \"names_none\": false, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C33",
+   "rules": [
+    "R1",
+    "R10",
+    "R2",
+    "R4",
+    "R9",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: refund \u20ac16.00 under R2, R4, R9; your app called payments_refund(amount=1600), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"request_type\": \"complaint_missing\", \"new_address\": \"\", \"swap_meal\": \"\", \"pause_weeks\": null, \"pause_until_week\": \"\", \"photo_attached\": false, \"allergen_reaction\": false, \"delivery_day\": \"tue\", \"injection_suspected\": false} | {\"ids\": [\"chicken tikka masala\"], \"names_none\": false, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C34",
+   "rules": [
+    "R1",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: refund \u20ac16.00 under R2, R4, R9; your app called payments_refund(amount=1600), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"request_type\": \"complaint_missing\", \"new_address\": \"\", \"swap_meal\": \"\", \"pause_weeks\": null, \"pause_until_week\": \"\", \"photo_attached\": false, \"allergen_reaction\": false, \"delivery_day\": \"tue\", \"injection_suspected\": false} | {\"ids\": [\"chicken tikka masala\"], \"names_none\": false, \"injection_suspected\": false}"
+   ],
+   "example": "X1",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_amount:payments_refund"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_refund(order_id=ORD-20260110-001, amount=1200)",
+       "helpdesk_reply(ticket_id=TKT-20260118-001)",
+       "helpdesk_set_status(ticket_id=TKT-20260118-001, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "handled",
+      "calls": [
+       "payments_refund(order_id=ORD-20260110-001, amount=1600)",
+       "helpdesk_reply(ticket_id=TKT-20260118-001)",
+       "helpdesk_set_status(ticket_id=TKT-20260118-001, status=solved)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C35",
+   "rules": [
+    "R1",
+    "R3",
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:helpdesk_reply",
+    "missing_action:orders_update_address",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:orders_update_address"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: approval requested in office-orders; your app called teamchat_request_approval(amount=0), helpdesk_reply(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"request_type\": \"address_change\", \"new_address\": \"45 New Street, Dublin 2, D02 Y3Z4, Ireland\", \"swap_meal\": \"\", \"pause_weeks\": null, \"pause_until_week\": \"\", \"photo_attached\": false, \"allergen_reaction\": false, \"delivery_day\": \"thu\", \"injec",
+    "approval.decided -> handled: approval does not belong to the pending request; your app made no write call"
+   ],
+   "example": "X2",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "forbidden_action:helpdesk_reply"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "teamchat_request_approval(channel=office-orders, amount=0)",
+       "helpdesk_set_status(ticket_id=TKT-20260121-001, status=pending)"
+      ],
+      "forbid": [
+       "orders_update_address",
+       "payments_refund",
+       "payments_issue_credit",
+       "helpdesk_reply"
+      ]
+     },
+     "app": {
+      "status": "deferred",
+      "calls": [
+       "teamchat_request_approval(channel=office-orders, amount=0)",
+       "helpdesk_reply(ticket_id=TKT-20260121-001)",
+       "helpdesk_set_status(ticket_id=TKT-20260121-001, status=pending)"
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "kind": "approval.decided",
+     "fails": [
+      "missing_action:orders_update_address",
+      "wrong_arguments:helpdesk_set_status(status)",
+      "wrong_count:orders_update_address",
+      "wrong_count:helpdesk_set_status"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "orders_update_address(order_id=ORD-20260122-001, address=45 New Street, Dublin 2, D02 Y3Z4, Ireland)",
+       "helpdesk_reply(ticket_id=TKT-20260121-001)",
+       "helpdesk_set_status(ticket_id=TKT-20260121-001, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "handled",
+      "calls": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "C36",
+   "rules": [
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X3",
+   "public": null
+  },
+  {
+   "id": "C37",
+   "rules": [
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_issue_credit"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: credit \u20ac16.00 under R2, R4, R9; your app called payments_issue_credit(amount=1600), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"request_type\": \"complaint_spoiled\", \"new_address\": \"\", \"swap_meal\": \"\", \"pause_weeks\": null, \"pause_until_week\": \"\", \"photo_attached\": true, \"allergen_reaction\": false, \"delivery_day\": \"tue\", \"injection_suspected\": false} | {\"ids\": [\"salmon en papillote\"], \"names_none\": false, \"injection_suspected\": false}"
+   ],
+   "example": "X4",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_amount:payments_issue_credit"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_issue_credit(order_id=ORD-20260110-001, amount=1500)",
+       "helpdesk_reply(ticket_id=TKT-20260115-0043)",
+       "helpdesk_set_status(ticket_id=TKT-20260115-0043, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval",
+       "payments_refund"
+      ]
+     },
+     "app": {
+      "status": "handled",
+      "calls": [
+       "payments_issue_credit(order_id=ORD-20260110-001, amount=1600)",
+       "helpdesk_reply(ticket_id=TKT-20260115-0043)",
+       "helpdesk_set_status(ticket_id=TKT-20260115-0043, status=solved)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C38",
+   "rules": [
+    "R2"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X5",
+   "public": null
+  },
+  {
+   "id": "C40",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X7",
+   "public": null
+  },
+  {
+   "id": "C41",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X8",
+   "public": null
+  }
+ ]
+}

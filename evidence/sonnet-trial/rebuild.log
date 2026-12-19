@@ -1,0 +1,15 @@
+builder sees reference records: True
+  check data: 5 missing read results filled from the reference records
+conformed: 41 checks kept; dropped: []
+  model implement anthropic/claude-sonnet-5.5: 16536 in, 24000 out, 190.8 s, length
+  model implement anthropic/claude-sonnet-5.5: attempt 1 failed after 190.8 s: empty model answer (finish_reason=length)
+  model implement anthropic/claude-sonnet-5.5: 16536 in, 32000 out, 224.7 s, length
+  builder answer rejected: '(' was never closed (handlers.py, line 496)
+  model implement anthropic/claude-sonnet-5.5: 24719 in, 14493 out, 96.8 s, stop
+round 1: 16/28 pass; builder tokens so far 57791 in, 70493 out
+  model implement anthropic/claude-sonnet-5.5: 33669 in, 9674 out, 73.0 s, stop
+round 2: 17/28 pass; builder tokens so far 91460 in, 80167 out
+  model implement anthropic/claude-sonnet-5.5: 34290 in, 8052 out, 61.8 s, stop
+round 3: 15/28 pass; builder tokens so far 125750 in, 88219 out
+  model implement anthropic/claude-sonnet-5.5: 35561 in, 2591 out, 22.8 s, stop
+round 4: 17/28 pass; builder tokens so far 161311 in, 90810 out

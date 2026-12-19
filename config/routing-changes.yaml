@@ -60,3 +60,8 @@
   reason: "Run 3 of the Final (2026-12-18): with thinking on, the free Ultra on OpenRouter sent nothing for 301 s and the free Super spent all 16,000 tokens thinking (226 s); Kimi then took 438 s. Paid Ultra, last in the chain, was never reached"
   effect: "Not measured in a Sim Hours run yet. Trial 2026-12-19 on one short question: reasoning tokens 65 -> 0 on the free Super and 124 -> 0 on paid Ultra, the same answer, 1.9 -> 0.7 s and 4.5 -> 0.9 s"
   evidence: "config/routes.yaml; ledger/larkspur-pantry-79db03.jsonl (stage fix)"
+- date: "2026-12-19"
+  change: "implement, implement_change, fix, fix_change: Claude Sonnet 5.5 on the paid OpenRouter key; backups paid Ultra, NVIDIA's Ultra and Super, Kimi. Builders are told to keep the file to about 600-900 lines"
+  reason: "In six Larkspur runs Nemotron 3 Ultra's apps never passed the gate (22 of 36 at best) and NVIDIA's queue took 1 to 17 minutes a call, so few fix rounds fit"
+  effect: "Offline on the Final's mold and checks: first build 16 of 28 (Ultra's first build in the Final: 14 of 41), then 17, 15, 17 over three fixes of 23-73 s; $1.23 for the trial, about $0.55 of it in two over-long answers cut off at the limit"
+  evidence: "evidence/sonnet-trial/"

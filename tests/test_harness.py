@@ -821,3 +821,39 @@ def test_the_fallback_hands_a_case_over_even_when_its_note_channel_does_not_exis
         assert ("helpdesk_set_status", "pending") in done
         assert [d for d in done if d[0] == "teamchat_post"] == ([("teamchat_post", "office-orders")] if live else [])
         (tmp_path / "state.db").unlink()
+
+
+def test_a_connection_whose_set_up_never_finishes_is_given_up_and_tried_again(monkeypatch):
+    import asyncio
+    from harness.kit import mcpx
+    r = mcpx.Remote("http://127.0.0.1:9/mcp", timeout=0.1)          # whole-call limit: timeout + 30 s
+    tries = []
+
+    async def connect():
+        tries.append(1)
+        if len(tries) == 1:
+            await asyncio.sleep(3600)                                 # the last run of the Final: set-up never answered
+        return "client"
+    monkeypatch.setattr(r, "_connect", connect)
+    monkeypatch.setattr(mcpx.asyncio, "wait_for", _short_wait_for(asyncio.wait_for))
+
+    async def op(c):
+        return f"ok via {c}"
+    assert asyncio.run(r._with_retry(op)) == "ok via client" and len(tries) == 2
+
+
+def _short_wait_for(real):
+    async def wait_for(aw, timeout):
+        return await real(aw, min(timeout, 0.2))
+    return wait_for
+
+
+def test_a_made_up_delivery_kind_becomes_a_request_type_of_ticket_created():
+    from harness import stages
+    kinds = [{"kind": "skip", "payload_fields": {"subscription_id": "x", "week": "y"}, "handling": "Skip the week."},
+             {"kind": "approval.decided", "payload_fields": {}, "handling": "Pay once."},
+             {"kind": "schedule.packing_report", "payload_fields": {}, "handling": "File it."}]
+    out = stages.platform_kinds(kinds)
+    assert [k["kind"] for k in out] == ["ticket.created", "approval.decided", "schedule.packing_report"]
+    assert "- skip: Skip the week. (fields to find: subscription_id, week)" in out[0]["handling"]
+    assert stages.platform_kinds(out[1:]) == out[1:]          # only platform kinds: unchanged

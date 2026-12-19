@@ -101,14 +101,20 @@ class Remote:
     async def _with_retry(self, op):
         async with self._lock:
             for attempt in (0, 1):
+                async def once():
+                    return await op(await self._connect())
                 try:
-                    # a whole-call limit: a server that closes the stream without answering would leave a call
-                    # waiting forever
-                    return await asyncio.wait_for(op(await self._connect()), self.timeout + 30)
+                    # a whole-call limit, connecting included: a server that closes the stream without answering,
+                    # or a connection whose set-up never finishes, would leave this call -- and every call queued
+                    # behind the lock -- waiting forever (the last run of the Final, 2026-12-19: 21 minutes, no socket open)
+                    return await asyncio.wait_for(once(), self.timeout + 30)
                 except ToolError:
                     raise
                 except Exception:
-                    await self.close()
+                    try:
+                        await asyncio.wait_for(self.close(), 15)   # close() drops the client first: a hung close leaves none
+                    except Exception:
+                        pass
                     if attempt:
                         raise
 

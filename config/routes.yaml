@@ -42,6 +42,10 @@ models:   # USD per million tokens at published prices (OpenRouter /api/v1/model
   # on one short question: reasoning tokens 65 -> 0 (Super) and 124 -> 0 (paid Ultra), the same answer.
   # Paid Ultra comes second, right after NVIDIA's Super: it answered a 9,566-token trial in 7.1 s for $0.0078.
   ultra_paid: {provider: openrouter_paid, id: "nvidia/nemotron-3-ultra-550b-a55b:nitro", in: 0.30, out: 1.20, params: {reasoning: {enabled: false}}}
+  # The builder from 2026-12-19: Claude Sonnet 5.5 on the paid OpenRouter key. In six Larkspur runs Nemotron 3 Ultra's
+  # apps never passed the gate (22 of 36 at best) and NVIDIA's queue took 1-5 minutes a call. Backups: paid Ultra
+  # (fast, ~$0.02 a fix), then NVIDIA's Ultra and Super, then Kimi. The key's own limit ($3 a week) caps the spend.
+  sonnet:   {provider: openrouter_paid, id: "anthropic/claude-sonnet-5.5", in: 2.0, out: 10.0, backup: [ultra_paid, large, super, kimi]}
 
 routes:
   analyse:        {harness: native,   model: large}     # interview + mold: few calls; a rule missed here is wrong everywhere after
@@ -51,16 +55,16 @@ routes:
                                                         # Kimi 0 (ran out), GLM and MiniMax failed. Mistral retired 2026-12-15.
   examine_change: {harness: examiner, model: large}     # during a live shift speed decides (Mistral took ~10 min a call).
                                                         # Same model as the builder: disclosed in CLAIMS.md.
-  implement:      {harness: mini,     model: large, params: {reasoning_effort: low}}
+  implement:      {harness: mini,     model: sonnet}
                                                         # run 5: whole-app calls at default reasoning came within seconds of
                                                         # the ~300 s at which NVIDIA ended unstreamed calls. All calls now
                                                         # stream; builder calls of 200-970 s complete (2026-12-14)
   analyse_change: {harness: native,   model: large}     # a change order's short interview and the amended mold
-  implement_change: {harness: mini,   model: large, params: {reasoning_effort: low}}
+  implement_change: {harness: mini,   model: sonnet}
                                                         # a change is built while the shift runs; its own route so it can
                                                         # be made faster without touching new builds
-  fix:            {harness: mini,     model: large, params: {chat_template_kwargs: {enable_thinking: false}}}
-  fix_change:     {harness: mini,     model: large, params: {chat_template_kwargs: {enable_thinking: false}}}
+  fix:            {harness: mini,     model: sonnet}
+  fix_change:     {harness: mini,     model: sonnet}
                                                         # a gate round's fix, reasoning off. Halden run 2 (2026-12-16): fix
                                                         # calls at reasoning_effort low took 247-516 s (one cut off at 16,000
                                                         # tokens), so 4 gate rounds fit before the release deadline. With

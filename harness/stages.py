@@ -355,6 +355,8 @@ Answer with JSON only, with these keys:
 {"purpose": "...",
  "success": ["how the client measures success"],
  "delivery_kinds": [{"kind": "...", "payload_fields": {"field": "meaning"}, "handling": "what the app does, step by step"}],
+ (delivery kinds are only the platform's: ticket.created, approval.decided, refund.settled, schedule.*. A type of
+  request -- a skip, a refund -- is not a kind: it arrives as ticket.created and is described in that kind's handling.)
  "rules": [{"id": "R1", "text": "exact rule with numbers and whether limits are inclusive", "source": "person:<id> | request | system", "reason": "why it exists, if said"}],
  "computation": ["the order in which amounts are computed, step by step, with rounding"],
  "hand_to_person": "exactly how a case is passed to a person (which tool calls, which status)",
@@ -378,11 +380,36 @@ async def write_mold(models: Models, order: dict, run: StageRun, found: dict, ve
     return finish_mold(mold, order, found, version)
 
 
+PLATFORM_KINDS = ("ticket.created", "approval.decided", "refund.settled")
+
+
+def platform_kinds(kinds: list[dict]) -> list[dict]:
+    """Only the deliveries Sim Hours sends: ticket.created, approval.decided, refund.settled and schedule.*. A kind the
+    model made up for a type of request ("skip", "missing_item") arrives as ticket.created, so its handling becomes a
+    request type there. The last run of the Final (2026-12-19): the mold invented 9 such kinds, every check delivered
+    them, and the gate tested deliveries the platform never sends."""
+    real = [k for k in kinds if str(k.get("kind", "")) in PLATFORM_KINDS or str(k.get("kind", "")).startswith("schedule.")]
+    made_up = [k for k in kinds if k not in real and k.get("kind")]
+    if not made_up:
+        return kinds
+    ticket = next((k for k in real if k["kind"] == "ticket.created"), None)
+    if ticket is None:
+        ticket = {"kind": "ticket.created", "payload_fields": {"ticket_id": "the ticket", "order_id": "the order, when known"},
+                  "handling": "Read the ticket (helpdesk_get_ticket); its text says what the customer wants."}
+        real.insert(0, ticket)
+    ticket["handling"] = (str(ticket.get("handling") or "").rstrip() + "\nRequest types, told apart by what the ticket's text asks "
+                          "(they all arrive as ticket.created):\n" + "\n".join(
+                              f"- {k['kind']}: {k.get('handling', '')} (fields to find: {', '.join(k.get('payload_fields') or {})})"
+                              for k in made_up))
+    return real
+
+
 def finish_mold(mold: dict, order: dict, found: dict, version: str) -> dict:
     """Add what the harness knows for certain (not a model's words): identity, tool schemas, samples."""
     for key in ("rules", "delivery_kinds", "decisions", "defaults", "examples"):
         mold[key] = [x for x in (mold.get(key) or []) if isinstance(x, dict)]
     mold["rules"] = [r for r in mold["rules"] if r.get("id")]
+    mold["delivery_kinds"] = platform_kinds(mold["delivery_kinds"])
     if not isinstance(mold.get("guiderails"), dict):
         mold["guiderails"] = {}
     if mold["guiderails"].get("approval_limit") is not None and not any(k.get("kind") == "approval.decided" for k in mold["delivery_kinds"]):
@@ -1038,6 +1065,9 @@ How to work:
   approval_id=..., reply, close. A rejected approval pays nothing.
 - Answers that are rejected unread (each costs a whole attempt): `await` outside an `async def`; `locals()`,
   `globals()`, `eval`, `exec`; any kit name starting with `_` (only the API above); names used but never defined.
+- Keep the file short: about 600 to 900 lines, shared helpers instead of repeated code, a one-line docstring per
+  function and no other comments. A file cut off at the length limit is lost whole (a trial on 2026-12-19: two answers
+  of 24,000 and 32,000 tokens, both cut off).
 - Answer with the complete file in one ```python block and nothing else."""
 
 

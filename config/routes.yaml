@@ -42,7 +42,7 @@ models:   # USD per million tokens at published prices (OpenRouter /api/v1/model
   # on one short question: reasoning tokens 65 -> 0 (Super) and 124 -> 0 (paid Ultra), the same answer.
   # Paid Ultra comes second, right after NVIDIA's Super: it answered a 9,566-token trial in 7.1 s for $0.0078.
   ultra_paid: {provider: openrouter_paid, id: "nvidia/nemotron-3-ultra-550b-a55b:nitro", in: 0.30, out: 1.20, params: {reasoning: {enabled: false}}}
-  # The builder from 2026-12-19: Claude Sonnet 5.5 on the paid OpenRouter key. In six Larkspur runs Nemotron 3 Ultra's
+  # The builder from 2026-12-19: Claude Sonnet 5.5 on the paid OpenRouter key. In five Larkspur runs Nemotron 3 Ultra's
   # apps never passed the gate (22 of 36 at best) and NVIDIA's queue took 1-5 minutes a call. Backups: paid Ultra
   # (fast, ~$0.02 a fix), then NVIDIA's Ultra and Super, then Kimi. The key's own limit ($3 a week) caps the spend.
   sonnet:   {provider: openrouter_paid, id: "anthropic/claude-sonnet-5.5", in: 2.0, out: 10.0, backup: [ultra_paid, large, super, kimi]}

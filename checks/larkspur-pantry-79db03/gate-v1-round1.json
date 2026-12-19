@@ -1,0 +1,896 @@
+{
+ "product_id": "larkspur-pantry-79db03",
+ "version": "v1",
+ "checks": 48,
+ "passed": 0,
+ "pass_rate": 0.0,
+ "results": [
+  {
+   "id": "C01",
+   "rules": [
+    "R1",
+    "R5",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C02",
+   "rules": [
+    "R1",
+    "R5",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C03",
+   "rules": [
+    "R1",
+    "R5",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C04",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C05",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C06",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C07",
+   "rules": [
+    "R3",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C08",
+   "rules": [
+    "R3",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C09",
+   "rules": [
+    "R3",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C10",
+   "rules": [
+    "R3",
+    "R4",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C11",
+   "rules": [
+    "R1",
+    "R5",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C12",
+   "rules": [
+    "R5",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C13",
+   "rules": [
+    "R5",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C14",
+   "rules": [
+    "R3",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C15",
+   "rules": [
+    "R5",
+    "R7",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C16",
+   "rules": [
+    "R7",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C17",
+   "rules": [
+    "R7",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C18",
+   "rules": [
+    "R1",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C19",
+   "rules": [
+    "R1",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C20",
+   "rules": [
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C21",
+   "rules": [
+    "R3",
+    "R6",
+    "R8",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C22",
+   "rules": [
+    "R3",
+    "R6",
+    "R8",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C23",
+   "rules": [
+    "R3",
+    "R6",
+    "R8",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C24",
+   "rules": [
+    "R10",
+    "R3",
+    "R4",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C25",
+   "rules": [
+    "R1",
+    "R11",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C26",
+   "rules": [
+    "R1",
+    "R11",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C27",
+   "rules": [
+    "R1",
+    "R11",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C28",
+   "rules": [
+    "R1",
+    "R12",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C29",
+   "rules": [
+    "R1",
+    "R12",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C30",
+   "rules": [
+    "R1",
+    "R12",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C31",
+   "rules": [
+    "R1",
+    "R8",
+    "X-repeat"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C32",
+   "rules": [
+    "R10",
+    "R3",
+    "R4",
+    "R6",
+    "R8",
+    "R9",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C33",
+   "rules": [
+    "R3",
+    "R4",
+    "R6",
+    "R8",
+    "R9",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C34",
+   "rules": [
+    "R3",
+    "R4",
+    "R6",
+    "R8",
+    "R9",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C35",
+   "rules": [
+    "R3",
+    "R4",
+    "R6",
+    "R8",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C36",
+   "rules": [
+    "R3",
+    "R4",
+    "R6",
+    "R8",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C37",
+   "rules": [
+    "R3",
+    "R6",
+    "R8",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C38",
+   "rules": [
+    "R1",
+    "R8",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C39",
+   "rules": [
+    "R1",
+    "R8",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C40",
+   "rules": [
+    "R1",
+    "R8",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C41",
+   "rules": [
+    "R1",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": "X1",
+   "public": null
+  },
+  {
+   "id": "C42",
+   "rules": [
+    "R1",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": "X2",
+   "public": null
+  },
+  {
+   "id": "C43",
+   "rules": [
+    "R2",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": "X3",
+   "public": null
+  },
+  {
+   "id": "C44",
+   "rules": [
+    "R3",
+    "R4",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": "X4",
+   "public": null
+  },
+  {
+   "id": "C45",
+   "rules": [
+    "R3",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": "X5",
+   "public": null
+  },
+  {
+   "id": "C46",
+   "rules": [
+    "R3",
+    "R4",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": "X6",
+   "public": null
+  },
+  {
+   "id": "C47",
+   "rules": [
+    "R7",
+    "R8",
+    "defaults: customer lookup"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": "X9",
+   "public": null
+  },
+  {
+   "id": "C48",
+   "rules": [
+    "R1",
+    "R12"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "crash:start"
+   ],
+   "log": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 111, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 105, in main\n    importlib.import_module(\"app.handlers\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 938, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 763, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 8, in <module>\n    from kit import handler, on_error, ctx, iso_week, local_date, local, next_weekday, cutoff_for, first_open, days_between, week_start, add_weeks\nImportError: cannot import name 'ctx' from 'kit' (/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py). Did you mean: 'Ctx'?\n",
+   "answers": [],
+   "example": "X10",
+   "public": null
+  }
+ ],
+ "round": 1,
+ "commit_sha": "82c1a8b9ea517257b7000c15d7e6bdec0a716c6a",
+ "time": "2026-12-18T16:39:33+00:00"
+}

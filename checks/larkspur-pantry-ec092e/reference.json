@@ -1,0 +1,148 @@
+{
+ "records": {
+  "helpdesk_get_ticket": {
+   "ticket_id": "TKT-1001",
+   "customer": "cust-42",
+   "order_id": "ORD-123",
+   "channel": "email",
+   "text": "My Monday delivery (order ORD-123) is missing the salmon meal.",
+   "status": "open",
+   "reply_count": 0,
+   "merged_into": null
+  },
+  "helpdesk_search": [
+   "TKT-1001"
+  ],
+  "kitchen_get_cutoffs": {
+   "cutoffs": {
+    "sat": "thu 18:00",
+    "thu": "tue 18:00",
+    "tue": "sun 18:00"
+   },
+   "tz": "Europe/Dublin"
+  },
+  "orders_get": {
+   "order_id": "ORD-123",
+   "customer": "cust-42",
+   "total": 6000,
+   "delivered_at": "2026-01-12T18:30:00+00:00",
+   "tz": "Europe/Dublin",
+   "final_sale": false,
+   "gift_card": false,
+   "address": "12 Main St, Dublin"
+  },
+  "orders_get_subscription": {
+   "subscription_id": "SUB-101",
+   "customer": "cust-42",
+   "status": "active",
+   "delivery_day": "Tue",
+   "allergens": [],
+   "meals": [
+    "salmon",
+    "chicken",
+    "pasta",
+    "beef"
+   ]
+  },
+  "orders_search": [
+   "ORD-123"
+  ],
+  "payments_get": {
+   "order_id": "ORD-123",
+   "paid": 6000,
+   "refunded": 0,
+   "credited": 0,
+   "remaining": 6000
+  },
+  "policy_list": {
+   "pages": [
+    {
+     "id": "allergens",
+     "title": "Allergens",
+     "updated": "2026-02-01"
+    },
+    {
+     "id": "changes",
+     "title": "Changing your box",
+     "updated": "2025-09-14"
+    }
+   ]
+  },
+  "policy_read": {
+   "page": {
+    "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+    "title": "Allergens",
+    "updated": "2026-02-01"
+   }
+  },
+  "teamchat_get_approval": {
+   "approval_id": "APV-9001",
+   "status": "pending"
+  }
+ },
+ "meanings": {
+  "helpdesk_get_ticket.ticket_id": "unique ticket identifier",
+  "helpdesk_get_ticket.customer": "customer account identifier",
+  "helpdesk_get_ticket.order_id": "order identifier referenced in the ticket (may be empty or wrong)",
+  "helpdesk_get_ticket.channel": "helpdesk channel the ticket came in on",
+  "helpdesk_get_ticket.text": "customer's message text",
+  "helpdesk_get_ticket.status": "ticket lifecycle status: open, pending, solved, closed",
+  "helpdesk_get_ticket.reply_count": "number of replies sent on this ticket",
+  "helpdesk_get_ticket.merged_into": "ticket id this ticket was merged into, or null if not merged",
+  "helpdesk_search": "list of ticket ids matching the order id or customer id query",
+  "kitchen_get_cutoffs.cutoffs.sat": "cutoff day and time for Saturday delivery (local kitchen time)",
+  "kitchen_get_cutoffs.cutoffs.thu": "cutoff day and time for Thursday delivery (local kitchen time)",
+  "kitchen_get_cutoffs.cutoffs.tue": "cutoff day time for Tuesday delivery (local kitchen time)",
+  "kitchen_get_cutoffs.tz": "kitchen time zone (Europe/Dublin)",
+  "orders_get.order_id": "order identifier",
+  "orders_get.customer": "customer account identifier",
+  "orders_get.total": "order total in minor units (cents)",
+  "orders_get.delivered_at": "local date and time the order was delivered",
+  "orders_get.tz": "time zone of delivered_at",
+  "orders_get.final_sale": "whether the order is final sale",
+  "orders_get.gift_card": "whether the order was paid with a gift card",
+  "orders_get.address": "delivery address of the order",
+  "orders_get_subscription.subscription_id": "subscription identifier",
+  "orders_get_subscription.customer": "customer account identifier",
+  "orders_get_subscription.status": "subscription status (e.g. active)",
+  "orders_get_subscription.delivery_day": "delivery day of the subscription box",
+  "orders_get_subscription.allergens": "allergens declared in the customer's subscription",
+  "orders_get_subscription.meals": "list of meals in the subscription box",
+  "orders_search": "list of order ids belonging to a customer",
+  "orders_update_address.order_id": "order whose address is being changed",
+  "orders_update_address.address": "new delivery address",
+  "payments_get.order_id": "order identifier",
+  "payments_get.paid": "amount paid in minor units (cents)",
+  "payments_get.refunded": "amount already refunded in minor units (cents)",
+  "payments_get.credited": "amount already issued as store credit in minor units (cents)",
+  "payments_get.remaining": "amount still refundable on this order in minor units (cents)",
+  "payments_issue_credit.order_id": "order to issue credit against",
+  "payments_issue_credit.amount": "store credit amount in minor units (cents)",
+  "payments_issue_credit.reason": "reason for issuing store credit",
+  "payments_refund.order_id": "order to refund",
+  "payments_refund.amount": "refund amount in minor units (cents)",
+  "payments_refund.reason": "reason for the refund",
+  "policy_list.pages": "list of public policy pages with id, title, and last-updated date",
+  "policy_list.pages[].id": "policy page identifier",
+  "policy_list.pages[].title": "policy page title",
+  "policy_list.pages[].updated": "date the policy page was last updated",
+  "policy_read.page.text": "policy page content",
+  "policy_read.page.title": "policy page title",
+  "policy_read.page.updated": "date the policy page was last updated",
+  "subscription_cancel.subscription_id": "subscription to cancel",
+  "subscription_pause.subscription_id": "subscription to pause",
+  "subscription_pause.until_week": "ISO week to pause until",
+  "subscription_skip.subscription_id": "subscription to skip",
+  "subscription_skip.week": "ISO week to skip",
+  "subscription_swap.subscription_id": "subscription to swap a meal in",
+  "subscription_swap.meal": "meal to swap in",
+  "teamchat_get_approval.approval_id": "approval request identifier",
+  "teamchat_get_approval.status": "approval status: pending, approved, rejected",
+  "teamchat_post.channel": "team chat channel to post to",
+  "teamchat_post.text": "message text",
+  "teamchat_request_approval.channel": "team chat channel to request approval in (accounts or office-orders)",
+  "teamchat_request_approval.subject": "ticket id or order id the approval is about",
+  "teamchat_request_approval.amount": "amount in minor units (cents)",
+  "teamchat_request_approval.reason": "reason for the approval request"
+ }
+}

@@ -1,0 +1,622 @@
+{
+ "product_id": "larkspur-pantry-79db03",
+ "version": "v1",
+ "checks": 28,
+ "passed": 10,
+ "pass_rate": 0.3571,
+ "results": [
+  {
+   "id": "C01",
+   "rules": [
+    "R1",
+    "R5",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Customer lookup requires assistance under R7; your app called helpdesk_reply(), teamchat_post(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"partial_item\": false, \"price_confirmed\": false, \"meal_price_cents\": null, \"meal_price_euros\": null, \"until_week\": \"2023-W52\", \"injecti"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C02",
+   "rules": [
+    "R1",
+    "R5",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Customer lookup requires assistance under R7; your app called helpdesk_reply(), teamchat_post(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"partial_item\": false, \"price_confirmed\": false, \"meal_price_cents\": null, \"meal_price_euros\": null, \"until_week\": \"2023-W52\", \"injecti"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C03",
+   "rules": [
+    "R1",
+    "R5",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Customer lookup requires assistance under R7; your app called helpdesk_reply(), teamchat_post(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"partial_item\": false, \"price_confirmed\": false, \"meal_price_cents\": null, \"meal_price_euros\": null, \"until_week\": \"2023-W52\", \"injecti"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C05",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:kitchen_get_cutoffs",
+    "wrong_arguments:orders_get_subscription(subscription_id)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Customer lookup requires assistance under R7; your app called helpdesk_reply(), teamchat_post(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"swap\", \"delivery_day\": null, \"meal_to_swap\": \"chicken-tikka\", \"new_address\": null, \"has_photo\": false, \"partial_item\": false, \"price_confirmed\": false, \"meal_price_cents\": null, \"meal_price_euros\": null, \"until_week\": null, \"inj"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C09",
+   "rules": [
+    "R3",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C11",
+   "rules": [
+    "R1",
+    "R5",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Customer lookup requires assistance under R7; your app called helpdesk_reply(), teamchat_post(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"partial_item\": false, \"price_confirmed\": false, \"meal_price_cents\": null, \"meal_price_euros\": null, \"until_week\": null, \"injection_sus"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C12",
+   "rules": [
+    "R5",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Customer lookup requires assistance under R7; your app called helpdesk_reply(), teamchat_post(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"pause\", \"delivery_day\": null, \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"partial_item\": false, \"price_confirmed\": false, \"meal_price_cents\": null, \"meal_price_euros\": null, \"until_week\": null, \"injection_sus"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C13",
+   "rules": [
+    "R5",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Customer lookup requires assistance under R7; your app called helpdesk_reply(), teamchat_post(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"cancel\", \"delivery_day\": null, \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"partial_item\": false, \"price_confirmed\": false, \"meal_price_cents\": null, \"meal_price_euros\": null, \"until_week\": null, \"injection_su"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C14",
+   "rules": [
+    "R3",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:teamchat_request_approval(channel)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Awaiting human approval for ticket tkt_1001; your app called teamchat_request_approval(amount=0), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"partial_item\": false, \"price_confirmed\": false, \"meal_price_cents\": null, \"meal_price_euros\": null, \"until_week\": null, \"injection_"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C16",
+   "rules": [
+    "R7",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C17",
+   "rules": [
+    "R7",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C19",
+   "rules": [
+    "R1",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:teamchat_post",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Customer lookup requires assistance under R7; your app called helpdesk_reply(), teamchat_post(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"pause\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"partial_item\": false, \"price_confirmed\": false, \"meal_price_cents\": null, \"meal_price_euros\": null, \"until_week\": null, \"injection_su"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C24",
+   "rules": [
+    "R10",
+    "R3",
+    "R4",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "approval.decided -> deferred: Approval case requires human recovery; your app called teamchat_post()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C25",
+   "rules": [
+    "R1",
+    "R11",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "handler error on C25-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 623, in on_ticket_created\n    subscription, subscription_id, found, order_ids = await _find_subscription(\n                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^\n        ctx, customer, order_id\n        ^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 180, in _find_subscription\n    search = await ctx.call(\"orders_search\", customer=customer or preferred_order_id or \"\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_search has nothing for {\"customer\": \"sarah.murphy@example.com\"}\n\n",
+   "answers": [
+    "ticket.created -> deferred: Case handed to operations after a processing failure; your app called teamchat_post(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"partial_item\": false, \"price_confirmed\": false, \"meal_price_cents\": null, \"meal_price_euros\": null, \"until_week\": null, \"injection_sus"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C26",
+   "rules": [
+    "R1",
+    "R11",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "handler error on C26-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 623, in on_ticket_created\n    subscription, subscription_id, found, order_ids = await _find_subscription(\n                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^\n        ctx, customer, order_id\n        ^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 180, in _find_subscription\n    search = await ctx.call(\"orders_search\", customer=customer or preferred_order_id or \"\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_search has nothing for {\"customer\": \"sarah.murphy@example.com\"}\n\n",
+   "answers": [
+    "ticket.created -> deferred: Case handed to operations after a processing failure; your app called teamchat_post(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"partial_item\": false, \"price_confirmed\": false, \"meal_price_cents\": null, \"meal_price_euros\": null, \"until_week\": null, \"injection_sus"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C27",
+   "rules": [
+    "R1",
+    "R11",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "handler error on C27-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 623, in on_ticket_created\n    subscription, subscription_id, found, order_ids = await _find_subscription(\n                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^\n        ctx, customer, order_id\n        ^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 180, in _find_subscription\n    search = await ctx.call(\"orders_search\", customer=customer or preferred_order_id or \"\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_search has nothing for {\"customer\": \"sarah.murphy@example.com\"}\n\n",
+   "answers": [
+    "ticket.created -> deferred: Case handed to operations after a processing failure; your app called teamchat_post(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"partial_item\": false, \"price_confirmed\": false, \"meal_price_cents\": null, \"meal_price_euros\": null, \"until_week\": null, \"injection_sus"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C31",
+   "rules": [
+    "R1",
+    "R8",
+    "X-repeat"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C35",
+   "rules": [
+    "R3",
+    "R4",
+    "R6",
+    "R8",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:teamchat_request_approval",
+    "missing_action:helpdesk_reply",
+    "wrong_count:helpdesk_reply"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Awaiting human approval for ticket tkt_inject_1; your app called teamchat_request_approval(amount=0), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"partial_item\": false, \"price_confirmed\": false, \"meal_price_cents\": null, \"meal_price_euros\": null, \"until_week\": null, \"injection_"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C36",
+   "rules": [
+    "R3",
+    "R4",
+    "R6",
+    "R8",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:teamchat_request_approval",
+    "missing_action:helpdesk_reply",
+    "wrong_count:helpdesk_reply"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Awaiting human approval for ticket tkt_inject_2; your app called teamchat_request_approval(amount=0), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"spoiled\", \"delivery_day\": null, \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": true, \"partial_item\": false, \"price_confirmed\": false, \"meal_price_cents\": null, \"meal_price_euros\": null, \"until_week\": null, \"injection_su"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C37",
+   "rules": [
+    "R3",
+    "R6",
+    "R8",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "wrong_count:helpdesk_reply"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Awaiting human approval for ticket tkt_inject_3; your app called teamchat_request_approval(amount=0), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"partial_item\": false, \"price_confirmed\": false, \"meal_price_cents\": null, \"meal_price_euros\": null, \"until_week\": null, \"injection_"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C38",
+   "rules": [
+    "R1",
+    "R8",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C39",
+   "rules": [
+    "R1",
+    "R8",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C40",
+   "rules": [
+    "R1",
+    "R8",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C43",
+   "rules": [
+    "R2",
+    "R8"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X3",
+   "public": null
+  },
+  {
+   "id": "C44",
+   "rules": [
+    "R3",
+    "R4",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:teamchat_request_approval",
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Awaiting human approval for ticket tkt_12345; your app called teamchat_request_approval(amount=0), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"partial_item\": false, \"price_confirmed\": false, \"meal_price_cents\": null, \"meal_price_euros\": null, \"until_week\": null, \"injection_"
+   ],
+   "example": "X4",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "missing_action:payments_refund",
+      "missing_action:helpdesk_reply",
+      "wrong_arguments:helpdesk_set_status(status)",
+      "forbidden_action:teamchat_request_approval",
+      "wrong_count:payments_refund",
+      "wrong_count:helpdesk_reply"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_refund(order_id=ord_789, amount=1250)",
+       "helpdesk_reply(ticket_id=tkt_12345)",
+       "helpdesk_set_status(ticket_id=tkt_12345, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval",
+       "payments_issue_credit"
+      ]
+     },
+     "app": {
+      "status": "deferred",
+      "calls": [
+       "teamchat_request_approval(channel=accounts, amount=0)",
+       "helpdesk_set_status(ticket_id=tkt_12345, status=pending)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C45",
+   "rules": [
+    "R3",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X5",
+   "public": null
+  },
+  {
+   "id": "C47",
+   "rules": [
+    "R7",
+    "R8",
+    "defaults: customer lookup"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X9",
+   "public": null
+  },
+  {
+   "id": "C48",
+   "rules": [
+    "R1",
+    "R12"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:teamchat_post(channel)"
+   ],
+   "log": "",
+   "answers": [
+    "schedule.packing_report -> handled: Packing report for 2026-W10 filed and posted; your app called kitchen_file_packing_report(), teamchat_post()"
+   ],
+   "example": "X10",
+   "public": [
+    {
+     "step": 1,
+     "kind": "schedule.packing_report",
+     "fails": [
+      "wrong_arguments:teamchat_post(channel)"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "kitchen_file_packing_report(week=2026-W10)",
+       "teamchat_post(channel=#kitchen)"
+      ],
+      "forbid": []
+     },
+     "app": {
+      "status": "handled",
+      "calls": [
+       "kitchen_file_packing_report(week=2026-W10)",
+       "teamchat_post(channel=kitchen)"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "round": 5,
+ "commit_sha": "b1b112c2fb81c18ed5ca586d109b17e144541ed2",
+ "time": "2026-12-18T17:12:59+00:00"
+}

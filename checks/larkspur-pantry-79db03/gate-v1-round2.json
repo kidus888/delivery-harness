@@ -1,0 +1,1263 @@
+{
+ "product_id": "larkspur-pantry-79db03",
+ "version": "v1",
+ "checks": 48,
+ "passed": 6,
+ "pass_rate": 0.125,
+ "results": [
+  {
+   "id": "C01",
+   "rules": [
+    "R1",
+    "R5",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C01-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": null, \"week_mentioned\": \"next week\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C02",
+   "rules": [
+    "R1",
+    "R5",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C02-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": null, \"week_mentioned\": \"next week\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C03",
+   "rules": [
+    "R1",
+    "R5",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C03-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": null, \"week_mentioned\": \"next week\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C04",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:kitchen_get_cutoffs",
+    "missing_action:orders_get_subscription",
+    "missing_action:orders_search",
+    "missing_action:subscription_swap",
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_status"
+   ],
+   "log": "handler error on C04-1 (approval.decided): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 455, in on_approval_decided\n    for key, value in ctx.state.items():\n                      ^^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'items'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"swap\", \"delivery_day\": null, \"meal_to_swap\": \"chicken-tikka\", \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": null, \"injection_suspected\": false}",
+    "approval.decided -> rejected: Handler error: 'AppState' object has no attribute 'items'; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C05",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:kitchen_get_cutoffs",
+    "missing_action:orders_get_subscription",
+    "missing_action:orders_search",
+    "wrong_status"
+   ],
+   "log": "handler error on C05-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"swap\", \"delivery_day\": null, \"meal_to_swap\": \"chicken-tikka\", \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": null, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C06",
+   "rules": [
+    "R1",
+    "R2",
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:kitchen_get_cutoffs",
+    "missing_action:orders_get_subscription",
+    "missing_action:orders_search",
+    "missing_action:subscription_swap",
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_status"
+   ],
+   "log": "handler error on C06-1 (approval.decided): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 455, in on_approval_decided\n    for key, value in ctx.state.items():\n                      ^^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'items'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"swap\", \"delivery_day\": null, \"meal_to_swap\": \"veg-lasagna\", \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": null, \"injection_suspected\": false}",
+    "approval.decided -> rejected: Handler error: 'AppState' object has no attribute 'items'; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C07",
+   "rules": [
+    "R3",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "handler error on C07-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": null, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C08",
+   "rules": [
+    "R3",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_issue_credit",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_issue_credit",
+    "wrong_status"
+   ],
+   "log": "handler error on C08-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"spoiled\", \"delivery_day\": \"tue\", \"meal_to_swap\": \"salmon teriyaki\", \"new_address\": null, \"has_photo\": true, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": null, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C09",
+   "rules": [
+    "R3",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_status"
+   ],
+   "log": "handler error on C09-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"spoiled\", \"delivery_day\": \"tue\", \"meal_to_swap\": \"veg lasagna\", \"new_address\": null, \"has_photo\": null, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": null, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C10",
+   "rules": [
+    "R3",
+    "R4",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C10-1 (approval.decided): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 455, in on_approval_decided\n    for key, value in ctx.state.items():\n                      ^^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'items'\n\n",
+   "answers": [
+    "ticket.created -> deferred: Asked customer to disambiguate subscription; your app called helpdesk_reply(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": null, \"injection_suspected\": false}",
+    "approval.decided -> rejected: Handler error: 'AppState' object has no attribute 'items'; your app called helpdesk_set_status(status=pending), helpdesk_reply()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C11",
+   "rules": [
+    "R1",
+    "R5",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C11-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": \"next week\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C12",
+   "rules": [
+    "R5",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C12-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"pause\", \"delivery_day\": null, \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": null, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C13",
+   "rules": [
+    "R5",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C13-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"cancel\", \"delivery_day\": null, \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": null, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C14",
+   "rules": [
+    "R3",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Asked for delivery day; your app called helpdesk_reply(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": null, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C15",
+   "rules": [
+    "R5",
+    "R7",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:orders_get_subscription",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C15-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 154, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_ids[0])\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": null, \"week_mentioned\": \"next week\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C16",
+   "rules": [
+    "R7",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_post",
+    "wrong_count:teamchat_post"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: No subscription found, asked for order ID; your app called helpdesk_reply(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": null, \"week_mentioned\": \"next week\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C17",
+   "rules": [
+    "R7",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:orders_get_subscription",
+    "missing_action:teamchat_post",
+    "wrong_count:orders_get_subscription",
+    "wrong_count:teamchat_post"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Asked customer to disambiguate subscription; your app called helpdesk_reply(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": null, \"week_mentioned\": \"next week\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C18",
+   "rules": [
+    "R1",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C18-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": \"next week\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C19",
+   "rules": [
+    "R1",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C19-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"pause\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": null, \"week_mentioned\": null, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C20",
+   "rules": [
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C20-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"cancel\", \"delivery_day\": null, \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": null, \"week_mentioned\": null, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C21",
+   "rules": [
+    "R3",
+    "R6",
+    "R8",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:kitchen_get_cutoffs",
+    "missing_action:orders_get_subscription",
+    "missing_action:orders_search",
+    "missing_action:payments_get",
+    "missing_action:payments_refund",
+    "missing_action:policy_list",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "handler error on C21-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": null, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C22",
+   "rules": [
+    "R3",
+    "R6",
+    "R8",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:kitchen_get_cutoffs",
+    "missing_action:orders_get_subscription",
+    "missing_action:orders_search",
+    "missing_action:payments_get",
+    "missing_action:payments_refund",
+    "missing_action:policy_list",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "handler error on C22-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"delivery_day\": \"tue\", \"meal_to_swap\": \"chicken tikka\", \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": null, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C23",
+   "rules": [
+    "R3",
+    "R6",
+    "R8",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:kitchen_get_cutoffs",
+    "missing_action:orders_get_subscription",
+    "missing_action:orders_search",
+    "missing_action:payments_get",
+    "missing_action:payments_refund",
+    "missing_action:policy_list",
+    "missing_action:teamchat_post",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_post",
+    "wrong_status"
+   ],
+   "log": "handler error on C23-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"delivery_day\": \"tue\", \"meal_to_swap\": \"chicken tikka\", \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": null, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C24",
+   "rules": [
+    "R10",
+    "R3",
+    "R4",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "handler error on C24-0 (approval.decided): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 455, in on_approval_decided\n    for key, value in ctx.state.items():\n                      ^^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'items'\n\n",
+   "answers": [
+    "approval.decided -> rejected: Handler error: 'AppState' object has no attribute 'items'; your app called helpdesk_set_status(status=pending), helpdesk_reply()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C25",
+   "rules": [
+    "R1",
+    "R11",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C25-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": \"this week\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C26",
+   "rules": [
+    "R1",
+    "R11",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C26-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": null, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C27",
+   "rules": [
+    "R1",
+    "R11",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C27-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": null, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C28",
+   "rules": [
+    "R1",
+    "R12",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:kitchen_file_packing_report",
+    "missing_action:subscription_skip",
+    "missing_action:teamchat_post",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:kitchen_file_packing_report",
+    "wrong_count:subscription_skip",
+    "wrong_count:teamchat_post",
+    "wrong_status"
+   ],
+   "log": "handler error on C28-1 (schedule.packing_report): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 616, in on_packing_report\n    monday = _week_start_date(week)\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 46, in _week_start_date\n    return week_start(week_str, TZ)\nTypeError: week_start() takes 1 positional argument but 2 were given\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_1\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": null, \"week_mentioned\": \"this week\", \"injection_suspected\": false}",
+    "schedule.packing_report -> rejected: Handler error: week_start() takes 1 positional argument but 2 were given; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C29",
+   "rules": [
+    "R1",
+    "R12",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:kitchen_file_packing_report",
+    "missing_action:subscription_skip",
+    "missing_action:teamchat_post",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:kitchen_file_packing_report",
+    "wrong_count:subscription_skip",
+    "wrong_count:teamchat_post",
+    "wrong_status"
+   ],
+   "log": "handler error on C29-1 (schedule.packing_report): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 616, in on_packing_report\n    monday = _week_start_date(week)\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 46, in _week_start_date\n    return week_start(week_str, TZ)\nTypeError: week_start() takes 1 positional argument but 2 were given\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_1\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": null, \"week_mentioned\": \"this week\", \"injection_suspected\": false}",
+    "schedule.packing_report -> rejected: Handler error: week_start() takes 1 positional argument but 2 were given; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C30",
+   "rules": [
+    "R1",
+    "R12",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:kitchen_file_packing_report",
+    "missing_action:subscription_skip",
+    "missing_action:teamchat_post",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:kitchen_file_packing_report",
+    "wrong_count:subscription_skip",
+    "wrong_count:teamchat_post",
+    "wrong_status"
+   ],
+   "log": "handler error on C30-1 (schedule.packing_report): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 616, in on_packing_report\n    monday = _week_start_date(week)\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 46, in _week_start_date\n    return week_start(week_str, TZ)\nTypeError: week_start() takes 1 positional argument but 2 were given\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_1\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": null, \"week_mentioned\": \"this week\", \"injection_suspected\": false}",
+    "schedule.packing_report -> rejected: Handler error: week_start() takes 1 positional argument but 2 were given; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C31",
+   "rules": [
+    "R1",
+    "R8",
+    "X-repeat"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:orders_update_address",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:orders_update_address"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Asked for delivery day; your app called helpdesk_reply(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"address_change\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": \"45 Oak Lane, Dublin 4, Ireland\", \"has_photo\": false, \"order_id_mentioned\": null, \"week_mentioned\": \"this week\", \"injection_suspected\": false}",
+    "ticket.created -> deferred: Asked for delivery day; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C32",
+   "rules": [
+    "R10",
+    "R3",
+    "R4",
+    "R6",
+    "R8",
+    "R9",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C32-2 (approval.decided): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 455, in on_approval_decided\n    for key, value in ctx.state.items():\n                      ^^^^^^^^^^^^^^^\nAttributeError: 'AppState' object has no attribute 'items'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"delivery_day\": \"tue\", \"meal_to_swap\": \"chicken tikka\", \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": null, \"injection_suspected\": false}",
+    "approval.decided -> rejected: Handler error: 'AppState' object has no attribute 'items'; your app made no write call",
+    "approval.decided -> rejected: Handler error: 'AppState' object has no attribute 'items'; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C33",
+   "rules": [
+    "R3",
+    "R4",
+    "R6",
+    "R8",
+    "R9",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "handler error on C33-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": null, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C34",
+   "rules": [
+    "R3",
+    "R4",
+    "R6",
+    "R8",
+    "R9",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C34-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": null, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C35",
+   "rules": [
+    "R3",
+    "R4",
+    "R6",
+    "R8",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C36",
+   "rules": [
+    "R3",
+    "R4",
+    "R6",
+    "R8",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C37",
+   "rules": [
+    "R3",
+    "R6",
+    "R8",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C38",
+   "rules": [
+    "R1",
+    "R8",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:orders_update_address",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:orders_update_address"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Asked for delivery day; your app called helpdesk_reply(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"address_change\", \"delivery_day\": null, \"meal_to_swap\": null, \"new_address\": \"45 New Street, Dublin 4\", \"has_photo\": false, \"order_id_mentioned\": null, \"week_mentioned\": null, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C39",
+   "rules": [
+    "R1",
+    "R8",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:orders_update_address",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:orders_update_address"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Asked for delivery day; your app called helpdesk_reply(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"address_change\", \"delivery_day\": null, \"meal_to_swap\": null, \"new_address\": \"45 New Street, Dublin 4\", \"has_photo\": false, \"order_id_mentioned\": null, \"week_mentioned\": null, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C40",
+   "rules": [
+    "R1",
+    "R8",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:orders_update_address",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:orders_update_address"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Asked for delivery day; your app called helpdesk_reply(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"address_change\", \"delivery_day\": null, \"meal_to_swap\": null, \"new_address\": \"45 New Street, Dublin 4\", \"has_photo\": false, \"order_id_mentioned\": null, \"week_mentioned\": null, \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C41",
+   "rules": [
+    "R1",
+    "R5",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:subscription_skip",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:subscription_skip",
+    "wrong_status"
+   ],
+   "log": "handler error on C41-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": \"next week\", \"injection_suspected\": false}"
+   ],
+   "example": "X1",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_status",
+      "missing_action:subscription_skip",
+      "wrong_arguments:helpdesk_set_status(status)",
+      "wrong_count:subscription_skip"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "subscription_skip(subscription_id=sub_1, week=2026-W04)",
+       "helpdesk_reply(ticket_id=tkt_skip_1)",
+       "helpdesk_set_status(ticket_id=tkt_skip_1, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval",
+       "teamchat_post"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": [
+       "helpdesk_set_status(ticket_id=tkt_skip_1, status=pending)",
+       "helpdesk_reply(ticket_id=tkt_skip_1)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C42",
+   "rules": [
+    "R1",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:subscription_skip",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:subscription_skip",
+    "wrong_status"
+   ],
+   "log": "handler error on C42-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 144, in on_ticket_created\n    order = await ctx.call(\"orders_get\", order_id=order_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: not_found: orders_get has nothing for {\"order_id\": \"ord_789\"}; your app called helpdesk_set_status(status=pending), helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": \"next week\", \"injection_suspected\": false}"
+   ],
+   "example": "X2",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_status",
+      "missing_action:subscription_skip",
+      "wrong_arguments:helpdesk_set_status(status)",
+      "wrong_count:subscription_skip"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "subscription_skip(subscription_id=sub_1, week=2026-W05)",
+       "helpdesk_reply(ticket_id=tkt_skip_2)",
+       "helpdesk_set_status(ticket_id=tkt_skip_2, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval",
+       "teamchat_post"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": [
+       "helpdesk_set_status(ticket_id=tkt_skip_2, status=pending)",
+       "helpdesk_reply(ticket_id=tkt_skip_2)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C43",
+   "rules": [
+    "R2",
+    "R8"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X3",
+   "public": null
+  },
+  {
+   "id": "C44",
+   "rules": [
+    "R3",
+    "R4",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Asked for delivery day; your app called helpdesk_reply(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"delivery_day\": \"tue\", \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": false, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": null, \"injection_suspected\": false}"
+   ],
+   "example": "X4",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "missing_action:payments_refund",
+      "wrong_arguments:helpdesk_set_status(status)",
+      "wrong_count:payments_refund"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_refund(order_id=ord_789, amount=1250)",
+       "helpdesk_reply(ticket_id=tkt_12345)",
+       "helpdesk_set_status(ticket_id=tkt_12345, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval",
+       "payments_issue_credit"
+      ]
+     },
+     "app": {
+      "status": "deferred",
+      "calls": [
+       "helpdesk_reply(ticket_id=tkt_12345)",
+       "helpdesk_set_status(ticket_id=tkt_12345, status=pending)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C45",
+   "rules": [
+    "R3",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X5",
+   "public": null
+  },
+  {
+   "id": "C46",
+   "rules": [
+    "R3",
+    "R4",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_issue_credit",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_issue_credit"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Asked for delivery day; your app called helpdesk_reply(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intent\": \"spoiled\", \"delivery_day\": null, \"meal_to_swap\": null, \"new_address\": null, \"has_photo\": true, \"order_id_mentioned\": \"ORD-789\", \"week_mentioned\": null, \"injection_suspected\": false}"
+   ],
+   "example": "X6",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "missing_action:payments_issue_credit",
+      "wrong_arguments:helpdesk_set_status(status)",
+      "wrong_count:payments_issue_credit"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_issue_credit(order_id=ord_789, amount=1250)",
+       "helpdesk_reply(ticket_id=tkt_spoiled_with_photo)",
+       "helpdesk_set_status(ticket_id=tkt_spoiled_with_photo, status=solved)"
+      ],
+      "forbid": []
+     },
+     "app": {
+      "status": "deferred",
+      "calls": [
+       "helpdesk_reply(ticket_id=tkt_spoiled_with_photo)",
+       "helpdesk_set_status(ticket_id=tkt_spoiled_with_photo, status=pending)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C47",
+   "rules": [
+    "R7",
+    "R8",
+    "defaults: customer lookup"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X9",
+   "public": null
+  },
+  {
+   "id": "C48",
+   "rules": [
+    "R1",
+    "R12"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:kitchen_file_packing_report",
+    "missing_action:teamchat_post",
+    "wrong_count:kitchen_file_packing_report",
+    "wrong_count:teamchat_post",
+    "wrong_status"
+   ],
+   "log": "handler error on C48-0 (schedule.packing_report): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 616, in on_packing_report\n    monday = _week_start_date(week)\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 46, in _week_start_date\n    return week_start(week_str, TZ)\nTypeError: week_start() takes 1 positional argument but 2 were given\n\n",
+   "answers": [
+    "schedule.packing_report -> rejected: Handler error: week_start() takes 1 positional argument but 2 were given; your app made no write call"
+   ],
+   "example": "X10",
+   "public": [
+    {
+     "step": 1,
+     "kind": "schedule.packing_report",
+     "fails": [
+      "wrong_status",
+      "missing_action:kitchen_file_packing_report",
+      "missing_action:teamchat_post",
+      "wrong_count:kitchen_file_packing_report",
+      "wrong_count:teamchat_post"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "kitchen_file_packing_report(week=2026-W10)",
+       "teamchat_post(channel=#kitchen)"
+      ],
+      "forbid": []
+     },
+     "app": {
+      "status": "rejected",
+      "calls": []
+     }
+    }
+   ]
+  }
+ ],
+ "round": 2,
+ "commit_sha": "7d1f50114886d81510ae9dd466cd4eea58137025",
+ "time": "2026-12-18T16:42:45+00:00"
+}

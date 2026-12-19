@@ -697,3 +697,12 @@ def test_a_backup_whose_key_is_not_set_is_skipped(monkeypatch):
     assert [b["id"] for b in m.backups("fix")] == ["spare"]
     monkeypatch.setenv("UNSET_KEY", "k2")
     assert [b["id"] for b in m.backups("fix")] == ["big:nitro", "spare"]     # its own id, so not taken for the builder's model
+
+
+def test_a_network_error_wrapped_in_an_exception_group_is_retried():
+    import httpx2
+    from harness.orders import transient
+    # Run 3 of the Final (2026-12-18): Sim Hours' first answer timed out, the MCP client raised the ReadTimeout inside
+    # an ExceptionGroup, and the order was marked failed instead of trying again.
+    assert transient(ExceptionGroup("unhandled errors in a TaskGroup", [httpx2.ReadTimeout("read timed out")]))
+    assert not transient(ExceptionGroup("unhandled errors in a TaskGroup", [ValueError("gate refused v1")]))

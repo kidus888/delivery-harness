@@ -59,6 +59,8 @@ def transient(e: BaseException) -> bool:
     """A failure that waiting can cure: the network or a model service down, not a decision (budget, kill switch,
     a refused request, the gate)."""
     from .llm import BudgetExceeded, Killed, Refused
+    if isinstance(e, BaseExceptionGroup):     # the MCP client wraps a network error in a task group's exception group
+        return all(transient(x) for x in e.exceptions)
     if isinstance(e, (BudgetExceeded, Killed, Refused)):
         return False
     text = f"{type(e).__name__}: {e}".lower()

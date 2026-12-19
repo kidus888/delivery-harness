@@ -1,0 +1,52 @@
+[
+ {
+  "rule": "R4",
+  "check": null,
+  "reason": "malformed: needs steps, each with deliver.kind and an expect block"
+ },
+ {
+  "rule": "R4",
+  "check": null,
+  "reason": "malformed: needs steps, each with deliver.kind and an expect block"
+ },
+ {
+  "rule": "X-repeat",
+  "check": null,
+  "reason": "malformed: needs steps, each with deliver.kind and an expect block"
+ },
+ {
+  "rule": "X-repeat",
+  "check": null,
+  "reason": "malformed: needs steps, each with deliver.kind and an expect block"
+ },
+ {
+  "rule": "X-repeat",
+  "check": null,
+  "reason": "malformed: needs steps, each with deliver.kind and an expect block"
+ },
+ {
+  "rule": "X-repeat",
+  "check": null,
+  "reason": "malformed: needs steps, each with deliver.kind and an expect block"
+ },
+ {
+  "rule": "X-repeat",
+  "check": null,
+  "reason": "malformed: needs steps, each with deliver.kind and an expect block"
+ },
+ {
+  "example": "X7",
+  "check": null,
+  "reason": "malformed: needs steps, each with deliver.kind and an expect block"
+ },
+ {
+  "example": "X5",
+  "check": null,
+  "reason": "malformed: needs steps, each with deliver.kind and an expect block"
+ },
+ {
+  "example": "X6",
+  "check": null,
+  "reason": "malformed: needs steps, each with deliver.kind and an expect block"
+ }
+]

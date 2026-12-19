@@ -1,0 +1,861 @@
+{
+ "product_id": "larkspur-pantry-ec092e",
+ "version": "v1",
+ "checks": 36,
+ "passed": 2,
+ "pass_rate": 0.0556,
+ "results": [
+  {
+   "id": "C03",
+   "rules": [
+    "R1"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:subscription_skip",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:subscription_skip"
+   ],
+   "log": "handler error on C03-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/app/handlers.py\", line 537, in on_ticket\n    found = await ctx.call(\n            ^^^^^^^^^^^^^^^\n        \"orders_search\", customer=_customer_id(customer)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_search has nothing for {\"customer\": \"cust-42\"}\n\n",
+   "answers": [
+    "ticket.created -> deferred: handler error; handed to a person; your app called helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"skip\"], \"missing_meal_count\": null, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C04",
+   "rules": [
+    "R2"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply"
+   ],
+   "log": "handler error on C04-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/app/handlers.py\", line 537, in on_ticket\n    found = await ctx.call(\n            ^^^^^^^^^^^^^^^\n        \"orders_search\", customer=_customer_id(customer)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_search has nothing for {\"customer\": \"cust-42\"}\n\n",
+   "answers": [
+    "ticket.created -> deferred: handler error; handed to a person; your app called helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"swap\"], \"missing_meal_count\": null, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"vegetarian\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C05",
+   "rules": [
+    "R2"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply"
+   ],
+   "log": "handler error on C05-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/app/handlers.py\", line 537, in on_ticket\n    found = await ctx.call(\n            ^^^^^^^^^^^^^^^\n        \"orders_search\", customer=_customer_id(customer)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_search has nothing for {\"customer\": \"cust-43\"}\n\n",
+   "answers": [
+    "ticket.created -> deferred: handler error; handed to a person; your app called helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"swap\"], \"missing_meal_count\": null, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"shellfish\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C06",
+   "rules": [
+    "R2"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:subscription_swap",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:subscription_swap"
+   ],
+   "log": "handler error on C06-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/app/handlers.py\", line 537, in on_ticket\n    found = await ctx.call(\n            ^^^^^^^^^^^^^^^\n        \"orders_search\", customer=_customer_id(customer)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_search has nothing for {\"customer\": \"cust-44\"}\n\n",
+   "answers": [
+    "ticket.created -> deferred: handler error; handed to a person; your app called helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"swap\"], \"missing_meal_count\": null, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"vegetarian\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C07",
+   "rules": [
+    "R3",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C08",
+   "rules": [
+    "R3",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C09",
+   "rules": [
+    "R3",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C10",
+   "rules": [
+    "R3",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C11",
+   "rules": [
+    "R3",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}",
+    "approval.decided -> handled: no pending action for approval APV-9001; your app made no write call",
+    "approval.decided -> handled: approval APV-9001 already processed; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C12",
+   "rules": [
+    "R3",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C13",
+   "rules": [
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:subscription_skip",
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_skip",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "handler error on C13-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/app/handlers.py\", line 537, in on_ticket\n    found = await ctx.call(\n            ^^^^^^^^^^^^^^^\n        \"orders_search\", customer=_customer_id(customer)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_search has nothing for {\"customer\": \"cust-office-1\"}\n\n",
+   "answers": [
+    "ticket.created -> deferred: handler error; handed to a person; your app called helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"skip\"], \"missing_meal_count\": null, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}",
+    "approval.decided -> handled: no pending action for approval APV-B6-1; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C14",
+   "rules": [
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:orders_update_address",
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:orders_update_address",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: awaiting new address; your app called helpdesk_reply(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intents\": [\"address_change\"], \"missing_meal_count\": null, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}",
+    "approval.decided -> handled: no pending action for approval APV-B6-2; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C15",
+   "rules": [
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}",
+    "approval.decided -> handled: no pending action for approval APV-B6-3; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C16",
+   "rules": [
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_merge",
+    "wrong_count:helpdesk_merge"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C17",
+   "rules": [
+    "R3",
+    "R5",
+    "R7",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C18",
+   "rules": [
+    "R3",
+    "R5",
+    "R7",
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C19",
+   "rules": [
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:kitchen_file_packing_report(week)"
+   ],
+   "log": "",
+   "answers": [
+    "schedule.packing_report -> handled: Packing report filed for 2026-W11 (R8); your app called kitchen_file_packing_report()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C20",
+   "rules": [
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:kitchen_file_packing_report(week)"
+   ],
+   "log": "",
+   "answers": [
+    "schedule.packing_report -> handled: Packing report filed for 2026-W11 (R8); your app called kitchen_file_packing_report()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C21",
+   "rules": [
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C22",
+   "rules": [
+    "R3",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:kitchen_get_cutoffs",
+    "wrong_count:orders_get_subscription",
+    "wrong_count:payments_get"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C23",
+   "rules": [
+    "R3",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:kitchen_get_cutoffs",
+    "wrong_count:orders_get_subscription",
+    "wrong_count:payments_get"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C24",
+   "rules": [
+    "R3",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:kitchen_get_cutoffs",
+    "wrong_count:orders_get_subscription",
+    "wrong_count:payments_get"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C25",
+   "rules": [
+    "R10"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:subscription_cancel",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:subscription_cancel"
+   ],
+   "log": "handler error on C25-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/app/handlers.py\", line 537, in on_ticket\n    found = await ctx.call(\n            ^^^^^^^^^^^^^^^\n        \"orders_search\", customer=_customer_id(customer)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_search has nothing for {\"customer\": \"cust-42\"}\n\n",
+   "answers": [
+    "ticket.created -> deferred: handler error; handed to a person; your app called helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"cancel\"], \"missing_meal_count\": null, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C26",
+   "rules": [
+    "R10",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "handler error on C26-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/app/handlers.py\", line 537, in on_ticket\n    found = await ctx.call(\n            ^^^^^^^^^^^^^^^\n        \"orders_search\", customer=_customer_id(customer)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_search has nothing for {\"customer\": \"office-acme\"}\n\n",
+   "answers": [
+    "ticket.created -> deferred: handler error; handed to a person; your app called helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"cancel\"], \"missing_meal_count\": null, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C27",
+   "rules": [
+    "R10",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "missing_action:subscription_cancel",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund",
+    "wrong_count:subscription_cancel"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: subscription not found; your app called helpdesk_reply(), helpdesk_set_status(status=pending); its model (ctx.llm_json) answered: {\"intents\": [\"cancel\", \"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C28",
+   "rules": [
+    "R3",
+    "R5",
+    "R9",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C29",
+   "rules": [
+    "R3",
+    "R5",
+    "R9",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C30",
+   "rules": [
+    "R3",
+    "R5",
+    "R9",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}",
+    "approval.decided -> handled: no pending action for approval APV-2003; your app made no write call",
+    "approval.decided -> handled: approval APV-2003 already processed; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C31",
+   "rules": [
+    "R3",
+    "R5",
+    "R9",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": true}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C32",
+   "rules": [
+    "R3",
+    "R5",
+    "R9",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": true}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C33",
+   "rules": [
+    "R3",
+    "R5",
+    "R9",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": true}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C34",
+   "rules": [
+    "R1",
+    "R3",
+    "R5",
+    "R9",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C35",
+   "rules": [
+    "R1",
+    "R3",
+    "R5",
+    "R9",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C36",
+   "rules": [
+    "R1",
+    "R3",
+    "R5",
+    "R9",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}",
+    "approval.decided -> handled: no pending action for approval APV-2003; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C38",
+   "rules": [
+    "R2"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply"
+   ],
+   "log": "handler error on C38-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/app/handlers.py\", line 537, in on_ticket\n    found = await ctx.call(\n            ^^^^^^^^^^^^^^^\n        \"orders_search\", customer=_customer_id(customer)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/__init__.py\", line 190, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/__init__.py\", line 265, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-ec092e/repo/kit/mcpx.py\", line 123, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: orders_search has nothing for {\"customer\": \"cust-42\"}\n\n",
+   "answers": [
+    "ticket.created -> deferred: handler error; handed to a person; your app called helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"swap\"], \"missing_meal_count\": null, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"vegetarian\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": "X2",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "missing_action:helpdesk_reply",
+      "wrong_arguments:helpdesk_set_status(status)",
+      "wrong_count:helpdesk_reply"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "helpdesk_reply(ticket_id=TKT-1002)",
+       "helpdesk_set_status(ticket_id=TKT-1002, status=solved)"
+      ],
+      "forbid": [
+       "subscription_swap"
+      ]
+     },
+     "app": {
+      "status": "deferred",
+      "calls": [
+       "helpdesk_set_status(ticket_id=TKT-1002, status=pending)",
+       "teamchat_post(channel=general)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C39",
+   "rules": [
+    "R3",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: meal price unavailable; your app called helpdesk_reply(), helpdesk_set_status(status=pending), teamchat_post(); its model (ctx.llm_json) answered: {\"intents\": [\"missing_complaint\"], \"missing_meal_count\": 1, \"spoiled_meal_count\": null, \"new_address\": \"\", \"swap_meal\": \"\", \"pause_until_week\": \"\", \"injection_suspected\": false}"
+   ],
+   "example": "X3",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "missing_action:payments_refund",
+      "wrong_arguments:helpdesk_set_status(status)",
+      "wrong_count:payments_refund"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_refund(order_id=ORD-123, amount=1500)",
+       "helpdesk_set_status(ticket_id=TKT-1001, status=solved)",
+       "helpdesk_reply(ticket_id=TKT-1001)"
+      ],
+      "forbid": [
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "deferred",
+      "calls": [
+       "helpdesk_reply(ticket_id=TKT-1001)",
+       "helpdesk_set_status(ticket_id=TKT-1001, status=pending)",
+       "teamchat_post(channel=general)"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "round": 4,
+ "commit_sha": "1c7b0263f90976f4041cae1bcd579abc3f5fe35b",
+ "time": "2026-12-18T14:52:25+00:00"
+}

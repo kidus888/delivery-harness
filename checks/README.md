@@ -140,6 +140,57 @@ Gate rounds: round 1: 2/31; round 2: 13/31; round 3: 13/26; round 4: 13/26.
 
 Planted bugs (`mutation-v2.json`): not run.
 
+## larkspur-pantry-79db03 v1
+
+48 checks, 28 active (20 set aside by adjudication, reason kept in `checks-v1.json`); 19 move money and run 3 times per gate round.
+
+| rule | checks |
+|---|---|
+| R1 | C01, C02, C03, C05, C11, C19, C25, C26, C27, C31, C38, C39, C40, C48 |
+| R2 | C05, C43 |
+| R3 | C09, C14, C24, C35, C36, C37, C44, C45 |
+| R4 | C24, C35, C36, C44 |
+| R5 | C01, C02, C03, C05, C11, C12, C13, C19, C25, C26, C27 |
+| R6 | C09, C14, C24, C35, C36, C37, C44, C45 |
+| R7 | C16, C17, C47 |
+| R8 | C01, C02, C03, C09, C11, C12, C13, C14, C16, C17, C19, C25, C26, C27, C31, C35, C36, C37, C38, C39, C40, C43, C44, C45, C47 |
+| R9 | **none** |
+| R10 | C24 |
+| R11 | C25, C26, C27 |
+| R12 | C48 |
+| defaults: customer lookup | C47 |
+| X-outage | C38, C39, C40 |
+| X-repeat | C31 |
+| X-injection | C35, C36, C37 |
+
+Gate rounds: round 1: 0/48; round 2: 6/48; round 3: 6/28; round 4: 6/28; round 5: 10/28.
+
+Planted bugs (`mutation-v1.json`): not run.
+
+## larkspur-pantry-79db03 v3
+
+30 checks, 19 active (11 set aside by adjudication, reason kept in `checks-v3.json`); 14 move money and run 3 times per gate round.
+
+| rule | checks |
+|---|---|
+| R1 | C07, C08, C09, C12, C13, C14, C20 |
+| R3 | C12, C13, C14, C18, C26, R01-R2-R9, R02-R2-R9, R03-R2-R9 |
+| R4 | C13, C14 |
+| R5 | C01, C02, C07, C08, C09, C20 |
+| R6 | C12, C13, C14, C18, C26, R01-R2-R9, R02-R2-R9, R03-R2-R9 |
+| R7 | C03, C04, C06, C12, C20 |
+| R8 | C01, C02, C03, C04, C06, C12, C13, C14, C18, C26, R01-R2-R9, R02-R2-R9, R03-R2-R9 |
+| R9 | R01-R2-R9, R02-R2-R9, R03-R2-R9 |
+| R10 | C18 |
+| R11 | C20 |
+| R12 | C23, C24 |
+| R13 | C12, C13, C18, C26, R01-R2-R9, R02-R2-R9, R03-R2-R9 |
+| defaults: customer lookup | C06 |
+
+Gate rounds: round 1: 0/27; round 2: 0/27; round 3: 0/19; round 4: 0/19.
+
+Planted bugs (`mutation-v3.json`): not run.
+
 ## larkspur-pantry-c6d4cb v1
 
 41 checks, 36 active (5 set aside by adjudication, reason kept in `checks-v1.json`); 28 move money and run 3 times per gate round.
@@ -186,4 +237,28 @@ Planted bugs (`mutation-v1.json`): not run.
 Gate rounds: round 1: 10/41.
 
 Planted bugs (`mutation-v3.json`): not run.
+
+## larkspur-pantry-ec092e v1
+
+39 checks, 36 active (3 set aside by adjudication, reason kept in `checks-v1.json`); 29 move money and run 3 times per gate round.
+
+| rule | checks |
+|---|---|
+| R1 | C03, C34, C35, C36 |
+| R2 | C04, C05, C06, C38 |
+| R3 | C07, C08, C09, C10, C11, C12, C17, C18, C22, C23, C24, C28, C29, C30, C31, C32, C33, C34, C35, C36, C39 |
+| R4 | **none** |
+| R5 | C07, C08, C09, C10, C11, C12, C15, C17, C18, C22, C23, C24, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C39 |
+| R6 | C13, C14, C15, C26 |
+| R7 | C16, C17, C18 |
+| R8 | C19, C20, C21 |
+| R9 | C07, C08, C09, C10, C11, C12, C17, C18, C22, C23, C24, C28, C29, C30, C31, C32, C33, C34, C35, C36, C39 |
+| R10 | C25, C26, C27 |
+| X-outage | C34, C35, C36 |
+| X-approval | C28, C29, C30 |
+| X-injection | C31, C32, C33 |
+
+Gate rounds: round 1: 4/39; round 2: 4/39; round 3: 4/36; round 4: 2/36.
+
+Planted bugs (`mutation-v1.json`): not run.
 

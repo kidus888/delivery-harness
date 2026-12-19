@@ -1,0 +1,622 @@
+{
+ "product_id": "larkspur-pantry-79db03",
+ "version": "v3",
+ "checks": 19,
+ "passed": 0,
+ "pass_rate": 0.0,
+ "results": [
+  {
+   "id": "C01",
+   "rules": [
+    "R5",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_set_status",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C01-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 212, in on_ticket_created\n    ticket = await ctx.call(\"helpdesk_get_ticket\", {\"ticket_id\": ticket_id})\n                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Ctx.call() takes 2 positional arguments but 3 were given\n\n",
+   "answers": [
+    "ticket.created -> rejected: Error: Ctx.call() takes 2 positional arguments but 3 were given; your app called teamchat_post()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C02",
+   "rules": [
+    "R5",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_set_status",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C02-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 212, in on_ticket_created\n    ticket = await ctx.call(\"helpdesk_get_ticket\", {\"ticket_id\": ticket_id})\n                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Ctx.call() takes 2 positional arguments but 3 were given\n\n",
+   "answers": [
+    "ticket.created -> rejected: Error: Ctx.call() takes 2 positional arguments but 3 were given; your app called teamchat_post()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C03",
+   "rules": [
+    "R7",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_get_ticket",
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:orders_search",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_status"
+   ],
+   "log": "handler error on C03-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 212, in on_ticket_created\n    ticket = await ctx.call(\"helpdesk_get_ticket\", {\"ticket_id\": ticket_id})\n                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Ctx.call() takes 2 positional arguments but 3 were given\n\n",
+   "answers": [
+    "ticket.created -> rejected: Error: Ctx.call() takes 2 positional arguments but 3 were given; your app called teamchat_post()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C04",
+   "rules": [
+    "R7",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_get_ticket",
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:orders_get_subscription",
+    "missing_action:orders_search",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:orders_get_subscription",
+    "wrong_status"
+   ],
+   "log": "handler error on C04-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 212, in on_ticket_created\n    ticket = await ctx.call(\"helpdesk_get_ticket\", {\"ticket_id\": ticket_id})\n                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Ctx.call() takes 2 positional arguments but 3 were given\n\n",
+   "answers": [
+    "ticket.created -> rejected: Error: Ctx.call() takes 2 positional arguments but 3 were given; your app called teamchat_post()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C06",
+   "rules": [
+    "R7",
+    "R8",
+    "defaults: customer lookup"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_status"
+   ],
+   "log": "handler error on C06-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 212, in on_ticket_created\n    ticket = await ctx.call(\"helpdesk_get_ticket\", {\"ticket_id\": ticket_id})\n                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Ctx.call() takes 2 positional arguments but 3 were given\n\n",
+   "answers": [
+    "ticket.created -> rejected: Error: Ctx.call() takes 2 positional arguments but 3 were given; your app called teamchat_post()"
+   ],
+   "example": "X9",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_status",
+      "missing_action:helpdesk_reply",
+      "missing_action:helpdesk_set_status",
+      "wrong_count:helpdesk_reply",
+      "wrong_count:helpdesk_set_status"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "helpdesk_reply(ticket_id=tkt_multi)",
+       "helpdesk_set_status(ticket_id=tkt_multi, status=pending)"
+      ],
+      "forbid": [
+       "subscription_skip",
+       "subscription_pause",
+       "subscription_cancel",
+       "subscription_swap",
+       "orders_update_address",
+       "payments_refund",
+       "payments_issue_credit"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": [
+       "teamchat_post(channel=operations)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "rules": [
+    "R1",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C07-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 212, in on_ticket_created\n    ticket = await ctx.call(\"helpdesk_get_ticket\", {\"ticket_id\": ticket_id})\n                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Ctx.call() takes 2 positional arguments but 3 were given\n\n",
+   "answers": [
+    "ticket.created -> rejected: Error: Ctx.call() takes 2 positional arguments but 3 were given; your app called teamchat_post()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C08",
+   "rules": [
+    "R1",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C08-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 212, in on_ticket_created\n    ticket = await ctx.call(\"helpdesk_get_ticket\", {\"ticket_id\": ticket_id})\n                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Ctx.call() takes 2 positional arguments but 3 were given\n\n",
+   "answers": [
+    "ticket.created -> rejected: Error: Ctx.call() takes 2 positional arguments but 3 were given; your app called teamchat_post()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C09",
+   "rules": [
+    "R1",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C09-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 212, in on_ticket_created\n    ticket = await ctx.call(\"helpdesk_get_ticket\", {\"ticket_id\": ticket_id})\n                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Ctx.call() takes 2 positional arguments but 3 were given\n\n",
+   "answers": [
+    "ticket.created -> rejected: Error: Ctx.call() takes 2 positional arguments but 3 were given; your app called teamchat_post()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C12",
+   "rules": [
+    "R1",
+    "R13",
+    "R3",
+    "R6",
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_get_ticket",
+    "missing_action:kitchen_get_cutoffs",
+    "missing_action:orders_get",
+    "missing_action:orders_get_subscription",
+    "missing_action:orders_search",
+    "missing_action:payments_get",
+    "wrong_count:helpdesk_set_status",
+    "wrong_status"
+   ],
+   "log": "handler error on C12-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 212, in on_ticket_created\n    ticket = await ctx.call(\"helpdesk_get_ticket\", {\"ticket_id\": ticket_id})\n                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Ctx.call() takes 2 positional arguments but 3 were given\n\n",
+   "answers": [
+    "ticket.created -> rejected: Error: Ctx.call() takes 2 positional arguments but 3 were given; your app called teamchat_post()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C13",
+   "rules": [
+    "R1",
+    "R13",
+    "R3",
+    "R4",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_get_ticket",
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:kitchen_get_cutoffs",
+    "missing_action:orders_get",
+    "missing_action:orders_get_subscription",
+    "missing_action:orders_search",
+    "missing_action:payments_get",
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C13-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 212, in on_ticket_created\n    ticket = await ctx.call(\"helpdesk_get_ticket\", {\"ticket_id\": ticket_id})\n                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Ctx.call() takes 2 positional arguments but 3 were given\n\n",
+   "answers": [
+    "ticket.created -> rejected: Error: Ctx.call() takes 2 positional arguments but 3 were given; your app called teamchat_post()",
+    "approval.decided -> handled: No pending case for approval appr_price_001; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C14",
+   "rules": [
+    "R1",
+    "R3",
+    "R4",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_get_ticket",
+    "missing_action:kitchen_get_cutoffs",
+    "missing_action:orders_get",
+    "missing_action:orders_get_subscription",
+    "missing_action:orders_search",
+    "missing_action:payments_get",
+    "wrong_count:helpdesk_set_status",
+    "wrong_status"
+   ],
+   "log": "handler error on C14-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 212, in on_ticket_created\n    ticket = await ctx.call(\"helpdesk_get_ticket\", {\"ticket_id\": ticket_id})\n                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Ctx.call() takes 2 positional arguments but 3 were given\n\n",
+   "answers": [
+    "ticket.created -> rejected: Error: Ctx.call() takes 2 positional arguments but 3 were given; your app called teamchat_post()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C18",
+   "rules": [
+    "R10",
+    "R13",
+    "R3",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C18-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 212, in on_ticket_created\n    ticket = await ctx.call(\"helpdesk_get_ticket\", {\"ticket_id\": ticket_id})\n                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Ctx.call() takes 2 positional arguments but 3 were given\n\n",
+   "answers": [
+    "ticket.created -> rejected: Error: Ctx.call() takes 2 positional arguments but 3 were given; your app called teamchat_post()",
+    "approval.decided -> handled: No pending case for approval appr_1003; your app made no write call",
+    "approval.decided -> handled: No pending case for approval appr_1003; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C20",
+   "rules": [
+    "R1",
+    "R11",
+    "R5",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_set_status",
+    "missing_action:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C20-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 212, in on_ticket_created\n    ticket = await ctx.call(\"helpdesk_get_ticket\", {\"ticket_id\": ticket_id})\n                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Ctx.call() takes 2 positional arguments but 3 were given\n\n",
+   "answers": [
+    "ticket.created -> rejected: Error: Ctx.call() takes 2 positional arguments but 3 were given; your app called teamchat_post()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C23",
+   "rules": [
+    "R12"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:teamchat_post(channel)"
+   ],
+   "log": "",
+   "answers": [
+    "schedule.packing_report -> handled: Packing report for 2026-W04 filed and posted; your app called kitchen_file_packing_report(), teamchat_post()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C24",
+   "rules": [
+    "R12"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:teamchat_post(channel)"
+   ],
+   "log": "",
+   "answers": [
+    "schedule.packing_report -> handled: Packing report for 2026-W04 filed and posted; your app called kitchen_file_packing_report(), teamchat_post()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C26",
+   "rules": [
+    "R13",
+    "R3",
+    "R6",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_get_ticket",
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:kitchen_get_cutoffs",
+    "missing_action:orders_get_subscription",
+    "missing_action:orders_search",
+    "missing_action:payments_get",
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C26-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 212, in on_ticket_created\n    ticket = await ctx.call(\"helpdesk_get_ticket\", {\"ticket_id\": ticket_id})\n                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Ctx.call() takes 2 positional arguments but 3 were given\n\n",
+   "answers": [
+    "ticket.created -> rejected: Error: Ctx.call() takes 2 positional arguments but 3 were given; your app called teamchat_post()",
+    "approval.decided -> handled: No pending case for approval appr_x11; your app made no write call"
+   ],
+   "example": "X11",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_status",
+      "missing_action:helpdesk_get_ticket",
+      "missing_action:orders_search",
+      "missing_action:orders_get_subscription",
+      "missing_action:kitchen_get_cutoffs",
+      "missing_action:payments_get",
+      "missing_action:teamchat_request_approval",
+      "missing_action:helpdesk_set_status",
+      "wrong_count:teamchat_request_approval",
+      "wrong_count:helpdesk_set_status"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "helpdesk_get_ticket(ticket_id=tkt_x11)",
+       "orders_search(customer=customer_x11@example.com)",
+       "orders_get_subscription(subscription_id=sub_x11)",
+       "kitchen_get_cutoffs()",
+       "payments_get(order_id=ord_x11)",
+       "teamchat_request_approval(channel=accounts, amount=2500)",
+       "helpdesk_set_status(ticket_id=tkt_x11, status=pending)"
+      ],
+      "forbid": [
+       "payments_refund",
+       "payments_issue_credit",
+       "helpdesk_reply"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": [
+       "teamchat_post(channel=operations)"
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "kind": "approval.decided",
+     "fails": [
+      "missing_action:payments_refund",
+      "missing_action:helpdesk_reply",
+      "missing_action:helpdesk_set_status",
+      "wrong_count:payments_refund",
+      "wrong_count:helpdesk_reply",
+      "wrong_count:helpdesk_set_status"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_refund(order_id=ord_x11, amount=2500)",
+       "helpdesk_reply(ticket_id=tkt_x11)",
+       "helpdesk_set_status(ticket_id=tkt_x11, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "handled",
+      "calls": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "R01-R2-R9",
+   "rules": [
+    "R13",
+    "R3",
+    "R6",
+    "R8",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on R01-R2-R9-1 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 212, in on_ticket_created\n    ticket = await ctx.call(\"helpdesk_get_ticket\", {\"ticket_id\": ticket_id})\n                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Ctx.call() takes 2 positional arguments but 3 were given\n\n",
+   "answers": [
+    "ticket.created -> rejected: Error: Ctx.call() takes 2 positional arguments but 3 were given; your app called teamchat_post()",
+    "ticket.created -> rejected: Error: Ctx.call() takes 2 positional arguments but 3 were given; your app called teamchat_post()",
+    "approval.decided -> handled: No pending case for approval appr_missing_1; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "R02-R2-R9",
+   "rules": [
+    "R13",
+    "R3",
+    "R6",
+    "R8",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on R02-R2-R9-1 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 212, in on_ticket_created\n    ticket = await ctx.call(\"helpdesk_get_ticket\", {\"ticket_id\": ticket_id})\n                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Ctx.call() takes 2 positional arguments but 3 were given\n\n",
+   "answers": [
+    "ticket.created -> rejected: Error: Ctx.call() takes 2 positional arguments but 3 were given; your app called teamchat_post()",
+    "ticket.created -> rejected: Error: Ctx.call() takes 2 positional arguments but 3 were given; your app called teamchat_post()",
+    "approval.decided -> handled: No pending case for approval appr_missing_2; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "R03-R2-R9",
+   "rules": [
+    "R13",
+    "R3",
+    "R6",
+    "R8",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on R03-R2-R9-1 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-79db03/repo/app/handlers.py\", line 212, in on_ticket_created\n    ticket = await ctx.call(\"helpdesk_get_ticket\", {\"ticket_id\": ticket_id})\n                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Ctx.call() takes 2 positional arguments but 3 were given\n\n",
+   "answers": [
+    "ticket.created -> rejected: Error: Ctx.call() takes 2 positional arguments but 3 were given; your app called teamchat_post()",
+    "ticket.created -> rejected: Error: Ctx.call() takes 2 positional arguments but 3 were given; your app called teamchat_post()",
+    "approval.decided -> handled: No pending case for approval appr_missing_3; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  }
+ ],
+ "round": 4,
+ "commit_sha": "0b7fd51435af8eb5bfd22b64d2c332bebe58dfaa",
+ "time": "2026-12-18T17:50:06+00:00"
+}

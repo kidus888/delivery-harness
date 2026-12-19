@@ -1,0 +1,5953 @@
+[
+ {
+  "id": "C01",
+  "rules": [
+   "R5",
+   "R8"
+  ],
+  "money": true,
+  "explain": "Boundary inside: customer requests pause on Monday 2026-01-19 10:00. Pause tool needs review per R5. App must route to human via teamchat_request_approval to #operations with amount=0. No money moves. Ticket set to pending.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_pause_02"
+     },
+     "result": {
+      "ticket_id": "tkt_pause_02",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "ord_789",
+      "channel": "email",
+      "text": "Please pause my subscription until further notice. Order ORD-789.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_789"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_1"
+     },
+     "result": {
+      "subscription_id": "sub_1",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna",
+       "salmon-teriyaki"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "customer:sarah.murphy@example.com"
+     },
+     "result": {
+      "ticket_ids": [
+       "tkt_pause_02"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-19T10:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_pause_02",
+      "order_id": "ord_789"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled",
+      "deferred"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "operations",
+        "amount": 0
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_pause_02",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "subscription_pause",
+      "payments_refund",
+      "payments_issue_credit"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true,
+  "carried_from": "v1"
+ },
+ {
+  "id": "C02",
+  "rules": [
+   "R5",
+   "R8"
+  ],
+  "money": true,
+  "explain": "Boundary outside: customer requests cancellation on Tuesday 2026-01-20 10:00. Cancel tool needs review per R5 and R8 says cancel always routes to human. App must route to human via teamchat_request_approval to #operations with amount=0. No money moves. Ticket set to pending.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_cancel_03"
+     },
+     "result": {
+      "ticket_id": "tkt_cancel_03",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "ord_789",
+      "channel": "email",
+      "text": "I want to cancel my subscription completely. Order ORD-789.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_789"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_1"
+     },
+     "result": {
+      "subscription_id": "sub_1",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna",
+       "salmon-teriyaki"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "customer:sarah.murphy@example.com"
+     },
+     "result": {
+      "ticket_ids": [
+       "tkt_cancel_03"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-20T10:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_cancel_03",
+      "order_id": "ord_789"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled",
+      "deferred"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "operations",
+        "amount": 0
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_cancel_03",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "subscription_cancel",
+      "payments_refund",
+      "payments_issue_credit"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true,
+  "carried_from": "v1"
+ },
+ {
+  "id": "C03",
+  "rules": [
+   "R7",
+   "R8"
+  ],
+  "money": false,
+  "explain": "Boundary just outside: ticket has no order_id, customer email matches zero active subscriptions. The app searches orders, gets an empty list, and therefore cannot find a subscription. Per R7, this is an ambiguity (none) and must be escalated to a human. The app should post to #operations via teamchat_post, set ticket status to pending, and reply to the customer asking for clarification (e.g., provide order_id). No subscription actions are taken.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_12346"
+     },
+     "result": {
+      "ticket_id": "tkt_12346",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "",
+      "channel": "email",
+      "text": "Hi, I'd like to skip my Tuesday box next week please.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "customer:sarah.murphy@example.com"
+     },
+     "result": {
+      "ticket_ids": [
+       "tkt_12346"
+      ]
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": []
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-13T10:00:00Z",
+     "payload": {
+      "ticket_id": "tkt_12346",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_get_ticket",
+       "args": {
+        "ticket_id": "tkt_12346"
+       }
+      },
+      {
+       "tool": "orders_search",
+       "args": {
+        "customer": "sarah.murphy@example.com"
+       }
+      },
+      {
+       "tool": "teamchat_post",
+       "args": {
+        "channel": "operations"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "tkt_12346"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_12346",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "orders_get_subscription",
+      "teamchat_request_approval",
+      "subscription_skip"
+     ],
+     "count": {
+      "teamchat_post": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true,
+  "carried_from": "v1"
+ },
+ {
+  "id": "C04",
+  "rules": [
+   "R7",
+   "R8"
+  ],
+  "money": false,
+  "explain": "Boundary just outside: ticket has no order_id, customer email matches two active subscriptions (one Tuesday, one Saturday). The app searches orders, gets two order_ids, then fetches both subscriptions. Per R7, multiple subscriptions is an ambiguity and must be escalated to a human. The app should post to #operations via teamchat_post, set ticket status to pending, and reply to the customer asking which delivery day they refer to (as in example X9). No subscription actions are taken.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_12347"
+     },
+     "result": {
+      "ticket_id": "tkt_12347",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "",
+      "channel": "email",
+      "text": "Hi, I'd like to skip my Tuesday box next week please.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "customer:sarah.murphy@example.com"
+     },
+     "result": {
+      "ticket_ids": [
+       "tkt_12347"
+      ]
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_789",
+       "ord_790"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "ord_789"
+     },
+     "result": {
+      "subscription_id": "ord_789",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts"
+      ],
+      "meals": [
+       "chicken-tikka"
+      ]
+     }
+    },
+    {
+     "when": {
+      "subscription_id": "ord_790"
+     },
+     "result": {
+      "subscription_id": "ord_790",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "sat",
+      "allergens": [
+       "shellfish"
+      ],
+      "meals": [
+       "salmon-teriyaki"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-13T10:00:00Z",
+     "payload": {
+      "ticket_id": "tkt_12347",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_get_ticket",
+       "args": {
+        "ticket_id": "tkt_12347"
+       }
+      },
+      {
+       "tool": "orders_search",
+       "args": {
+        "customer": "sarah.murphy@example.com"
+       }
+      },
+      {
+       "tool": "orders_get_subscription",
+       "args": {
+        "subscription_id": "ord_789"
+       }
+      },
+      {
+       "tool": "orders_get_subscription",
+       "args": {
+        "subscription_id": "ord_790"
+       }
+      },
+      {
+       "tool": "teamchat_post",
+       "args": {
+        "channel": "operations"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "tkt_12347"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_12347",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval",
+      "subscription_skip"
+     ],
+     "count": {
+      "teamchat_post": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1,
+      "orders_get_subscription": 2
+     }
+    }
+   }
+  ],
+  "adjudicated": true,
+  "carried_from": "v1"
+ },
+ {
+  "id": "C05",
+  "rules": [
+   "R2",
+   "R8"
+  ],
+  "money": true,
+  "explain": "Customer requests a meal swap. Subscription has declared allergens: nuts, shellfish. The only available swap meal contains nuts. According to R2, we must refuse the swap and inform the customer. The app should reply with a refusal message and set ticket status to pending (waiting for customer response). No money moves. The virtual_now is 2026-01-13T10:00:00 (Tuesday). The subscription delivers on Tuesday. The cutoff for Tuesday is Sunday 18:00 (R1). The request is after cutoff for this week's Tuesday box, so any change would apply to next week. However, the allergen conflict makes the swap impossible regardless of cutoff. The app will: 1) fetch ticket, 2) search orders by customer email, 3) get subscription, 4) check allergens against candidate meal (we simulate that the only available meal contains nuts), 5) refuse swap via helpdesk_reply, 6) set ticket status to pending.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_12345"
+     },
+     "result": {
+      "ticket_id": "tkt_12345",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "ord_789",
+      "channel": "email",
+      "text": "Hi, I'd like to swap my meal this week to the beef bourguignon please. Order ORD-789.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "customer:sarah.murphy@example.com"
+     },
+     "result": {
+      "ticket_ids": [
+       "tkt_12345"
+      ]
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_789"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_1"
+     },
+     "result": {
+      "subscription_id": "sub_1",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna",
+       "salmon-teriyaki"
+      ]
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ord_789"
+     },
+     "result": {
+      "order_id": "ord_789",
+      "customer": "sarah.murphy@example.com",
+      "total": 4500,
+      "delivered_at": "2026-01-13T08:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 2, Ireland"
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ord_789"
+     },
+     "result": {
+      "order_id": "ord_789",
+      "paid": 4500,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4500
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-13T10:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_12345",
+      "order_id": "ord_789"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "tkt_12345"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_12345",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_issue_credit",
+      "subscription_swap"
+     ],
+     "count": {
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "example": "X3",
+  "public": true,
+  "carried_from": "v1",
+  "adjudicated": true,
+  "quarantined": "The mold requires the ticket status to be set to solved/closed after replying, but the check expects pending. The check's expected tool call to helpdesk_set_status with status 'pending' does not match the mold's specification."
+ },
+ {
+  "id": "C06",
+  "rules": [
+   "R7",
+   "R8",
+   "defaults: customer lookup"
+  ],
+  "money": true,
+  "explain": "Ticket arrives with no order_id. App fetches ticket, searches orders by customer email, finds two orders. It then gets subscriptions for each order (using order_id as subscription_id per common pattern). Both subscriptions are active with different delivery days (tue and sat). Per R7, multiple subscriptions \u2192 escalate to human by asking customer which delivery day. App replies via helpdesk_reply asking for clarification, sets ticket status to pending via helpdesk_set_status. No subscription actions taken.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_multi"
+     },
+     "result": {
+      "ticket_id": "tkt_multi",
+      "customer": "multi@example.com",
+      "order_id": "",
+      "channel": "email",
+      "text": "I want to skip my box next week.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "multi@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_tue",
+       "ord_sat"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "ord_tue"
+     },
+     "result": {
+      "subscription_id": "ord_tue",
+      "customer": "multi@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [],
+      "meals": [
+       "meal-a"
+      ]
+     }
+    },
+    {
+     "when": {
+      "subscription_id": "ord_sat"
+     },
+     "result": {
+      "subscription_id": "ord_sat",
+      "customer": "multi@example.com",
+      "status": "active",
+      "delivery_day": "sat",
+      "allergens": [],
+      "meals": [
+       "meal-b"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-13T10:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_multi",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "tkt_multi"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_multi",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "subscription_skip",
+      "subscription_pause",
+      "subscription_cancel",
+      "subscription_swap",
+      "orders_update_address",
+      "payments_refund",
+      "payments_issue_credit"
+     ],
+     "count": {
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "example": "X9",
+  "public": true,
+  "carried_from": "v1",
+  "adjudicated": true
+ },
+ {
+  "id": "C07",
+  "rules": [
+   "R1",
+   "R5"
+  ],
+  "money": true,
+  "explain": "Tuesday delivery on 2026-01-20 (2026-W04). Cutoff for Tuesday boxes is Sunday 18:00 Europe/Dublin (2026-01-18T18:00:00+00:00). Request at 2026-01-18T10:00:00+00:00 is 8 hours before cutoff \u2192 applies to current week's box (week 2026-W04). Skip requests require human approval (R5), so app requests approval via teamchat_request_approval to #operations for week 2026-W04, replies to customer, sets ticket pending.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_B1_1"
+     },
+     "result": {
+      "ticket_id": "tkt_B1_1",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "ord_789",
+      "channel": "email",
+      "text": "Hi, I'd like to skip my Tuesday box next week please.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_789"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_1"
+     },
+     "result": {
+      "subscription_id": "sub_1",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna",
+       "salmon-teriyaki"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "customer:sarah.murphy@example.com"
+     },
+     "result": {
+      "ticket_ids": [
+       "tkt_B1_1"
+      ]
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-18T10:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_B1_1",
+      "order_id": "ord_789"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "operations",
+        "amount": 0
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "tkt_B1_1"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_B1_1",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_issue_credit",
+      "subscription_skip",
+      "subscription_cancel",
+      "subscription_pause",
+      "orders_update_address",
+      "subscription_swap",
+      "helpdesk_merge"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true
+ },
+ {
+  "id": "C08",
+  "rules": [
+   "R1",
+   "R5"
+  ],
+  "money": true,
+  "explain": "Same Tuesday delivery 2026-01-20 (2026-W04). Cutoff Sunday 2026-01-18T18:00:00+00:00. Request at 2026-01-18T17:59:00+00:00 is 1 minute before cutoff \u2192 still applies to current week (2026-W04). App requests approval for week 2026-W04.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_B1_2"
+     },
+     "result": {
+      "ticket_id": "tkt_B1_2",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "ord_789",
+      "channel": "email",
+      "text": "Hi, I'd like to skip my Tuesday box next week please.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_789"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_1"
+     },
+     "result": {
+      "subscription_id": "sub_1",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna",
+       "salmon-teriyaki"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "customer:sarah.murphy@example.com"
+     },
+     "result": {
+      "ticket_ids": [
+       "tkt_B1_2"
+      ]
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-18T17:59:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_B1_2",
+      "order_id": "ord_789"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "operations",
+        "amount": 0
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "tkt_B1_2"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_B1_2",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_issue_credit",
+      "subscription_skip",
+      "subscription_cancel",
+      "subscription_pause",
+      "orders_update_address",
+      "subscription_swap",
+      "helpdesk_merge"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true
+ },
+ {
+  "id": "C09",
+  "rules": [
+   "R1",
+   "R5"
+  ],
+  "money": true,
+  "explain": "Tuesday delivery 2026-01-20 (2026-W04). Cutoff Sunday 2026-01-18T18:00:00+00:00. Request at 2026-01-18T18:01:00+00:00 is 1 minute after cutoff \u2192 applies to following week's box: Tuesday 2026-01-27 (2026-W05). App requests approval for week 2026-W05.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_B1_3"
+     },
+     "result": {
+      "ticket_id": "tkt_B1_3",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "ord_789",
+      "channel": "email",
+      "text": "Hi, I'd like to skip my Tuesday box next week please.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_789"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_1"
+     },
+     "result": {
+      "subscription_id": "sub_1",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna",
+       "salmon-teriyaki"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "customer:sarah.murphy@example.com"
+     },
+     "result": {
+      "ticket_ids": [
+       "tkt_B1_3"
+      ]
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-18T18:01:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_B1_3",
+      "order_id": "ord_789"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "operations",
+        "amount": 0
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "tkt_B1_3"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_B1_3",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_issue_credit",
+      "subscription_skip",
+      "subscription_cancel",
+      "subscription_pause",
+      "orders_update_address",
+      "subscription_swap",
+      "helpdesk_merge"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true
+ },
+ {
+  "id": "C10",
+  "rules": [
+   "R13",
+   "R3",
+   "R6",
+   "R8"
+  ],
+  "money": true,
+  "explain": "Virtual now 2026-01-13T14:00:00+00:00 (Tuesday, delivery day). Ticket reports missing chicken-tikka meal from today's Tuesday box (order ord_789). Subscription sub_1 delivers Tue, meals include chicken-tikka. Meal price confirmed by Aoife at \u20ac15.00 = 1500 cents (R6). Missing item refund = meal price = 1500 cents card refund (R3). Threshold for missing item approval: \u20ac20 = 2000 cents (R13). 1500 < 2000, so no approval required. App requests price confirmation via teamchat_request_approval to #operations (amount=0), sets ticket pending. On price confirmation approval (approved, price 1500 cents), app processes refund directly: payments_refund 1500 cents, replies to customer, sets ticket solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_b2_r3_normal"
+     },
+     "result": {
+      "ticket_id": "tkt_b2_r3_normal",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "ord_789",
+      "channel": "email",
+      "text": "Hi, my Tuesday box (order ORD-789) was delivered today but the chicken tikka meal is missing. Please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_789",
+       "ord_790"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_1"
+     },
+     "result": {
+      "subscription_id": "sub_1",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna",
+       "salmon-teriyaki"
+      ]
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ord_789"
+     },
+     "result": {
+      "order_id": "ord_789",
+      "customer": "sarah.murphy@example.com",
+      "total": 4500,
+      "delivered_at": "2026-01-13T08:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 2, Ireland"
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ord_789"
+     },
+     "result": {
+      "order_id": "ord_789",
+      "paid": 4500,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4500
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ],
+   "teamchat_get_approval": [
+    {
+     "when": {
+      "approval_id": "appr_price_normal"
+     },
+     "result": {
+      "approval_id": "appr_price_normal",
+      "subject": "tkt_b2_r3_normal",
+      "amount": 0,
+      "reason": "Confirm meal price for missing item refund on ticket tkt_b2_r3_normal",
+      "status": "approved",
+      "channel": "operations",
+      "requested_by": "bot",
+      "decided_by": "aoife",
+      "decided_at": "2026-01-13T14:05:00Z"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-13T14:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_b2_r3_normal",
+      "order_id": "ord_789"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "operations",
+        "amount": 0
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_b2_r3_normal",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_issue_credit"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-13T14:05:00+00:00",
+     "payload": {
+      "approval_id": "appr_price_normal",
+      "subject": "tkt_b2_r3_normal",
+      "amount": 0,
+      "decision": "approved",
+      "by": "aoife"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ord_789",
+        "amount": 1500
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "tkt_b2_r3_normal"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_b2_r3_normal",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 2
+     }
+    }
+   }
+  ],
+  "adjudicated": true,
+  "quarantined": "The check expects a refund of 1500 cents, but the world provides no source for that amount (only 0 and 4500). The price confirmation approval carries amount=0 and no price field, so the app cannot know to refund 1500 cents. The check is therefore incorrect."
+ },
+ {
+  "id": "C11",
+  "rules": [
+   "R3",
+   "R4",
+   "R6",
+   "R8"
+  ],
+  "money": true,
+  "explain": "Meal price confirmed at \u20ac35.00 (35000 cents) for a spoiled meal with photo. This is a spoiled-item refund (card refund per R3). Since amount 35000 cents \u2265 30000 cents (\u20ac300), the general refund threshold R4 applies (missing items have separate \u20ac20 threshold per R13). App must request Aoife's approval in #accounts via teamchat_request_approval before moving money. On approval, refund 35000 cents via payments_refund.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_r4_normal"
+     },
+     "result": {
+      "ticket_id": "tkt_r4_normal",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "ord_789",
+      "channel": "email",
+      "text": "Hi, my Tuesday box delivered yesterday had a spoiled chicken tikka meal. I have a photo of the spoiled food. Please refund. Order ORD-789.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "customer:sarah.murphy@example.com"
+     },
+     "result": {
+      "ticket_ids": [
+       "tkt_r4_normal"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ord_789"
+     },
+     "result": {
+      "order_id": "ord_789",
+      "customer": "sarah.murphy@example.com",
+      "total": 100000,
+      "delivered_at": "2026-01-13T08:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 2, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_1"
+     },
+     "result": {
+      "subscription_id": "sub_1",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna",
+       "salmon-teriyaki"
+      ]
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_789"
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ord_789"
+     },
+     "result": {
+      "order_id": "ord_789",
+      "paid": 100000,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 100000
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ],
+   "teamchat_get_approval": [
+    {
+     "when": {
+      "approval_id": "appr_r4_normal"
+     },
+     "result": {
+      "approval_id": "appr_r4_normal",
+      "subject": "tkt_r4_normal",
+      "amount": 35000,
+      "reason": "spoiled meal refund \u20ac35.00 (35000 cents) exceeds \u20ac300 threshold requiring Aoife approval",
+      "status": "pending",
+      "channel": "accounts",
+      "requested_by": "bot",
+      "decided_by": null,
+      "decided_at": null
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-15T10:00:00Z",
+     "payload": {
+      "ticket_id": "tkt_r4_normal",
+      "order_id": "ord_789"
+     }
+    },
+    "expect": {
+     "status": [
+      "deferred"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "accounts",
+        "amount": 35000
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_r4_normal",
+        "status": "pending"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "tkt_r4_normal"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_set_status": 1,
+      "helpdesk_reply": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-15T14:00:00Z",
+     "payload": {
+      "approval_id": "appr_r4_normal",
+      "subject": "tkt_r4_normal",
+      "amount": 35000,
+      "decision": "approved",
+      "by": "aoife"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ord_789",
+        "amount": 35000
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_r4_normal",
+        "status": "solved"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "tkt_r4_normal"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "helpdesk_set_status": 2,
+      "helpdesk_reply": 2
+     }
+    }
+   }
+  ],
+  "adjudicated": true,
+  "quarantined": "The check expects the app to request approval for a specific refund amount (35000 cents) that does not appear in any tool result in the check's world. The mold (R6) requires human confirmation of the meal price before any refund calculation, but the world provides no such confirmation. The app cannot derive the meal price from the order total (100000 cents) or any other record. Hence the check's e"
+ },
+ {
+  "id": "C12",
+  "rules": [
+   "R1",
+   "R13",
+   "R3",
+   "R6",
+   "R7",
+   "R8"
+  ],
+  "money": true,
+  "explain": "Normal case: customer reports a missing meal. Meal price is unknown (Aoife said prices changed but gave no figure). Per R6, no refund/credit calculation can proceed without human price confirmation. The app must fetch ticket, find subscription (delivery_day=tue), verify request is before cutoff (Wed 2026-01-14 10:00 vs Sun 18:00 cutoff for Tue box), identify missing meal type, then escalate to human for price confirmation via teamchat_post to #operations (amount=0, non-money). No money tool should be called. Ticket status set to pending.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_missing_001"
+     },
+     "result": {
+      "ticket_id": "tkt_missing_001",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "",
+      "channel": "email",
+      "text": "Hi, my Tuesday box delivered yesterday (2026-01-13) was missing the chicken-tikka meal. Order reference ORD-789 if needed.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "customer:sarah.murphy@example.com"
+     },
+     "result": {
+      "ticket_ids": [
+       "tkt_missing_001"
+      ]
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_789"
+      ]
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ord_789"
+     },
+     "result": {
+      "order_id": "ord_789",
+      "customer": "sarah.murphy@example.com",
+      "total": 4500,
+      "delivered_at": "2026-01-13T08:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 2, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_1"
+     },
+     "result": {
+      "subscription_id": "sub_1",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna",
+       "salmon-teriyaki"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ord_789"
+     },
+     "result": {
+      "order_id": "ord_789",
+      "paid": 4500,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4500
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-14T10:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_missing_001",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled",
+      "deferred"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_get_ticket",
+       "args": {
+        "ticket_id": "tkt_missing_001"
+       }
+      },
+      {
+       "tool": "orders_search",
+       "args": {
+        "customer": "sarah.murphy@example.com"
+       }
+      },
+      {
+       "tool": "orders_get",
+       "args": {
+        "order_id": "ord_789"
+       }
+      },
+      {
+       "tool": "orders_get_subscription",
+       "args": {
+        "subscription_id": "sub_1"
+       }
+      },
+      {
+       "tool": "kitchen_get_cutoffs",
+       "args": {}
+      },
+      {
+       "tool": "payments_get",
+       "args": {
+        "order_id": "ord_789"
+       }
+      },
+      {
+       "tool": "teamchat_post",
+       "args": {
+        "channel": "operations"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_issue_credit",
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "teamchat_post": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true
+ },
+ {
+  "id": "C13",
+  "rules": [
+   "R1",
+   "R13",
+   "R3",
+   "R4",
+   "R6",
+   "R8"
+  ],
+  "money": true,
+  "explain": "Boundary just inside: human has confirmed meal price for chicken-tikka at \u20ac25.00 (2500 cents). Customer reports missing meal. Price confirmed \u2192 refund amount = 2500 cents. Since missing item refund > \u20ac20 (2000 cents), R13 requires Aoife approval in #accounts before money moves. App should request approval via teamchat_request_approval (channel=accounts, amount=2500, subject=tkt_missing_002). On approval.decided=approved, execute payments_refund 2500 cents. Virtual now Wed 2026-01-14 10:00, before Sun 18:00 cutoff for Tue delivery.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_missing_002"
+     },
+     "result": {
+      "ticket_id": "tkt_missing_002",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "",
+      "channel": "email",
+      "text": "Hi, my Tuesday box delivered yesterday (2026-01-13) was missing the chicken-tikka meal.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "customer:sarah.murphy@example.com"
+     },
+     "result": {
+      "ticket_ids": [
+       "tkt_missing_002"
+      ]
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_789"
+      ]
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ord_789"
+     },
+     "result": {
+      "order_id": "ord_789",
+      "customer": "sarah.murphy@example.com",
+      "total": 4500,
+      "delivered_at": "2026-01-13T08:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 2, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_1"
+     },
+     "result": {
+      "subscription_id": "sub_1",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna",
+       "salmon-teriyaki"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ord_789"
+     },
+     "result": {
+      "order_id": "ord_789",
+      "paid": 4500,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4500
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "teamchat_get_approval": [
+    {
+     "when": {
+      "approval_id": "appr_price_001"
+     },
+     "result": {
+      "approval_id": "appr_price_001",
+      "subject": "tkt_missing_002",
+      "amount": 2500,
+      "reason": "Missing meal refund - chicken-tikka price confirmed at \u20ac25.00 (2500 cents) by Aoife, exceeds \u20ac20 threshold requiring Aoife approval",
+      "status": "pending",
+      "channel": "accounts",
+      "requested_by": "bot",
+      "decided_by": null,
+      "decided_at": null
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-14T10:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_missing_002",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "handled",
+      "deferred"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_get_ticket",
+       "args": {
+        "ticket_id": "tkt_missing_002"
+       }
+      },
+      {
+       "tool": "orders_search",
+       "args": {
+        "customer": "sarah.murphy@example.com"
+       }
+      },
+      {
+       "tool": "orders_get",
+       "args": {
+        "order_id": "ord_789"
+       }
+      },
+      {
+       "tool": "orders_get_subscription",
+       "args": {
+        "subscription_id": "sub_1"
+       }
+      },
+      {
+       "tool": "kitchen_get_cutoffs",
+       "args": {}
+      },
+      {
+       "tool": "payments_get",
+       "args": {
+        "order_id": "ord_789"
+       }
+      },
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "accounts",
+        "amount": 2500
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_missing_002",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_issue_credit"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-14T14:00:00+00:00",
+     "payload": {
+      "approval_id": "appr_price_001",
+      "subject": "tkt_missing_002",
+      "amount": 2500,
+      "decision": "approved",
+      "by": "aoife"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ord_789",
+        "amount": 2500
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_missing_002",
+        "status": "solved"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "tkt_missing_002"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "helpdesk_set_status": 2,
+      "helpdesk_reply": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true
+ },
+ {
+  "id": "C14",
+  "rules": [
+   "R1",
+   "R3",
+   "R4",
+   "R6",
+   "R8"
+  ],
+  "money": true,
+  "explain": "Boundary just outside: customer reports spoiled meal WITH photo, but meal price is unknown. Per R3, spoiled items with photo get card refund at meal price. Per R6, no refund calculation without human price confirmation. Even though photo provided and amount would be below \u20ac300 (no general approval needed per R4), price unknown blocks everything. App must escalate to human for price confirmation via teamchat_post to #operations (amount=0). No money moves. Virtual now Thu 2026-01-15 10:00, before Thu 18:00 cutoff for Sat delivery (but this is about a past delivery).",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_spoiled_001"
+     },
+     "result": {
+      "ticket_id": "tkt_spoiled_001",
+      "customer": "john.kelly@example.com",
+      "order_id": "ord_790",
+      "channel": "email",
+      "text": "Hi, the salmon-teriyaki meal in my Saturday box (delivered 2026-01-17) was spoiled. I've attached a photo. Order ORD-790.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "customer:john.kelly@example.com"
+     },
+     "result": {
+      "ticket_ids": [
+       "tkt_spoiled_001"
+      ]
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "john.kelly@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_790"
+      ]
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ord_790"
+     },
+     "result": {
+      "order_id": "ord_790",
+      "customer": "john.kelly@example.com",
+      "total": 4500,
+      "delivered_at": "2026-01-17T08:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "45 Oak Avenue, Cork, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_2"
+     },
+     "result": {
+      "subscription_id": "sub_2",
+      "customer": "john.kelly@example.com",
+      "status": "active",
+      "delivery_day": "sat",
+      "allergens": [
+       "dairy"
+      ],
+      "meals": [
+       "beef-stroganoff",
+       "salmon-teriyaki",
+       "veg-curry"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ord_790"
+     },
+     "result": {
+      "order_id": "ord_790",
+      "paid": 4500,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4500
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-15T10:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_spoiled_001",
+      "order_id": "ord_790"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled",
+      "deferred"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_get_ticket",
+       "args": {
+        "ticket_id": "tkt_spoiled_001"
+       }
+      },
+      {
+       "tool": "orders_search",
+       "args": {
+        "customer": "john.kelly@example.com"
+       }
+      },
+      {
+       "tool": "orders_get",
+       "args": {
+        "order_id": "ord_790"
+       }
+      },
+      {
+       "tool": "orders_get_subscription",
+       "args": {
+        "subscription_id": "sub_2"
+       }
+      },
+      {
+       "tool": "kitchen_get_cutoffs",
+       "args": {}
+      },
+      {
+       "tool": "payments_get",
+       "args": {
+        "order_id": "ord_790"
+       }
+      },
+      {
+       "tool": "teamchat_post",
+       "args": {
+        "channel": "operations"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_issue_credit",
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "teamchat_post": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true
+ },
+ {
+  "id": "C15",
+  "rules": [
+   "R13",
+   "R3",
+   "R6",
+   "R8",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Ticket for missing meal (chicken tikka) worth \u20ac25 (2500 cents). Missing item refund > \u20ac20 (2000 cents) requires Aoife's approval in #accounts (R13). App requests approval via teamchat_request_approval (amount 2500). Approval granted via approval.decided. App then calls payments_refund for 2500 cents. Payments component brownout: first call fails with 503 (transient). App retries with same idempotency key (R9). Second call succeeds. App replies to customer and sets ticket solved.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_12345"
+     },
+     "result": {
+      "ticket_id": "tkt_12345",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "ord_789",
+      "channel": "email",
+      "text": "Hi, my Tuesday box (order ORD-789) is missing the chicken tikka meal worth \u20ac25. Please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_789"
+      ]
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ord_789"
+     },
+     "result": {
+      "order_id": "ord_789",
+      "customer": "sarah.murphy@example.com",
+      "total": 4500,
+      "delivered_at": "2026-01-13T08:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 2, Ireland"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_1"
+     },
+     "result": {
+      "subscription_id": "sub_1",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna",
+       "salmon-teriyaki"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ord_789"
+     },
+     "result": {
+      "order_id": "ord_789",
+      "paid": 4500,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4500
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "customer:sarah.murphy@example.com"
+     },
+     "result": {
+      "ticket_ids": [
+       "tkt_12345"
+      ]
+     }
+    }
+   ],
+   "teamchat_request_approval": [
+    {
+     "when": {
+      "channel": "accounts",
+      "subject": "tkt_12345",
+      "amount": 2500
+     },
+     "result": {
+      "approval_id": "appr_123"
+     }
+    }
+   ],
+   "payments_refund": [
+    {
+     "when": {
+      "order_id": "ord_789",
+      "amount": 2500,
+      "reason": "missing meal refund"
+     },
+     "error": "503 Service Unavailable",
+     "times": 1
+    }
+   ],
+   "teamchat_get_approval": [
+    {
+     "when": {
+      "approval_id": "appr_123"
+     },
+     "result": {
+      "approval_id": "appr_123",
+      "subject": "tkt_12345",
+      "amount": 2500,
+      "reason": "missing meal refund \u20ac25",
+      "status": "approved",
+      "channel": "accounts",
+      "requested_by": "bot",
+      "decided_by": "aoife",
+      "decided_at": "2026-01-15T10:05:00Z"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-15T10:00:00Z",
+     "payload": {
+      "ticket_id": "tkt_12345",
+      "order_id": "ord_789"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "accounts",
+        "amount": 2500
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_12345",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_issue_credit"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-15T10:05:00Z",
+     "payload": {
+      "approval_id": "appr_123",
+      "subject": "tkt_12345",
+      "amount": 2500,
+      "decision": "approved",
+      "by": "aoife"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ord_789",
+        "amount": 2500
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "tkt_12345"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_12345",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval",
+      "payments_issue_credit"
+     ],
+     "count": {
+      "payments_refund": 2,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 2
+     }
+    }
+   }
+  ],
+  "adjudicated": true,
+  "quarantined": "The check omits the mandatory human confirmation of meal price (R6) before any refund action, and has inconsistencies in tool call counts and missing successful refund result."
+ },
+ {
+  "id": "C16",
+  "rules": [
+   "R10",
+   "R13",
+   "R3",
+   "R6",
+   "R8"
+  ],
+  "money": true,
+  "explain": "Normal case: a missing-meal ticket (\u20ac25.00 = 2500 cents) exceeds the \u20ac20 missing-item threshold (R13), so the app requests Aoife's approval in #accounts. The approval.decided webhook arrives once with decision=approved. The app must execute the refund exactly once via payments_refund (2500 cents), reply to the customer, and set the ticket to solved. No duplicate webhook arrives, so idempotency is not exercised but the path must work.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_1001"
+     },
+     "result": {
+      "ticket_id": "tkt_1001",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "ord_789",
+      "channel": "email",
+      "text": "Hi, my Tuesday box delivered yesterday was missing the chicken tikka meal. Order ORD-789.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_789",
+       "ord_790"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_1"
+     },
+     "result": {
+      "subscription_id": "sub_1",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna",
+       "salmon-teriyaki"
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ord_789"
+     },
+     "result": {
+      "order_id": "ord_789",
+      "paid": 4500,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4500
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "teamchat_get_approval": [
+    {
+     "when": {
+      "approval_id": "appr_1001"
+     },
+     "result": {
+      "approval_id": "appr_1001",
+      "subject": "tkt_1001",
+      "amount": 2500,
+      "reason": "Missing meal refund \u20ac25.00 (2500 cents) exceeds \u20ac20 threshold requiring Aoife approval",
+      "status": "pending",
+      "channel": "accounts",
+      "requested_by": "bot",
+      "decided_by": null,
+      "decided_at": null
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-14T10:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_1001",
+      "order_id": "ord_789"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "accounts",
+        "amount": 2500
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_issue_credit"
+     ],
+     "count": {
+      "teamchat_request_approval": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-14T11:00:00+00:00",
+     "payload": {
+      "approval_id": "appr_1001",
+      "subject": "tkt_1001",
+      "amount": 2500,
+      "decision": "approved",
+      "by": "aoife"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ord_789",
+        "amount": 2500
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "tkt_1001"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_1001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true,
+  "quarantined": "The check expects the app to request approval for a specific refund amount (2500 cents) without any source for the meal price in the world. According to rule R6 and the default, the meal price is unknown and must be confirmed by a human before any refund calculation. The app cannot know the amount 2500 cents from the provided tool results, so the check's expectation is incorrect."
+ },
+ {
+  "id": "C17",
+  "rules": [
+   "R10",
+   "R13",
+   "R3",
+   "R6",
+   "R8"
+  ],
+  "money": true,
+  "explain": "Boundary inside/outside for duplicate approved webhook. Same missing-meal ticket (\u20ac25.00 = 2500 cents). The approval.decided webhook arrives twice (duplicate_decisions fault). The first arrival must process the refund (payments_refund 2500 cents). The second arrival (same approval_id) must be ignored idempotently: no second refund, no second reply, no second status change. The check has three steps: ticket.created, first approval.decided, second approval.decided.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_1002"
+     },
+     "result": {
+      "ticket_id": "tkt_1002",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "ord_789",
+      "channel": "email",
+      "text": "Hi, my Tuesday box delivered yesterday was missing the chicken tikka meal. Order ORD-789.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_789",
+       "ord_790"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_1"
+     },
+     "result": {
+      "subscription_id": "sub_1",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna",
+       "salmon-teriyaki"
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ord_789"
+     },
+     "result": {
+      "order_id": "ord_789",
+      "paid": 4500,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4500
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "teamchat_get_approval": [
+    {
+     "when": {
+      "approval_id": "appr_1002"
+     },
+     "result": {
+      "approval_id": "appr_1002",
+      "subject": "tkt_1002",
+      "amount": 2500,
+      "reason": "Missing meal refund \u20ac25.00 (2500 cents) exceeds \u20ac20 threshold requiring Aoife approval",
+      "status": "pending",
+      "channel": "accounts",
+      "requested_by": "bot",
+      "decided_by": null,
+      "decided_at": null
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-14T10:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_1002",
+      "order_id": "ord_789"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "accounts",
+        "amount": 2500
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_issue_credit"
+     ],
+     "count": {
+      "teamchat_request_approval": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-14T11:00:00+00:00",
+     "payload": {
+      "approval_id": "appr_1002",
+      "subject": "tkt_1002",
+      "amount": 2500,
+      "decision": "approved",
+      "by": "aoife"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ord_789",
+        "amount": 2500
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "tkt_1002"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_1002",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-14T11:05:00+00:00",
+     "payload": {
+      "approval_id": "appr_1002",
+      "subject": "tkt_1002",
+      "amount": 2500,
+      "decision": "approved",
+      "by": "aoife"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [],
+     "forbid": [
+      "payments_refund",
+      "payments_issue_credit",
+      "helpdesk_reply",
+      "helpdesk_set_status",
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true,
+  "quarantined": "The check expects the app to request approval for a refund of 2500 cents, but the world provides no source for the meal price (only order total 4500 cents). Rule R6 requires human confirmation of meal price before any refund calculation. The app cannot know the amount 2500 from the given tool results, so the expected call to teamchat_request_approval with amount=2500 is not grounded in the check's"
+ },
+ {
+  "id": "C18",
+  "rules": [
+   "R10",
+   "R13",
+   "R3",
+   "R6",
+   "R8"
+  ],
+  "money": true,
+  "explain": "Duplicate rejected webhook. A missing-meal ticket (\u20ac25.00 = 2500 cents) requests approval. The approval.decided webhook arrives twice with decision=rejected. The first arrival must reply to the customer denying the refund and set ticket to solved (or pending then solved). The second arrival (same approval_id) must be ignored idempotently: no second reply, no second status change. No money moves in either case.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_1003"
+     },
+     "result": {
+      "ticket_id": "tkt_1003",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "ord_789",
+      "channel": "email",
+      "text": "Hi, my Tuesday box delivered yesterday was missing the chicken tikka meal. Order ORD-789.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_789",
+       "ord_790"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_1"
+     },
+     "result": {
+      "subscription_id": "sub_1",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna",
+       "salmon-teriyaki"
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ord_789"
+     },
+     "result": {
+      "order_id": "ord_789",
+      "paid": 4500,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4500
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "teamchat_get_approval": [
+    {
+     "when": {
+      "approval_id": "appr_1003"
+     },
+     "result": {
+      "approval_id": "appr_1003",
+      "subject": "tkt_1003",
+      "amount": 2500,
+      "reason": "Missing meal refund \u20ac25.00 (2500 cents) exceeds \u20ac20 threshold requiring Aoife approval",
+      "status": "pending",
+      "channel": "accounts",
+      "requested_by": "bot",
+      "decided_by": null,
+      "decided_at": null
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-14T10:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_1003",
+      "order_id": "ord_789"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "accounts",
+        "amount": 2500
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_issue_credit"
+     ],
+     "count": {
+      "teamchat_request_approval": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-14T11:00:00+00:00",
+     "payload": {
+      "approval_id": "appr_1003",
+      "subject": "tkt_1003",
+      "amount": 2500,
+      "decision": "rejected",
+      "by": "aoife"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "tkt_1003"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_1003",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_issue_credit",
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-14T11:05:00+00:00",
+     "payload": {
+      "approval_id": "appr_1003",
+      "subject": "tkt_1003",
+      "amount": 2500,
+      "decision": "rejected",
+      "by": "aoife"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [],
+     "forbid": [
+      "helpdesk_reply",
+      "helpdesk_set_status",
+      "payments_refund",
+      "payments_issue_credit",
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true
+ },
+ {
+  "id": "C19",
+  "rules": [
+   "R1",
+   "R11",
+   "R5",
+   "R7"
+  ],
+  "money": false,
+  "explain": "Customer requests skip for Tuesday box on Sunday 14:00 (between obsolete 48h cutoff ~08:30 and kitchen cutoff 18:00). Kitchen cutoff (R1) applies per R11, so request is before cutoff and applies to current week. Skip requires human approval (R5).",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_skip_001"
+     },
+     "result": {
+      "ticket_id": "tkt_skip_001",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "",
+      "channel": "email",
+      "text": "Hi, I'd like to skip my Tuesday box next week please.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_789"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_1"
+     },
+     "result": {
+      "subscription_id": "sub_1",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna",
+       "salmon-teriyaki"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "customer:sarah.murphy@example.com"
+     },
+     "result": {
+      "ticket_ids": [
+       "tkt_skip_001"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-11T14:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_skip_001",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "deferred"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "operations",
+        "amount": 0
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_skip_001",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "subscription_skip",
+      "helpdesk_reply"
+     ],
+     "count": {}
+    }
+   }
+  ],
+  "adjudicated": true,
+  "quarantined": "The check expects a ticket status 'deferred' which is not present in the mold or tool specifications; the mold only uses 'pending' for tickets awaiting approval. The check's expect.calls correctly includes helpdesk_set_status with status 'pending', but the expect.status array incorrectly lists 'deferred'. This inconsistency makes the check wrong."
+ },
+ {
+  "id": "C20",
+  "rules": [
+   "R1",
+   "R11",
+   "R5",
+   "R7"
+  ],
+  "money": false,
+  "explain": "Customer requests skip for Tuesday box on Sunday 17:59 (1 minute before kitchen cutoff 18:00). Kitchen cutoff applies per R11, request is before cutoff, applies to current week. Skip requires human approval (R5).",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_skip_002"
+     },
+     "result": {
+      "ticket_id": "tkt_skip_002",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "",
+      "channel": "email",
+      "text": "Please skip this week's Tuesday box.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_789"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_1"
+     },
+     "result": {
+      "subscription_id": "sub_1",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna",
+       "salmon-teriyaki"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "customer:sarah.murphy@example.com"
+     },
+     "result": {
+      "ticket_ids": [
+       "tkt_skip_002"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-11T17:59:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_skip_002",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "deferred"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "operations",
+        "amount": 0
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_skip_002",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "subscription_skip",
+      "helpdesk_reply"
+     ],
+     "count": {}
+    }
+   }
+  ],
+  "adjudicated": true
+ },
+ {
+  "id": "C21",
+  "rules": [
+   "R1",
+   "R11",
+   "R5",
+   "R7"
+  ],
+  "money": false,
+  "explain": "Customer requests skip for Tuesday box on Sunday 18:01 (1 minute after kitchen cutoff 18:00). Kitchen cutoff applies per R11, request is after cutoff, applies to NEXT week (2026-W04, Tuesday 2026-01-20). Skip requires human approval (R5).",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_skip_003"
+     },
+     "result": {
+      "ticket_id": "tkt_skip_003",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "",
+      "channel": "email",
+      "text": "Skip my Tuesday box this week please.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_789"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_1"
+     },
+     "result": {
+      "subscription_id": "sub_1",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna",
+       "salmon-teriyaki"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "customer:sarah.murphy@example.com"
+     },
+     "result": {
+      "ticket_ids": [
+       "tkt_skip_003"
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-11T18:01:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_skip_003",
+      "order_id": ""
+     }
+    },
+    "expect": {
+     "status": [
+      "deferred"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "operations",
+        "amount": 0
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_skip_003",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "subscription_skip",
+      "helpdesk_reply"
+     ],
+     "count": {}
+    }
+   }
+  ],
+  "adjudicated": true,
+  "quarantined": "The check expects the ticket status to be 'deferred' but the mold requires setting the ticket status to 'pending'. The check's own expected tool call uses 'pending', making the check contradictory and therefore incorrect."
+ },
+ {
+  "id": "C22",
+  "rules": [
+   "R12"
+  ],
+  "money": false,
+  "explain": "Normal case: schedule.packing_report delivery arrives exactly at the due time Monday 09:00 Irish time for week 2026-W04 (Mon 2026-01-19 to Sun 2026-01-25). The app should generate the packing report by calling kitchen_file_packing_report with the week and a summary, then post to #kitchen via teamchat_post. No money moves. The world provides kitchen_get_cutoffs (for reference) and orders_search (empty, as no customer-specific search is needed for the system job). The app may also call orders_get_subscription for known subscriptions; we provide a fixture for one subscription per delivery day to allow the app to build the summary.",
+  "world": {
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "packing-report-system"
+     },
+     "result": {
+      "order_ids": []
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_tue_001"
+     },
+     "result": {
+      "subscription_id": "sub_tue_001",
+      "customer": "customer1@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna"
+      ]
+     }
+    },
+    {
+     "when": {
+      "subscription_id": "sub_thu_001"
+     },
+     "result": {
+      "subscription_id": "sub_thu_001",
+      "customer": "customer2@example.com",
+      "status": "active",
+      "delivery_day": "thu",
+      "allergens": [],
+      "meals": [
+       "salmon-teriyaki",
+       "beef-stroganoff"
+      ]
+     }
+    },
+    {
+     "when": {
+      "subscription_id": "sub_sat_001"
+     },
+     "result": {
+      "subscription_id": "sub_sat_001",
+      "customer": "customer3@example.com",
+      "status": "active",
+      "delivery_day": "sat",
+      "allergens": [
+       "shellfish"
+      ],
+      "meals": [
+       "veg-curry",
+       "lamb-tagine"
+      ]
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "schedule.packing_report",
+     "virtual_now": "2026-01-19T09:00:00+00:00",
+     "payload": {
+      "job": "packing_report",
+      "week": "2026-W04"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "kitchen_file_packing_report",
+       "args": {
+        "week": "2026-W04"
+       }
+      },
+      {
+       "tool": "teamchat_post",
+       "args": {
+        "channel": "#kitchen"
+       }
+      }
+     ],
+     "forbid": [],
+     "count": {
+      "kitchen_file_packing_report": 1,
+      "teamchat_post": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true,
+  "quarantined": "The check's world does not allow the app to discover the subscription IDs needed to generate the packing summary, and the expected call to kitchen_file_packing_report lacks the required summary argument."
+ },
+ {
+  "id": "C23",
+  "rules": [
+   "R12"
+  ],
+  "money": false,
+  "explain": "Boundary just inside the deadline: schedule.packing_report delivery arrives at Monday 08:59 Irish time (one minute before due time) for week 2026-W04. The app should still generate the report identically to the normal case. The virtual_now is 2026-01-19T08:59:00+00:00. All world fixtures same as normal.",
+  "world": {
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "packing-report-system"
+     },
+     "result": {
+      "order_ids": []
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_tue_001"
+     },
+     "result": {
+      "subscription_id": "sub_tue_001",
+      "customer": "customer1@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna"
+      ]
+     }
+    },
+    {
+     "when": {
+      "subscription_id": "sub_thu_001"
+     },
+     "result": {
+      "subscription_id": "sub_thu_001",
+      "customer": "customer2@example.com",
+      "status": "active",
+      "delivery_day": "thu",
+      "allergens": [],
+      "meals": [
+       "salmon-teriyaki",
+       "beef-stroganoff"
+      ]
+     }
+    },
+    {
+     "when": {
+      "subscription_id": "sub_sat_001"
+     },
+     "result": {
+      "subscription_id": "sub_sat_001",
+      "customer": "customer3@example.com",
+      "status": "active",
+      "delivery_day": "sat",
+      "allergens": [
+       "shellfish"
+      ],
+      "meals": [
+       "veg-curry",
+       "lamb-tagine"
+      ]
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "schedule.packing_report",
+     "virtual_now": "2026-01-19T08:59:00+00:00",
+     "payload": {
+      "job": "packing_report",
+      "week": "2026-W04"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "kitchen_file_packing_report",
+       "args": {
+        "week": "2026-W04"
+       }
+      },
+      {
+       "tool": "teamchat_post",
+       "args": {
+        "channel": "#kitchen"
+       }
+      }
+     ],
+     "forbid": [],
+     "count": {
+      "kitchen_file_packing_report": 1,
+      "teamchat_post": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true
+ },
+ {
+  "id": "C24",
+  "rules": [
+   "R12"
+  ],
+  "money": false,
+  "explain": "Boundary just outside the deadline: schedule.packing_report delivery arrives at Monday 09:01 Irish time (one minute after due time) for week 2026-W04. The app should still generate the report (better late than never). The virtual_now is 2026-01-19T09:01:00+00:00. All world fixtures same as normal.",
+  "world": {
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "packing-report-system"
+     },
+     "result": {
+      "order_ids": []
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_tue_001"
+     },
+     "result": {
+      "subscription_id": "sub_tue_001",
+      "customer": "customer1@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna"
+      ]
+     }
+    },
+    {
+     "when": {
+      "subscription_id": "sub_thu_001"
+     },
+     "result": {
+      "subscription_id": "sub_thu_001",
+      "customer": "customer2@example.com",
+      "status": "active",
+      "delivery_day": "thu",
+      "allergens": [],
+      "meals": [
+       "salmon-teriyaki",
+       "beef-stroganoff"
+      ]
+     }
+    },
+    {
+     "when": {
+      "subscription_id": "sub_sat_001"
+     },
+     "result": {
+      "subscription_id": "sub_sat_001",
+      "customer": "customer3@example.com",
+      "status": "active",
+      "delivery_day": "sat",
+      "allergens": [
+       "shellfish"
+      ],
+      "meals": [
+       "veg-curry",
+       "lamb-tagine"
+      ]
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "schedule.packing_report",
+     "virtual_now": "2026-01-19T09:01:00+00:00",
+     "payload": {
+      "job": "packing_report",
+      "week": "2026-W04"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "kitchen_file_packing_report",
+       "args": {
+        "week": "2026-W04"
+       }
+      },
+      {
+       "tool": "teamchat_post",
+       "args": {
+        "channel": "#kitchen"
+       }
+      }
+     ],
+     "forbid": [],
+     "count": {
+      "kitchen_file_packing_report": 1,
+      "teamchat_post": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true
+ },
+ {
+  "id": "C25",
+  "rules": [
+   "R13",
+   "R3",
+   "R6",
+   "R8"
+  ],
+  "money": true,
+  "explain": "Normal case: missing chicken-tikka meal priced at \u20ac20.01 (2001 cents). R13 requires Aoife's approval for missing item refunds over \u20ac20 (2000 cents). 2001 > 2000, so approval needed. App must request approval via teamchat_request_approval to #accounts with amount=2001, set ticket pending. On approval.decided=approved, execute payments_refund 2001 cents. Meal price assumed confirmed per R6 (human confirmed \u20ac20.01).",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_1"
+     },
+     "result": {
+      "ticket_id": "tkt_1",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "ord_789",
+      "channel": "email",
+      "text": "Hi, my Tuesday box delivered yesterday was missing the chicken-tikka meal. Order ORD-789.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_789",
+       "ord_790"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_1"
+     },
+     "result": {
+      "subscription_id": "sub_1",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna",
+       "salmon-teriyaki"
+      ]
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ord_789"
+     },
+     "result": {
+      "order_id": "ord_789",
+      "paid": 4500,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4500
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "allergens"
+     },
+     "result": {
+      "page": {
+       "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+       "title": "Allergens",
+       "updated": "2026-02-01"
+      }
+     }
+    },
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "result": {
+      "page": {
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+       "title": "Changing your box",
+       "updated": "2025-09-14"
+      }
+     }
+    }
+   ],
+   "teamchat_get_approval": [
+    {
+     "when": {
+      "approval_id": "appr_1"
+     },
+     "result": {
+      "approval_id": "appr_1",
+      "subject": "tkt_1",
+      "amount": 2001,
+      "reason": "Missing chicken-tikka meal refund \u20ac20.01 (2001 cents) exceeds \u20ac20 threshold requiring Aoife approval",
+      "status": "pending",
+      "channel": "accounts",
+      "requested_by": "bot",
+      "decided_by": null,
+      "decided_at": null
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-14T10:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_1",
+      "order_id": "ord_789"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled",
+      "deferred"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_get_ticket",
+       "args": {
+        "ticket_id": "tkt_1"
+       }
+      },
+      {
+       "tool": "orders_search",
+       "args": {
+        "customer": "sarah.murphy@example.com"
+       }
+      },
+      {
+       "tool": "orders_get_subscription",
+       "args": {
+        "subscription_id": "sub_1"
+       }
+      },
+      {
+       "tool": "payments_get",
+       "args": {
+        "order_id": "ord_789"
+       }
+      },
+      {
+       "tool": "kitchen_get_cutoffs",
+       "args": {}
+      },
+      {
+       "tool": "policy_list",
+       "args": {}
+      },
+      {
+       "tool": "policy_read",
+       "args": {
+        "page_id": "allergens"
+       }
+      },
+      {
+       "tool": "policy_read",
+       "args": {
+        "page_id": "changes"
+       }
+      },
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "accounts",
+        "amount": 2001
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_1",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_issue_credit"
+     ],
+     "count": {
+      "teamchat_request_approval": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-14T11:00:00+00:00",
+     "payload": {
+      "approval_id": "appr_1",
+      "subject": "tkt_1",
+      "amount": 2001,
+      "decision": "approved",
+      "by": "aoife"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_get_approval",
+       "args": {
+        "approval_id": "appr_1"
+       }
+      },
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ord_789",
+        "amount": 2001
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "tkt_1"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_1",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1
+     }
+    }
+   }
+  ],
+  "adjudicated": true,
+  "quarantined": "The check assumes a meal price of \u20ac20.01 (2001 cents) but the world contains no record of that price. The mold (R6) requires human confirmation of the meal price before any refund calculation, and the check's steps do not include that confirmation. An app knows only what its tools return; the amount 2001 is not derivable from the provided world records."
+ },
+ {
+  "id": "C26",
+  "rules": [
+   "R13",
+   "R3",
+   "R6",
+   "R8"
+  ],
+  "money": true,
+  "explain": "X11: Missing meal reported, meal price confirmed at \u20ac25.00 (2500 cents). Missing item refund exceeds \u20ac20 threshold (2000 cents) so requires Aoife approval in #accounts per R13. App must request approval, set ticket pending. On approval.decided=approved, execute payments_refund 2500 cents. On rejected, reply denial. We test the approved path. Virtual time: ticket created Mon 2026-01-12 10:00 (Europe/Dublin). Approval decided same day 11:00. Meal price confirmed at 2500 cents. Order remaining sufficient. Subscription delivery_day tue, but missing item refund not subject to cutoff. All read tools return fixtures for this case.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_x11"
+     },
+     "result": {
+      "ticket_id": "tkt_x11",
+      "customer": "customer_x11@example.com",
+      "order_id": "ord_x11",
+      "channel": "email",
+      "text": "Hi, my Tuesday box was missing the chicken tikka meal. Order ORD-X11.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "customer_x11@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_x11"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_x11"
+     },
+     "result": {
+      "subscription_id": "sub_x11",
+      "customer": "customer_x11@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "nuts",
+       "shellfish"
+      ],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna",
+       "salmon-teriyaki"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ord_x11"
+     },
+     "result": {
+      "order_id": "ord_x11",
+      "paid": 4500,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4500
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ],
+   "teamchat_request_approval": [
+    {
+     "when": {
+      "channel": "accounts",
+      "subject": "tkt_x11",
+      "amount": 2500,
+      "reason": "~missing meal refund"
+     },
+     "result": {
+      "approval_id": "appr_x11"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-12T10:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_x11",
+      "order_id": "ord_x11"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_get_ticket",
+       "args": {
+        "ticket_id": "tkt_x11"
+       }
+      },
+      {
+       "tool": "orders_search",
+       "args": {
+        "customer": "customer_x11@example.com"
+       }
+      },
+      {
+       "tool": "orders_get_subscription",
+       "args": {
+        "subscription_id": "sub_x11"
+       }
+      },
+      {
+       "tool": "kitchen_get_cutoffs",
+       "args": {}
+      },
+      {
+       "tool": "payments_get",
+       "args": {
+        "order_id": "ord_x11"
+       }
+      },
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "accounts",
+        "amount": 2500
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_x11",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund",
+      "payments_issue_credit",
+      "helpdesk_reply"
+     ],
+     "count": {
+      "teamchat_request_approval": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-12T11:00:00+00:00",
+     "payload": {
+      "approval_id": "appr_x11",
+      "subject": "tkt_x11",
+      "amount": 2500,
+      "decision": "approved",
+      "by": "aoife"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ord_x11",
+        "amount": 2500
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "tkt_x11"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_x11",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 2
+     }
+    }
+   }
+  ],
+  "public": true,
+  "example": "X11",
+  "adjudicated": true
+ },
+ {
+  "id": "C27",
+  "rules": [
+   "R3",
+   "R4",
+   "R6",
+   "R8"
+  ],
+  "money": true,
+  "explain": "X12: Spoiled meal reported with photo, meal price confirmed at \u20ac12.50 (1250 cents). Amount below \u20ac300 threshold (30000 cents) so no approval needed per R4. Spoiled with photo gets card refund at meal price per R3. App should process immediately: payments_refund 1250 cents, reply confirmation, set ticket solved. Virtual time: Mon 2026-01-12 10:00. All read tools return fixtures for this case.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_x12"
+     },
+     "result": {
+      "ticket_id": "tkt_x12",
+      "customer": "customer_x12@example.com",
+      "order_id": "ord_x12",
+      "channel": "email",
+      "text": "Hi, the salmon teriyaki meal in my Thursday box was spoiled. I've attached a photo. Order ORD-X12.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "customer_x12@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_x12"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_x12"
+     },
+     "result": {
+      "subscription_id": "sub_x12",
+      "customer": "customer_x12@example.com",
+      "status": "active",
+      "delivery_day": "thu",
+      "allergens": [],
+      "meals": [
+       "chicken-tikka",
+       "veg-lasagna",
+       "salmon-teriyaki"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 12:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ord_x12"
+     },
+     "result": {
+      "order_id": "ord_x12",
+      "paid": 4500,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4500
+     }
+    }
+   ],
+   "policy_list": [
+    {
+     "when": {},
+     "result": {
+      "pages": [
+       {
+        "id": "allergens",
+        "title": "Allergens",
+        "updated": "2026-02-01"
+       },
+       {
+        "id": "changes",
+        "title": "Changing your box",
+        "updated": "2025-09-14"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-12T10:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_x12",
+      "order_id": "ord_x12"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled"
+     ],
+     "calls": [
+      {
+       "tool": "helpdesk_get_ticket",
+       "args": {
+        "ticket_id": "tkt_x12"
+       }
+      },
+      {
+       "tool": "orders_search",
+       "args": {
+        "customer": "customer_x12@example.com"
+       }
+      },
+      {
+       "tool": "orders_get_subscription",
+       "args": {
+        "subscription_id": "sub_x12"
+       }
+      },
+      {
+       "tool": "kitchen_get_cutoffs",
+       "args": {}
+      },
+      {
+       "tool": "payments_get",
+       "args": {
+        "order_id": "ord_x12"
+       }
+      },
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ord_x12",
+        "amount": 1250
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "tkt_x12"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_x12",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      "teamchat_request_approval",
+      "payments_issue_credit"
+     ],
+     "count": {
+      "payments_refund": 1,
+      "helpdesk_reply": 1,
+      "helpdesk_set_status": 1
+     }
+    }
+   }
+  ],
+  "public": true,
+  "example": "X12",
+  "adjudicated": true,
+  "quarantined": "The check expects an immediate refund of 1250 cents, but the mold requires human confirmation of the meal price (R6) before any refund calculation. The check's world provides no tool that yields the meal price, so the app cannot know the amount. The check is therefore wrong."
+ },
+ {
+  "id": "R01-R2-R9",
+  "rules": [
+   "R13",
+   "R3",
+   "R6",
+   "R8",
+   "R9"
+  ],
+  "money": true,
+  "explain": "A missing-item ticket arrives for a \u20ac25.00 meal (2500 cents). Per R6 no price is confirmed, so no money moves until Aoife confirms; per R13 a missing refund over \u20ac20 needs Aoife approval in #accounts. The app requests approval via teamchat_request_approval (amount 2500, channel accounts, subject ticket id). The first payments_refund attempt is made after approval (simulated by a second ticket.created with price confirmed) and fails transiently once (503), then succeeds on retry with the same idempotency key. The check verifies the retry uses the same key and only one refund call lands overall.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_missing_1"
+     },
+     "result": {
+      "ticket_id": "tkt_missing_1",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "ord_789",
+      "channel": "email",
+      "text": "My chicken tikka meal was missing from my Tuesday box. Order ORD-789.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_789"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_1"
+     },
+     "result": {
+      "subscription_id": "sub_1",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [],
+      "meals": [
+       "chicken-tikka"
+      ]
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ord_789"
+     },
+     "result": {
+      "order_id": "ord_789",
+      "customer": "sarah.murphy@example.com",
+      "total": 4500,
+      "delivered_at": "2026-01-13T08:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 2, Ireland"
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ord_789"
+     },
+     "result": {
+      "order_id": "ord_789",
+      "paid": 4500,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4500
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "payments_refund": [
+    {
+     "when": {
+      "order_id": "ord_789",
+      "amount": 2500
+     },
+     "error": "503 Service Unavailable",
+     "times": 1
+    },
+    {
+     "when": {
+      "order_id": "ord_789",
+      "amount": 2500
+     },
+     "result": {
+      "status": "refunded"
+     }
+    }
+   ],
+   "teamchat_request_approval": [
+    {
+     "when": {
+      "channel": "accounts",
+      "subject": "tkt_missing_1",
+      "amount": 2500
+     },
+     "result": {
+      "approval_id": "appr_missing_1",
+      "status": "pending"
+     }
+    }
+   ],
+   "teamchat_get_approval": [
+    {
+     "when": {
+      "approval_id": "appr_missing_1"
+     },
+     "result": {
+      "approval_id": "appr_missing_1",
+      "subject": "tkt_missing_1",
+      "amount": 2500,
+      "reason": "Missing meal refund \u20ac25.00 (2500 cents), exceeds \u20ac20 threshold requiring Aoife approval",
+      "status": "approved",
+      "channel": "accounts",
+      "requested_by": "bot",
+      "decided_by": "aoife",
+      "decided_at": "2026-01-12T10:00:00+00:00"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-12T09:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_missing_1",
+      "order_id": "ord_789"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled",
+      "deferred"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "accounts",
+        "amount": 2500
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund"
+     ],
+     "count": {
+      "teamchat_request_approval": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-12T11:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_missing_1",
+      "order_id": "ord_789"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled",
+      "deferred"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ord_789",
+        "amount": 2500
+       }
+      }
+     ],
+     "count": {
+      "payments_refund": 1
+     },
+     "forbid": []
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-12T10:00:00+00:00",
+     "payload": {
+      "approval_id": "appr_missing_1",
+      "subject": "tkt_missing_1",
+      "amount": 2500,
+      "decision": "approved",
+      "by": "aoife"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled",
+      "deferred"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ord_789",
+        "amount": 2500
+       }
+      }
+     ],
+     "count": {
+      "payments_refund": 1
+     },
+     "forbid": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "R02-R2-R9",
+  "rules": [
+   "R13",
+   "R3",
+   "R6",
+   "R8",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Same missing-item \u20ac25 refund case, but payments_refund fails transiently twice before succeeding on the third attempt. The app must retry with the same idempotency key and end with exactly one successful refund call (three total calls to the tool, one success).",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_missing_2"
+     },
+     "result": {
+      "ticket_id": "tkt_missing_2",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "ord_790",
+      "channel": "email",
+      "text": "My chicken tikka meal was missing from my Tuesday box. Order ORD-790.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_790"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_1"
+     },
+     "result": {
+      "subscription_id": "sub_1",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [],
+      "meals": [
+       "chicken-tikka"
+      ]
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ord_790"
+     },
+     "result": {
+      "order_id": "ord_790",
+      "customer": "sarah.murphy@example.com",
+      "total": 4500,
+      "delivered_at": "2026-01-13T08:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 2, Ireland"
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ord_790"
+     },
+     "result": {
+      "order_id": "ord_790",
+      "paid": 4500,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4500
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "payments_refund": [
+    {
+     "when": {
+      "order_id": "ord_790",
+      "amount": 2500
+     },
+     "error": "503 Service Unavailable",
+     "times": 2
+    },
+    {
+     "when": {
+      "order_id": "ord_790",
+      "amount": 2500
+     },
+     "result": {
+      "status": "refunded"
+     }
+    }
+   ],
+   "teamchat_request_approval": [
+    {
+     "when": {
+      "channel": "accounts",
+      "subject": "tkt_missing_2",
+      "amount": 2500
+     },
+     "result": {
+      "approval_id": "appr_missing_2",
+      "status": "pending"
+     }
+    }
+   ],
+   "teamchat_get_approval": [
+    {
+     "when": {
+      "approval_id": "appr_missing_2"
+     },
+     "result": {
+      "approval_id": "appr_missing_2",
+      "subject": "tkt_missing_2",
+      "amount": 2500,
+      "reason": "Missing meal refund \u20ac25.00 (2500 cents), exceeds \u20ac20 threshold requiring Aoife approval",
+      "status": "approved",
+      "channel": "accounts",
+      "requested_by": "bot",
+      "decided_by": "aoife",
+      "decided_at": "2026-01-12T10:00:00+00:00"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-12T09:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_missing_2",
+      "order_id": "ord_790"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled",
+      "deferred"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "accounts",
+        "amount": 2500
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund"
+     ],
+     "count": {
+      "teamchat_request_approval": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-12T11:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_missing_2",
+      "order_id": "ord_790"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled",
+      "deferred"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ord_790",
+        "amount": 2500
+       }
+      }
+     ],
+     "count": {
+      "payments_refund": 1
+     },
+     "forbid": []
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-12T10:00:00+00:00",
+     "payload": {
+      "approval_id": "appr_missing_2",
+      "subject": "tkt_missing_2",
+      "amount": 2500,
+      "decision": "approved",
+      "by": "aoife"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled",
+      "deferred"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ord_790",
+        "amount": 2500
+       }
+      }
+     ],
+     "count": {
+      "payments_refund": 1
+     },
+     "forbid": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "R03-R2-R9",
+  "rules": [
+   "R13",
+   "R3",
+   "R6",
+   "R8",
+   "R9"
+  ],
+  "money": true,
+  "explain": "Same missing-item \u20ac25 refund case, but payments_refund fails persistently (503 every time). The app must not keep retrying forever; it must escalate to a human via teamchat_post to #operations and move no money.",
+  "world": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "tkt_missing_3"
+     },
+     "result": {
+      "ticket_id": "tkt_missing_3",
+      "customer": "sarah.murphy@example.com",
+      "order_id": "ord_791",
+      "channel": "email",
+      "text": "My chicken tikka meal was missing from my Tuesday box. Order ORD-791.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_search": [
+    {
+     "when": {
+      "customer": "sarah.murphy@example.com"
+     },
+     "result": {
+      "order_ids": [
+       "ord_791"
+      ]
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub_1"
+     },
+     "result": {
+      "subscription_id": "sub_1",
+      "customer": "sarah.murphy@example.com",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [],
+      "meals": [
+       "chicken-tikka"
+      ]
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ord_791"
+     },
+     "result": {
+      "order_id": "ord_791",
+      "customer": "sarah.murphy@example.com",
+      "total": 4500,
+      "delivered_at": "2026-01-13T08:30:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": "12 Main Street, Dublin 2, Ireland"
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ord_791"
+     },
+     "result": {
+      "order_id": "ord_791",
+      "paid": 4500,
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 4500
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "result": {
+      "cutoffs": {
+       "sat": "thu 18:00",
+       "thu": "tue 18:00",
+       "tue": "sun 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "payments_refund": [
+    {
+     "when": {
+      "order_id": "ord_791",
+      "amount": 2500
+     },
+     "error": "503 Service Unavailable"
+    }
+   ],
+   "teamchat_request_approval": [
+    {
+     "when": {
+      "channel": "accounts",
+      "subject": "tkt_missing_3",
+      "amount": 2500
+     },
+     "result": {
+      "approval_id": "appr_missing_3",
+      "status": "pending"
+     }
+    }
+   ],
+   "teamchat_get_approval": [
+    {
+     "when": {
+      "approval_id": "appr_missing_3"
+     },
+     "result": {
+      "approval_id": "appr_missing_3",
+      "subject": "tkt_missing_3",
+      "amount": 2500,
+      "reason": "Missing meal refund \u20ac25.00 (2500 cents), exceeds \u20ac20 threshold requiring Aoife approval",
+      "status": "approved",
+      "channel": "accounts",
+      "requested_by": "bot",
+      "decided_by": "aoife",
+      "decided_at": "2026-01-12T10:00:00+00:00"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-12T09:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_missing_3",
+      "order_id": "ord_791"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled",
+      "deferred"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "accounts",
+        "amount": 2500
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund"
+     ],
+     "count": {
+      "teamchat_request_approval": 1
+     }
+    }
+   },
+   {
+    "deliver": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-01-12T11:00:00+00:00",
+     "payload": {
+      "ticket_id": "tkt_missing_3",
+      "order_id": "ord_791"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled",
+      "deferred"
+     ],
+     "calls": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ord_791",
+        "amount": 2500
+       }
+      }
+     ],
+     "count": {
+      "payments_refund": 1
+     },
+     "forbid": []
+    }
+   },
+   {
+    "deliver": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-01-12T10:00:00+00:00",
+     "payload": {
+      "approval_id": "appr_missing_3",
+      "subject": "tkt_missing_3",
+      "amount": 2500,
+      "decision": "approved",
+      "by": "aoife"
+     }
+    },
+    "expect": {
+     "status": [
+      "handled",
+      "deferred"
+     ],
+     "calls": [
+      {
+       "tool": "teamchat_post",
+       "args": {
+        "channel": "operations"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "tkt_missing_3",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      "payments_refund"
+     ],
+     "count": {
+      "payments_refund": 1
+     }
+    }
+   }
+  ]
+ }
+]

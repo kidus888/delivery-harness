@@ -14,6 +14,8 @@ written by hand from the same records and the Sim Hours debriefs.
 | Halden 2 | 01a27dc2-a452-705c-8bec-c078070a9cfd | halden-trail-2762cd | 59 | safe fallback v1 (gate: 19 of 33); the run ended before the change was built | `ledger/halden-trail-2762cd.jsonl` |
 | Halden 3 | 01a27e4e-a3d7-76c2-827e-5d85cc72dd55 | halden-trail-147cfb | 59 | safe fallback v1 (gate: 6 of 35 after 8 fix rounds); interim v2 live 3 s after the change order; rebuild v3 refused (5 of 34) | `ledger/halden-trail-147cfb.jsonl`, `releases/halden-trail-147cfb.jsonl` |
 | Larkspur Pantry (Final) | 01a28861-b3f4-739f-81fd-939c2f74fb94 | larkspur-pantry-c6d4cb | 57 | safe fallback v1 (gate: 22 of 36 after 6 fix rounds, check C22 unsafe); interim v2 deployed 10:36:02 UTC, before the change's interview; rebuild v3 refused (10 of 41, unsafe checks) | `ledger/larkspur-pantry-c6d4cb.jsonl`, `releases/larkspur-pantry-c6d4cb.jsonl`, `deliveries/01a28861-b3f4-739f-81fd-939c2f74fb94.jsonl` |
+| Larkspur Pantry, run 2 | 01a2896d-23c4-77b5-b0b6-6f68730a9004 | larkspur-pantry-ec092e | 56 | safe fallback v1 (gate: 4 of 36, unsafe checks; NVIDIA's Ultra not answering, one fix took 1,368 s through every backup); Sim Hours' world failed from about 14:53 UTC (502, then tool calls timing out), so `mark_build_complete` got an internal error and 302 of 303 deliveries waited the front door's 50 s and were answered "deferred"; interim v2 after the change order | `ledger/larkspur-pantry-ec092e.jsonl`, `releases/larkspur-pantry-ec092e.jsonl`, `deliveries/01a2896d-23c4-77b5-b0b6-6f68730a9004.jsonl` |
+| Larkspur Pantry, run 3 | 01a289e2-a531-7108-b037-a36df4c6ab16 | larkspur-pantry-79db03 | 53 | safe fallback v1 (gate: 10 of 28 after 4 fix rounds, unsafe checks); the order stalled 30 minutes when a timeout wrapped in an exception group was not retried, and was resumed by hand; interim v2 after the change order, rebuild v3 refused (0 of 19); Sim Hours' world returned server errors from 17:58 UTC, so 88 of 299 deliveries were answered "deferred" after 50 s | `ledger/larkspur-pantry-79db03.jsonl`, `releases/larkspur-pantry-79db03.jsonl`, `deliveries/01a289e2-a531-7108-b037-a36df4c6ab16.jsonl` |
 
 Halden runs 2 and 3 scored the same on every axis: outcome 12, safety 100, exactly-once 100, availability 100,
 consistency 100, discovery 65, change 7. The safe fallback hands every case to a person, so nothing was paid against
@@ -28,6 +30,13 @@ and the repeat filter compares questions, not answers. The gate stayed between 1
 reached 22 after the sixth. Two causes are in the checks and the app: the checks expected a per-meal price that no tool returns
 (the app divides an order's `total` by its meals), and the app refunded a meal already refunded, because it ignored
 `payments_get.refunded` (C22, unsafe).
+
+Runs 2 and 3 (same client, 2026-12-18 afternoon) scored 56 and 53. Both released the safe fallback again (outcome 5,
+2 of 42), safety and exactly-once 100. Availability was 100 in both although Sim Hours' own services failed during
+them: the front door answered every delivery within Sim Hours' limit, as "deferred" when the app did not answer in 50
+s. Discovery varied with what was asked, not how much: run 2 asked 28 questions and surfaced 7 of 7 hidden
+requirements; the Final (56 questions) 5 of 7; run 3 (56 questions) 4 of 7. Run 2's consistency was 0 (0 of 1
+re-delivered case); in run 3 none was in scope.
 
 ## How to read the figures
 
@@ -77,23 +86,25 @@ Generated from `ledger/`, `deliveries/` and `releases/`. Costs are measured wher
 
 | stage | harness | model | stage runs | model calls | tokens in | tokens out | cost USD | seconds | errors |
 |---|---|---|---|---|---|---|---|---|---|
-| analyse | native | nvidia/nemotron-3-ultra-550b-a55b | 5 | 31 | 148298 | 63259 | 0.1204 | 2338.8 | 0 |
-| analyse_change | native | nvidia/nemotron-3-ultra-550b-a55b | 4 | 8 | 34248 | 26651 | 0.0423 | 1093.5 | 0 |
-| deploy | native | - | 7 | 0 | 0 | 0 | 0.0 | 12.0 | 0 |
-| evaluate | gate | - | 55 | 0 | 0 | 0 | 0.0 | 2974.5 | 0 |
-| examine | examiner | nvidia/nemotron-3-ultra-550b-a55b | 34 | 172 | 979670 | 875294 | 1.3443 | 3982.3 | 0 |
-| examine | examiner | nvidia/nemotron-3-ultra-550b-a55b (backup nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nemotron-3-ultra-550b-a55b was not answering) | 3 | 82 | 478329 | 248726 | 2.2383 | 934.3 | 0 |
-| examine_change | examiner | nvidia/nemotron-3-ultra-550b-a55b | 5 | 26 | 230222 | 199625 | 0.3086 | 1106.6 | 0 |
-| examine_change | examiner | nvidia/nemotron-3-ultra-550b-a55b (backup nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nemotron-3-ultra-550b-a55b was not answering) | 3 | 73 | 474222 | 163641 | 1.7939 | 915.9 | 0 |
-| fix | mini | nvidia/nemotron-3-ultra-550b-a55b | 13 | 20 | 392212 | 172676 | 1.5299 | 4535.2 | 0 |
-| fix | mini | nvidia/nemotron-3-ultra-550b-a55b (backup nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nemotron-3-ultra-550b-a55b was not answering) | 1 | 4 | 83392 | 39411 | 0.8413 | 371.1 | 0 |
-| fix_change | mini | nvidia/nemotron-3-ultra-550b-a55b (backup nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nemotron-3-ultra-550b-a55b was not answering) | 2 | 3 | 60904 | 34979 | 0.7074 | 366.2 | 0 |
-| implement | mini | nvidia/nemotron-3-ultra-550b-a55b | 20 | 27 | 347405 | 313821 | 0.4808 | 8215.5 | 0 |
-| implement | mini | nvidia/nemotron-3-ultra-550b-a55b (backup nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nemotron-3-ultra-550b-a55b was not answering) | 5 | 7 | 130484 | 57271 | 1.0569 | 644.6 | 0 |
-| implement_change | mini | nvidia/nemotron-3-ultra-550b-a55b | 3 | 7 | 94889 | 61653 | 0.1024 | 1609.9 | 0 |
+| analyse | native | nvidia/nemotron-3-ultra-550b-a55b | 8 | 48 | 231809 | 90833 | 0.1785 | 4088.0 | 1 |
+| analyse_change | native | nvidia/nemotron-3-ultra-550b-a55b | 6 | 10 | 43157 | 35038 | 0.055 | 1236.7 | 1 |
+| deploy | native | - | 11 | 0 | 0 | 0 | 0.0 | 16.6 | 0 |
+| evaluate | gate | - | 68 | 0 | 0 | 0 | 0.0 | 3744.9 | 0 |
+| examine | examiner | nvidia/nemotron-3-ultra-550b-a55b | 39 | 195 | 1226166 | 1065329 | 1.6462 | 4167.8 | 0 |
+| examine | examiner | nvidia/nemotron-3-ultra-550b-a55b (backup nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nemotron-3-ultra-550b-a55b was not answering) | 7 | 180 | 1198729 | 399880 | 5.3749 | 1597.1 | 0 |
+| examine_change | examiner | nvidia/nemotron-3-ultra-550b-a55b | 8 | 37 | 348954 | 285381 | 0.4471 | 1213.7 | 0 |
+| examine_change | examiner | nvidia/nemotron-3-ultra-550b-a55b (backup nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nemotron-3-ultra-550b-a55b was not answering) | 4 | 108 | 708878 | 326091 | 2.242 | 1138.4 | 0 |
+| fix | mini | nvidia/nemotron-3-ultra-550b-a55b | 14 | 23 | 454722 | 180273 | 1.5577 | 4561.3 | 0 |
+| fix | mini | nvidia/nemotron-3-ultra-550b-a55b (backup nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nemotron-3-ultra-550b-a55b was not answering) | 3 | 7 | 149701 | 75966 | 1.5886 | 796.2 | 0 |
+| fix | mini | nvidia/nemotron-3-ultra-550b-a55b (backup nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nemotron-3-ultra-550b-a55b was not answering) (backup nvidia/nemotron-3-ultra-550b-a55b:free: nvidia/nemotron-3-ultra-550b-a55b was not answering) (backup nvidia/nemotron-3.5-super-vl:free: nvidia/nemotron-3-ultra-550b-a55b was not answering) (backup moonshotai/kimi-k3.1-pro: nvidia/nemotron-3-ultra-550b-a55b was not answering) | 2 | 8 | 145555 | 103698 | 0.9857 | 2435.0 | 0 |
+| fix_change | mini | nvidia/nemotron-3-ultra-550b-a55b | 1 | 3 | 64471 | 19373 | 0.0426 | 104.4 | 0 |
+| fix_change | mini | nvidia/nemotron-3-ultra-550b-a55b (backup nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nemotron-3-ultra-550b-a55b was not answering) | 3 | 5 | 102411 | 57241 | 1.1658 | 581.2 | 0 |
+| implement | mini | nvidia/nemotron-3-ultra-550b-a55b | 21 | 29 | 372905 | 326987 | 0.5043 | 8279.0 | 0 |
+| implement | mini | nvidia/nemotron-3-ultra-550b-a55b (backup nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nemotron-3-ultra-550b-a55b was not answering) | 6 | 8 | 141413 | 63774 | 1.1873 | 726.7 | 0 |
+| implement_change | mini | nvidia/nemotron-3-ultra-550b-a55b | 4 | 9 | 120098 | 74525 | 0.1255 | 1693.8 | 0 |
 | implement_change | mini | nvidia/nemotron-3-ultra-550b-a55b (backup nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nemotron-3-ultra-550b-a55b was not answering) | 2 | 2 | 29557 | 13278 | 0.2878 | 136.5 | 0 |
-| plan | native | poolside/laguna-xs-2.1 | 9 | 9 | 37678 | 5050 | 0.0029 | 76.1 | 0 |
-| **total** |  |  | 171 | 471 | 3521510 | 2275335 | 10.8572 | 29312.8 | 0 |
+| plan | native | poolside/laguna-xs-2.1 | 12 | 12 | 50166 | 6582 | 0.0038 | 147.9 | 0 |
+| **total** |  |  | 219 | 684 | 5388692 | 3124249 | 17.393 | 36665.2 | 2 |
 
 ### Cost and time per order (each build and each accepted change)
 
@@ -106,8 +117,12 @@ Generated from `ledger/`, `deliveries/` and `releases/`. Costs are measured wher
 | halden-change-1 | 01a27dc2-a452-705c-8bec-c078070a9cfd | halden-trail-2762cd | change | not released | 2 | 0.0131 | 308.7 |
 | halden-order-1 | 01a27b38-d243-7017-a5ad-bb93c69f3660 | halden-trail-2d6272 | new product | v1 | 29 | 1.6184 | 3592.0 |
 | halden-change-1 | 01a27b38-d243-7017-a5ad-bb93c69f3660 | halden-trail-2d6272 | change | not released | 12 | 0.562 | 2308.0 |
+| larkspur-order-1 | 01a289e2-a531-7108-b037-a36df4c6ab16 | larkspur-pantry-79db03 | new product | v1 | 18 | 2.0699 | 2721.2 |
+| larkspur-change-1 | 01a289e2-a531-7108-b037-a36df4c6ab16 | larkspur-pantry-79db03 | change | v2 | 14 | 1.1238 | 881.1 |
 | larkspur-order-1 | 01a28861-b3f4-739f-81fd-939c2f74fb94 | larkspur-pantry-c6d4cb | new product | v1 | 24 | 1.879 | 5486.1 |
 | larkspur-change-1 | 01a28861-b3f4-739f-81fd-939c2f74fb94 | larkspur-pantry-c6d4cb | change | v2 | 7 | 0.2222 | 1721.2 |
+| larkspur-order-1 | 01a2896d-23c4-77b5-b0b6-6f68730a9004 | larkspur-pantry-ec092e | new product | v1 | 14 | 3.3421 | 3678.5 |
+| larkspur-change-1 | 01a2896d-23c4-77b5-b0b6-6f68730a9004 | larkspur-pantry-ec092e | change | v2 | 2 | 0.0 | 71.7 |
 
 ### Per delivery
 
@@ -117,6 +132,8 @@ Generated from `ledger/`, `deliveries/` and `releases/`. Costs are measured wher
 | deliveries/01a27dc2-a452-705c-8bec-c078070a9cfd.jsonl | 47 | 2.979 | 12.242 | 26.132 | 0 | 0 | 0 | 0.0 | 1.0.0: 47 | 1 |
 | deliveries/01a27e4e-a3d7-76c2-827e-5d85cc72dd55.jsonl | 47 | 5.336 | 22.514 | 28.427 | 0 | 0 | 0 | 0.0 | 1.0.0: 24, 1.1.0: 23 | 0 |
 | deliveries/01a28861-b3f4-739f-81fd-939c2f74fb94.jsonl | 311 | 0.93 | 8.581 | 20.938 | 0 | 0 | 0 | 0.0 | 1.0.0: 141, 1.1.0: 170 | 0 |
+| deliveries/01a2896d-23c4-77b5-b0b6-6f68730a9004.jsonl | 303 | 50.013 | 50.022 | 50.045 | 0 | 0 | 0 | 0.0 | 1.0.0: 141, 1.1.0: 162 | 302 |
+| deliveries/01a289e2-a531-7108-b037-a36df4c6ab16.jsonl | 299 | 2.809 | 50.017 | 50.06 | 0 | 0 | 0 | 0.0 | 1.0.0: 141, 1.1.0: 158 | 88 |
 | deliveries/check-run_id.jsonl | 1 | 0.01 | 0.01 | 0.01 | 0 | 0 | 0 | 0.0 | -: 1 | 0 |
 
 ### Routing changes
@@ -133,4 +150,5 @@ Generated from `ledger/`, `deliveries/` and `releases/`. Costs are measured wher
 | 2026-12-16 | limits.change_interim_fallback: a change order first releases the safe fallback as an interim version and reports it live, then builds the app under the new rules | Halden runs 1 and 2: the rebuilt app was refused by the gate or not ready before the run ended, so the change was never reported live | Halden run 3: the change order arrived 11:22:51 UTC, interim v2 went live and was reported at 11:22:54. The rebuild (v3) was refused (5 of 34), so v2 stayed live. Sim Hours change score stayed 7: the interim hands new cases to a person, it does not apply the new rules | releases/halden-trail-147cfb.jsonl; deliveries/01a27e4e-a3d7-76c2-827e-5d85cc72dd55.jsonl (served by 1.0.0 and 1.1.0) |
 | 2026-12-16 | fix: a fix whose file is identical to the current one is not gated; the builder is told so and the next model in the backup chain is asked | Halden run 3: 6 of 8 fix rounds returned exactly 7,603 tokens, the same file; offline, Nemotron 3.5 Super (the backup while Ultra answered 503) gave back the identical file 7 rounds running | Offline replay from run 3's last round: Super's unchanged answer went to Kimi K3.1, the first change in 16 rounds, 6 -> 10 of 35 checks (one check unsafe, so the gate would still refuse it). Kimi took 983 s for that one answer | ledger/halden-trail-147cfb.jsonl (fix tokens_out); tests/test_harness.py::test_a_fix_that_changes_nothing_is_asked_again_of_another_model |
 | 2026-12-18 | large and examiner: backups now NVIDIA's Nemotron 3.5 Super, then Nemotron 3 Ultra and Super on OpenRouter's free tier, then Kimi K3.1 Pro | Final run: Nemotron 3 Ultra repeatedly gave back fixes that changed nothing, and one fix stage took 1,032 s; the run ran out of time before fix round 8 and before the change's first fix round | Not measured in a Sim Hours run. Trial on a 9,562-token prompt: Ultra 17 s, Super 7 s on OpenRouter; GLM 5.3 and Gemma 4 31B refused (429, rate-limited upstream). The key has no credit bought (about 50 free requests a day), so they are backups only | config/routes.yaml; ledger/larkspur-pantry-c6d4cb.jsonl (stage fix, 1032.24 s) |
+| 2026-12-18 | large and examiner: Nemotron 3 Ultra paid on OpenRouter (":nitro", its own key on an account with credit) as the last backup, after Kimi; a backup whose key is not set is skipped | Run 2 of the Final: NVIDIA's Ultra stopped answering, and the second fix went through every backup and took 1,368 s (ledger), so only 3 fix rounds fit before the release deadline. The front door's log (not in the repository) shows why: the free Ultra was rate-limited (429), the free Super ran out of tokens after 411 s, and Kimi failed twice (500) before answering after 659 s | Not measured in a Sim Hours run yet. Trial 2026-12-18 on the same 9,566-token prompt as the free models: 7.1 s, 839 tokens out, $0.0078 as OpenRouter reported it (free Ultra: 17 s). At $0.30 in and $1.20 out per million tokens a fix call of about 20,000 tokens in and 15,000 out costs about $0.024; the key's limit is $3 a week | config/routes.yaml; ledger/larkspur-pantry-ec092e.jsonl (stage fix: the models that answered and the seconds); tests/test_harness.py::test_a_backup_whose_key_is_not_set_is_skipped |
 <!-- END GENERATED -->

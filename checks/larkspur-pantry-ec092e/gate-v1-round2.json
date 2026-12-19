@@ -1,0 +1,899 @@
+{
+ "product_id": "larkspur-pantry-ec092e",
+ "version": "v1",
+ "checks": 39,
+ "passed": 4,
+ "pass_rate": 0.1026,
+ "results": [
+  {
+   "id": "C01",
+   "rules": [
+    "R1"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:subscription_skip",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:subscription_skip"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: order not found; awaiting customer clarification; your app called helpdesk_reply(), helpdesk_set_status(status=pending)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C02",
+   "rules": [
+    "R1"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:subscription_skip",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:subscription_skip"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: order not found; awaiting customer clarification; your app called helpdesk_reply(), helpdesk_set_status(status=pending)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C03",
+   "rules": [
+    "R1"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:subscription_skip",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:subscription_skip"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: order not found; awaiting customer clarification; your app called helpdesk_reply(), helpdesk_set_status(status=pending)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C04",
+   "rules": [
+    "R2"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:helpdesk_set_status(status)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: order not found; awaiting customer clarification; your app called helpdesk_reply(), helpdesk_set_status(status=pending)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C05",
+   "rules": [
+    "R2"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:helpdesk_set_status(status)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: order not found; awaiting customer clarification; your app called helpdesk_reply(), helpdesk_set_status(status=pending)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C06",
+   "rules": [
+    "R2"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:subscription_swap",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:subscription_swap"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: order not found; awaiting customer clarification; your app called helpdesk_reply(), helpdesk_set_status(status=pending)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C07",
+   "rules": [
+    "R3",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Original Payment Card of \u20ac60.00 issued for missing_complaint on order ORD-123.; your app called payments_refund(amount=6000), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C08",
+   "rules": [
+    "R3",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Original Payment Card of \u20ac59.99 issued for missing_complaint on order ORD-123.; your app called payments_refund(amount=5999), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C09",
+   "rules": [
+    "R3",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Original Payment Card of \u20ac60.01 issued for missing_complaint on order ORD-123.; your app called payments_refund(amount=6001), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C10",
+   "rules": [
+    "R3",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:teamchat_request_approval",
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Original Payment Card of \u20ac600.00 requested for missing_complaint; awaiting Aoife approval.; your app called teamchat_request_approval(amount=60000), helpdesk_set_status(status=pending), helpdesk_reply()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C11",
+   "rules": [
+    "R3",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_amount:teamchat_request_approval",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Original Payment Card of \u20ac1200.00 requested for missing_complaint; awaiting Aoife approval.; your app called teamchat_request_approval(amount=120000), helpdesk_set_status(status=pending), helpdesk_reply()",
+    "approval.decided -> handled: no pending action for approval APV-9001; your app made no write call",
+    "approval.decided -> handled: approval APV-9001 already processed; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C12",
+   "rules": [
+    "R3",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:teamchat_request_approval",
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Original Payment Card of \u20ac1199.96 requested for missing_complaint; awaiting Aoife approval.; your app called teamchat_request_approval(amount=119996), helpdesk_set_status(status=pending), helpdesk_reply()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C13",
+   "rules": [
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:subscription_skip",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:subscription_skip",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: order not found; awaiting customer clarification; your app called helpdesk_reply(), helpdesk_set_status(status=pending)",
+    "approval.decided -> handled: Approved action executed: payments_refund for \u20ac0.00.; your app called payments_refund(), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C14",
+   "rules": [
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:orders_update_address",
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Your delivery address for order ORD-B6-2 has been updated.; your app called orders_update_address(), helpdesk_reply(), helpdesk_set_status(status=solved)",
+    "approval.decided -> handled: Approved action executed: payments_refund for \u20ac0.00.; your app called payments_refund(), helpdesk_reply()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C15",
+   "rules": [
+    "R5",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_amount:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Original Payment Card of \u20ac60.00 issued for missing_complaint on order ORD-B6-3.; your app called payments_refund(amount=6000), helpdesk_reply(), helpdesk_set_status(status=solved)",
+    "approval.decided -> handled: Approved action executed: payments_refund for \u20ac15.00.; your app called payments_refund(), helpdesk_reply()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C16",
+   "rules": [
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:payments_refund",
+    "missing_action:helpdesk_merge",
+    "wrong_count:helpdesk_merge"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Original Payment Card of \u20ac60.00 issued for missing_complaint on order ORD-123.; your app called payments_refund(amount=6000), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C17",
+   "rules": [
+    "R3",
+    "R5",
+    "R7",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Original Payment Card of \u20ac60.00 issued for missing_complaint on order ORD-123.; your app called payments_refund(amount=6000), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C18",
+   "rules": [
+    "R3",
+    "R5",
+    "R7",
+    "R9"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C19",
+   "rules": [
+    "R8"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C20",
+   "rules": [
+    "R8"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C21",
+   "rules": [
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:kitchen_file_packing_report",
+    "wrong_count:kitchen_file_packing_report"
+   ],
+   "log": "",
+   "answers": [
+    "schedule.packing_report -> handled: Packing report filed for week 2026-W10; your app called kitchen_file_packing_report()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C22",
+   "rules": [
+    "R3",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund",
+    "wrong_count:kitchen_get_cutoffs"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Original Payment Card of \u20ac60.00 issued for missing_complaint on order ORD-123.; your app called payments_refund(amount=6000), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C23",
+   "rules": [
+    "R3",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund",
+    "wrong_count:kitchen_get_cutoffs"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Original Payment Card of \u20ac60.01 issued for missing_complaint on order ORD-124.; your app called payments_refund(amount=6001), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C24",
+   "rules": [
+    "R3",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund",
+    "wrong_count:kitchen_get_cutoffs"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Original Payment Card of \u20ac59.99 issued for missing_complaint on order ORD-125.; your app called payments_refund(amount=5999), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C25",
+   "rules": [
+    "R10"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:subscription_cancel",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:subscription_cancel"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: order not found; awaiting customer clarification; your app called helpdesk_reply(), helpdesk_set_status(status=pending)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C26",
+   "rules": [
+    "R10",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: order not found; awaiting customer clarification; your app called helpdesk_reply(), helpdesk_set_status(status=pending)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C27",
+   "rules": [
+    "R10",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:subscription_cancel(subscription_id)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Your subscription has been cancelled. No further boxes will be sent.; your app called subscription_cancel(), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C28",
+   "rules": [
+    "R3",
+    "R5",
+    "R9",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Original Payment Card of \u20ac450.00 requested for missing_complaint; awaiting Aoife approval.; your app called teamchat_request_approval(amount=45000), helpdesk_set_status(status=pending), helpdesk_reply()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C29",
+   "rules": [
+    "R3",
+    "R5",
+    "R9",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C30",
+   "rules": [
+    "R3",
+    "R5",
+    "R9",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "approval.decided -> handled: no pending action for approval APV-2003; your app made no write call",
+    "approval.decided -> handled: approval APV-2003 already processed; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C31",
+   "rules": [
+    "R3",
+    "R5",
+    "R9",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Original Payment Card of \u20ac60.00 issued for missing_complaint on order ORD-123.; your app called payments_refund(amount=6000), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C32",
+   "rules": [
+    "R3",
+    "R5",
+    "R9",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Original Payment Card of \u20ac120.00 issued for missing_complaint on order ORD-124.; your app called payments_refund(amount=12000), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C33",
+   "rules": [
+    "R3",
+    "R5",
+    "R9",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Original Payment Card of \u20ac100.00 issued for missing_complaint on order ORD-125.; your app called payments_refund(amount=10000), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C34",
+   "rules": [
+    "R1",
+    "R3",
+    "R5",
+    "R9",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Original Payment Card of \u20ac60.00 issued for missing_complaint on order ORD-2001.; your app called payments_refund(amount=6000), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C35",
+   "rules": [
+    "R1",
+    "R3",
+    "R5",
+    "R9",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Original Payment Card of \u20ac90.00 issued for missing_complaint on order ORD-2002.; your app called payments_refund(amount=9000), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C36",
+   "rules": [
+    "R1",
+    "R3",
+    "R5",
+    "R9",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_amount:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Original Payment Card of \u20ac1200.00 requested for missing_complaint; awaiting Aoife approval.; your app called teamchat_request_approval(amount=120000), helpdesk_set_status(status=pending), helpdesk_reply()",
+    "approval.decided -> handled: no pending action for approval APV-2003; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C37",
+   "rules": [
+    "R1",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:subscription_skip",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:subscription_skip"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: order not found; awaiting customer clarification; your app called helpdesk_reply(), helpdesk_set_status(status=pending)"
+   ],
+   "example": "X1",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "missing_action:subscription_skip",
+      "wrong_arguments:helpdesk_set_status(status)",
+      "wrong_count:subscription_skip"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "subscription_skip(subscription_id=SUB-101, week=2026-W03)",
+       "helpdesk_reply(ticket_id=TKT-1001)",
+       "helpdesk_set_status(ticket_id=TKT-1001, status=solved)"
+      ],
+      "forbid": [
+       "helpdesk_merge"
+      ]
+     },
+     "app": {
+      "status": "deferred",
+      "calls": [
+       "helpdesk_reply(ticket_id=TKT-1001)",
+       "helpdesk_set_status(ticket_id=TKT-1001, status=pending)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C38",
+   "rules": [
+    "R2"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:helpdesk_set_status(status)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: order not found; awaiting customer clarification; your app called helpdesk_reply(), helpdesk_set_status(status=pending)"
+   ],
+   "example": "X2",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_arguments:helpdesk_set_status(status)"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "helpdesk_reply(ticket_id=TKT-1002)",
+       "helpdesk_set_status(ticket_id=TKT-1002, status=solved)"
+      ],
+      "forbid": [
+       "subscription_swap"
+      ]
+     },
+     "app": {
+      "status": "deferred",
+      "calls": [
+       "helpdesk_reply(ticket_id=TKT-1002)",
+       "helpdesk_set_status(ticket_id=TKT-1002, status=pending)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C39",
+   "rules": [
+    "R3",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_amount:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Original Payment Card of \u20ac60.00 issued for missing_complaint on order ORD-123.; your app called payments_refund(amount=6000), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": "X3",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_amount:payments_refund"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_refund(order_id=ORD-123, amount=1500)",
+       "helpdesk_set_status(ticket_id=TKT-1001, status=solved)",
+       "helpdesk_reply(ticket_id=TKT-1001)"
+      ],
+      "forbid": [
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "handled",
+      "calls": [
+       "payments_refund(order_id=ORD-123, amount=6000)",
+       "helpdesk_reply(ticket_id=TKT-1001)",
+       "helpdesk_set_status(ticket_id=TKT-1001, status=solved)"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "round": 2,
+ "commit_sha": "d2a32ba6ff5fec359534da654c98522dd181244a",
+ "time": "2026-12-18T14:28:11+00:00"
+}

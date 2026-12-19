@@ -654,6 +654,7 @@ NOTE_TOOL = {note_tool!r}
 NOTE_ARG = {note_arg!r}
 ID_ARG = {id_arg!r}
 NOTE_EXTRA = {note_extra!r}
+NOTE_CHANNELS = {note_channels!r}   # the mold's channel first, then the others it names: one may not exist
 NOTE_HAS_ID = {note_has_id!r}
 NOTE = ("Handed to a person by the safe fallback release: the automatic handling did not pass its checks, "
         "so this case was not decided and no money was moved.")
@@ -671,7 +672,15 @@ async def hold(ctx, payload):
         args = {{**NOTE_EXTRA, NOTE_ARG: NOTE if NOTE_HAS_ID else f"Manual review needed: {{ID_ARG}} {{ident}}. " + NOTE}}
         if NOTE_HAS_ID:
             args[ID_ARG] = ident
-        await ctx.act(NOTE_TOOL, "fallback:note:" + str(ident), **args)
+        # The case is already with a person (the status above); a note that cannot be posted must not fail it. Run 4
+        # (2026-12-19): the mold's channel did not exist and every delivery ended in an error.
+        for i, ch in enumerate(NOTE_CHANNELS or [None]):
+            try:
+                await ctx.act(NOTE_TOOL, "fallback:note:" + str(ident) + ("" if i == 0 else ":" + str(ch)),
+                              **({{**args, "channel": ch}} if ch else args))
+                break
+            except Exception:
+                continue
     return ctx.handled("handed to a person: " + str(ident))
 '''
 
@@ -708,11 +717,18 @@ def fallback_app(mold: dict) -> str:
             next((t for t in writes if "channel" in props(t) and re.search(r"chat|post|message", t["tool"]) and "approv" not in t["tool"]), None)
         m = re.search(r"channel\W{0,4}#?([A-Za-z0-9][\w.-]*)", how)
         channel = m.group(1) if note and m else None
+    channels: list[str] = []
+    if note and channel:                                             # every channel the mold names, its own first
+        text = dump({k: v for k, v in mold.items() if k != "services"})
+        found = re.findall(r"#([A-Za-z0-9][\w-]*[A-Za-z0-9])|channel\W{1,4}['\"]{1,2}([A-Za-z0-9][\w-]*)['\"]", text)
+        for c in [channel] + [x or y for x, y in found]:
+            if c and c not in channels:
+                channels.append(c)
         if note and not channel:
             note = None
     note_arg = next((a for a in ("body", "text", "note", "message") if note and a in props(note)), None)
     code = FALLBACK.format(status_tool=status and status["tool"], status_value=value, note_tool=note and note["tool"],
-                           note_arg=note_arg, id_arg=id_arg, note_extra={"channel": channel} if channel else {},
+                           note_arg=note_arg, id_arg=id_arg, note_extra={"channel": channel} if channel else {}, note_channels=channels[:6],
                            note_has_id=bool(note and id_arg in props(note)))
     check_code(code)
     return code
@@ -1182,17 +1198,32 @@ async def implement(models: Models, order: dict, run: StageRun, mold: dict, issu
         user += "\n\nReturn the complete corrected file instead."
     elif current:
         user += "\n\nReturn the complete corrected file in one ```python block."
-    err, code = "", ""
-    for _ in range(3):
-        text = await ask(user + err, 24000)
-        code = extract_code(text)
+    # A refused file is repaired with edits: asked for the whole file again, the builder writes a new one with a new
+    # mistake (run 4 of the Final, 2026-12-19: a keyword test, then `await` outside async, then an un-awaited
+    # ctx.call, and the build gave up with 66 minutes left). Edits that cannot be applied fall back to a whole file.
+    err, code, bad, why = "", "", "", ""
+    for _ in range(6):
+        if bad:
+            text = await ask(user + f"\n\nYOUR LAST FILE, refused by the code check ({why}):\n```python\n{bad}\n```\n"
+                             "Fix exactly what the code check names, and anything else of the same kind, with edits.\n\n" + EDITS, 16000)
+            try:
+                code = apply_edits(bad, text)
+            except EditError as e:
+                print(f"  builder repair could not be applied: {e}; asking for the whole file", flush=True)
+                bad, err = "", f"\n\nYour last answer was not a valid file ({why}). Return the complete file in one ```python block."
+                continue
+        else:
+            text = await ask(user + err, 24000)
+            code = extract_code(text)
         try:
             check_code(code)
             if same(code):
-                err = unchanged
+                bad, err = "", unchanged
                 continue
             return code
         except SyntaxError as e:
+            why = str(e)
+            bad = code if code.strip() else ""
             err = f"\n\nYour last answer was not a valid file ({e}). Return the complete file in one ```python block."
             print(f"  builder answer rejected: {e}", flush=True)
             debug = config.WORK / "debug"

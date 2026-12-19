@@ -761,3 +761,63 @@ def test_a_read_the_check_never_answered_is_filled_from_the_reference_record_und
     assert check["world"]["orders_get"] == [{"when": {"order_id": "ord_789"}, "result": {"order_id": "ord_789", "customer": "c@x", "total": 4500}}]
     assert check["filled"] == ["orders_get"] and "filled" not in given            # a tool the check answered is left alone
     assert "payments_refund" not in check["world"]                                    # never a write tool
+
+
+def test_a_first_build_refused_by_the_code_check_is_repaired_with_edits_not_rewritten(tmp_path, monkeypatch):
+    import asyncio
+    from harness import config, stages
+    monkeypatch.setattr(config, "WORK", tmp_path)
+    bad = "from kit import handler\n\n\n@handler('ticket.created')\nasync def on(ctx, payload):\n    t = ctx.call('helpdesk_get_ticket', ticket_id='T1')\n    return ctx.handled('ok')\n"
+    fix = ("<<<<<<< SEARCH\n    t = ctx.call('helpdesk_get_ticket', ticket_id='T1')\n=======\n"
+           "    t = await ctx.call('helpdesk_get_ticket', ticket_id='T1')\n>>>>>>> REPLACE")
+    asked = []
+
+    class M:
+        last_model, last_finish = "builder", "stop"
+
+        async def chat(self, stage, order, run, system, user, avoid=frozenset(), max_tokens=0, **kw):
+            asked.append("YOUR LAST FILE, refused by the code check" in user)
+            return fix if asked[-1] else f"```python\n{bad}```"
+
+    run = type("R", (), {"stage": "implement", "calls": 1})()
+    code = asyncio.run(stages.implement(M(), {"order_id": "o"}, run, {"rules": []}, [{"title": "t"}]))
+    assert "await ctx.call" in code
+    assert asked == [False, True]          # one whole file, then one repair of that file: run 4 asked three whole files
+
+
+def test_the_fallback_hands_a_case_over_even_when_its_note_channel_does_not_exist(monkeypatch, tmp_path):
+    import asyncio
+    from harness import kit, stages
+    from harness.kit import serve
+    from harness.kit.mcpx import ToolError
+    mold = {"hand_to_person": "Call teamchat_post to channel 'customer-care' with the ticket id; Tomás reads #office-orders",
+            "services": [{"tool": "helpdesk_set_status", "writes": True, "description": "Set status",
+                          "input_schema": {"properties": {"ticket_id": {}, "status": {"enum": ["open", "pending", "solved"]}}}},
+                         {"tool": "teamchat_post", "writes": True, "description": "Post to a channel",
+                          "input_schema": {"properties": {"channel": {}, "text": {}}}}]}
+    code = stages.fallback_app(mold)
+    assert "NOTE_CHANNELS = ['customer-care', 'office-orders']" in code
+    import sys
+    monkeypatch.setitem(sys.modules, "kit", kit)         # the app imports `kit`, as in a product repository
+    monkeypatch.setenv("KIT_WORLD_URL", "http://127.0.0.1:9/mcp")
+    monkeypatch.setenv("KIT_STATE", str(tmp_path / "state.db"))
+    monkeypatch.setenv("KIT_GUARD", '{"money_tools": {}, "approval_limit": 250}')
+    for live in ({"office-orders"}, set()):          # the second channel exists; then none does
+        rt = kit.Runtime()
+        done = []
+
+        async def world_call(tool, args, live=live):
+            if tool == "teamchat_post" and args["channel"] not in live:
+                raise ToolError({"error": "channel_unknown"})   # run 4: every delivery ended in this error
+            done.append((tool, args.get("channel") or args.get("status")))
+            return {"ok": True}
+        monkeypatch.setattr(rt.world, "call", world_call)
+        monkeypatch.setattr(serve, "rt", rt)
+        monkeypatch.setattr(kit, "HANDLERS", {})
+        exec(compile(code, "fallback", "exec"), {"__name__": "fallback_app"})
+        out = asyncio.run(serve.run_once({"request_id": "r1", "kind": "ticket.created", "virtual_now": "2026-01-16T10:00:00Z",
+                                          "payload": {"ticket_id": "LK-1"}}))
+        assert out["status"] == "handled" and not out.get("error")
+        assert ("helpdesk_set_status", "pending") in done
+        assert [d for d in done if d[0] == "teamchat_post"] == ([("teamchat_post", "office-orders")] if live else [])
+        (tmp_path / "state.db").unlink()

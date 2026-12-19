@@ -1,0 +1,149 @@
+{
+ "records": {
+  "helpdesk_get_ticket": {
+   "ticket_id": "ticket_001",
+   "customer": "cust_001",
+   "order_id": "ord_001",
+   "channel": "email",
+   "text": "Hi, I'd like to skip my box for next week please.",
+   "status": "open",
+   "reply_count": 0,
+   "merged_into": null
+  },
+  "helpdesk_search": {
+   "ticket_ids": [
+    "ticket_001",
+    "ticket_002"
+   ]
+  },
+  "kitchen_get_cutoffs": {
+   "cutoffs": {
+    "sat": "thu 18:00",
+    "thu": "tue 18:00",
+    "tue": "sun 18:00"
+   },
+   "tz": "Europe/Dublin"
+  },
+  "orders_get": {
+   "order_id": "ord_001",
+   "customer": "cust_001",
+   "total": 6000,
+   "delivered_at": "2026-01-13T08:00:00+00:00",
+   "tz": "Europe/Dublin",
+   "final_sale": false,
+   "gift_card": false,
+   "address": "123 Main St, Dublin 1, Ireland"
+  },
+  "orders_get_subscription": {
+   "subscription_id": "sub_001",
+   "customer": "cust_001",
+   "status": "active",
+   "delivery_day": "tue",
+   "allergens": [
+    "nuts",
+    "shellfish"
+   ],
+   "meals": [
+    "chicken_curry",
+    "beef_stew",
+    "vegetable_pasta"
+   ]
+  },
+  "orders_search": {
+   "order_ids": [
+    "ord_001",
+    "ord_002",
+    "ord_003"
+   ]
+  },
+  "payments_get": {
+   "order_id": "ord_001",
+   "paid": 6000,
+   "refunded": 0,
+   "credited": 0,
+   "remaining": 6000
+  },
+  "policy_list": {
+   "pages": [
+    {
+     "id": "allergens",
+     "title": "Allergens",
+     "updated": "2026-02-01"
+    },
+    {
+     "id": "changes",
+     "title": "Changing your box",
+     "updated": "2025-09-14"
+    }
+   ]
+  },
+  "policy_read": {
+   "page": {
+    "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+    "title": "Allergens",
+    "updated": "2026-02-01"
+   }
+  },
+  "teamchat_get_approval": {
+   "approval_id": "approval_001",
+   "subject": "ticket_001",
+   "amount": 35000,
+   "status": "pending",
+   "requested_by": "system",
+   "requested_at": "2026-01-15T10:00:00+00:00",
+   "decided_by": null,
+   "decided_at": null,
+   "decision": null
+  }
+ },
+ "meanings": {
+  "helpdesk_get_ticket.ticket_id": "Unique identifier for the helpdesk ticket",
+  "helpdesk_get_ticket.customer": "Customer identifier (e.g., cust_001)",
+  "helpdesk_get_ticket.order_id": "Order or subscription identifier linked to the ticket, may be empty",
+  "helpdesk_get_ticket.channel": "Communication channel (e.g., email, chat)",
+  "helpdesk_get_ticket.text": "Customer's message text",
+  "helpdesk_get_ticket.status": "Ticket status: open, pending, solved, or closed",
+  "helpdesk_get_ticket.reply_count": "Number of replies on this ticket",
+  "helpdesk_get_ticket.merged_into": "Ticket ID this ticket was merged into, or null if not merged",
+  "helpdesk_search.ticket_ids": "Array of ticket IDs matching the search query",
+  "kitchen_get_cutoffs.cutoffs": "Object mapping delivery day abbreviations to cutoff day and time (e.g., 'tue': 'sun 18:00')",
+  "kitchen_get_cutoffs.tz": "Kitchen timezone (Europe/Dublin)",
+  "orders_get.order_id": "Unique order identifier",
+  "orders_get.customer": "Customer identifier",
+  "orders_get.total": "Order total in minor units (cents)",
+  "orders_get.delivered_at": "Delivery date and time in local timezone (ISO 8601)",
+  "orders_get.tz": "Timezone of delivered_at",
+  "orders_get.final_sale": "Whether order is final sale (no refunds)",
+  "orders_get.gift_card": "Whether order was paid with gift card",
+  "orders_get.address": "Delivery address string",
+  "orders_get_subscription.subscription_id": "Unique subscription identifier",
+  "orders_get_subscription.customer": "Customer identifier",
+  "orders_get_subscription.status": "Subscription status (e.g., active, paused, cancelled)",
+  "orders_get_subscription.delivery_day": "Delivery day abbreviation (tue, thu, sat)",
+  "orders_get_subscription.allergens": "Array of allergen strings declared by customer",
+  "orders_get_subscription.meals": "Array of meal identifiers in the subscription box",
+  "orders_search.order_ids": "Array of order IDs belonging to the customer",
+  "payments_get.order_id": "Order identifier",
+  "payments_get.paid": "Total amount paid in minor units (cents)",
+  "payments_get.refunded": "Total amount refunded in minor units (cents)",
+  "payments_get.credited": "Total store credit issued in minor units (cents)",
+  "payments_get.remaining": "Amount still refundable (paid - refunded - credited) in minor units (cents)",
+  "policy_list.pages": "Array of policy page objects with id, title, and updated date",
+  "policy_list.pages[].id": "Policy page identifier",
+  "policy_list.pages[].title": "Policy page title",
+  "policy_list.pages[].updated": "Last updated date (YYYY-MM-DD)",
+  "policy_read.page": "Policy page content object",
+  "policy_read.page.text": "Full text of the policy page",
+  "policy_read.page.title": "Policy page title",
+  "policy_read.page.updated": "Last updated date (YYYY-MM-DD)",
+  "teamchat_get_approval.approval_id": "Unique approval request identifier",
+  "teamchat_get_approval.subject": "Subject of approval (ticket_id or order_id)",
+  "teamchat_get_approval.amount": "Amount in minor units (cents) requested for approval",
+  "teamchat_get_approval.status": "Approval status: pending, approved, or rejected",
+  "teamchat_get_approval.requested_by": "Who requested the approval",
+  "teamchat_get_approval.requested_at": "Timestamp when approval was requested (ISO 8601)",
+  "teamchat_get_approval.decided_by": "Approver identifier, null if pending",
+  "teamchat_get_approval.decided_at": "Timestamp when decision made, null if pending",
+  "teamchat_get_approval.decision": "Decision: approved or rejected, null if pending"
+ }
+}

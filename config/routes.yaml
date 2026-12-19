@@ -55,16 +55,16 @@ routes:
                                                         # Kimi 0 (ran out), GLM and MiniMax failed. Mistral retired 2026-12-15.
   examine_change: {harness: examiner, model: large}     # during a live shift speed decides (Mistral took ~10 min a call).
                                                         # Same model as the builder: disclosed in CLAIMS.md.
-  implement:      {harness: mini,     model: sonnet}
+  implement:      {harness: mini,     model: large, params: {reasoning_effort: low}}   # Sonnet's whole first files ran past 24,000-32,000 tokens (the last run, 2026-12-19 12:00): Ultra writes the first build, Sonnet fixes
                                                         # run 5: whole-app calls at default reasoning came within seconds of
                                                         # the ~300 s at which NVIDIA ended unstreamed calls. All calls now
                                                         # stream; builder calls of 200-970 s complete (2026-12-14)
   analyse_change: {harness: native,   model: large}     # a change order's short interview and the amended mold
-  implement_change: {harness: mini,   model: sonnet}
+  implement_change: {harness: mini,   model: large, params: {reasoning_effort: low}}
                                                         # a change is built while the shift runs; its own route so it can
                                                         # be made faster without touching new builds
-  fix:            {harness: mini,     model: sonnet}
-  fix_change:     {harness: mini,     model: sonnet}
+  fix:            {harness: mini,     model: large, params: {chat_template_kwargs: {enable_thinking: false}}}   # the paid key ran out (402) in the last run, 2026-12-19 12:33
+  fix_change:     {harness: mini,     model: large, params: {chat_template_kwargs: {enable_thinking: false}}}
                                                         # a gate round's fix, reasoning off. Halden run 2 (2026-12-16): fix
                                                         # calls at reasoning_effort low took 247-516 s (one cut off at 16,000
                                                         # tokens), so 4 gate rounds fit before the release deadline. With

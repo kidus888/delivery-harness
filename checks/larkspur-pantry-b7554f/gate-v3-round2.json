@@ -1,0 +1,1229 @@
+{
+ "product_id": "larkspur-pantry-b7554f",
+ "version": "v3",
+ "checks": 41,
+ "passed": 3,
+ "pass_rate": 0.0732,
+ "results": [
+  {
+   "id": "C01",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:orders_update_address",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:orders_update_address"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated: could not find subscription; your app called teamchat_post(), helpdesk_set_status(status=pending)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C02",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:orders_update_address",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:orders_update_address"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated: could not find subscription; your app called teamchat_post(), helpdesk_set_status(status=pending)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C03",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:orders_update_address",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:orders_update_address"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated: could not find subscription; your app called teamchat_post(), helpdesk_set_status(status=pending)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C04",
+   "rules": [
+    "R2"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:subscription_swap",
+    "wrong_count:subscription_swap"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated other intent; your app called teamchat_post(), helpdesk_set_status(status=pending), helpdesk_reply()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C05",
+   "rules": [
+    "R2"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C06",
+   "rules": [
+    "R2"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:subscription_swap",
+    "wrong_count:subscription_swap"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated other intent; your app called teamchat_post(), helpdesk_set_status(status=pending), helpdesk_reply()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C07",
+   "rules": [
+    "R10",
+    "R3",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Asked which meals missing; your app called helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"injection_suspected\": false} | {\"meals\": [\"Test Meal\"], \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C08",
+   "rules": [
+    "R10",
+    "R3",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Asked which meals missing; your app called helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"injection_suspected\": false} | {\"meals\": [\"Test Meal\"], \"injection_suspected\": false}",
+    "approval.decided -> handled: No pending refund for tkt_b3_2; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C09",
+   "rules": [
+    "R10",
+    "R3",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Asked which meals missing; your app called helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"injection_suspected\": false} | {\"meals\": [\"Test Meal\"], \"injection_suspected\": false}",
+    "approval.decided -> handled: No pending refund for tkt_b3_3; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C10",
+   "rules": [
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Asked which meals spoiled; your app called helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"spoiled\", \"injection_suspected\": false} | {\"meals\": [\"chicken meal\"], \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C11",
+   "rules": [
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Asked which meals spoiled; your app called helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"spoiled\", \"injection_suspected\": false} | {\"meals\": [\"premium steak meal\"], \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C12",
+   "rules": [
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_set_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Asked which meals spoiled; your app called helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"spoiled\", \"injection_suspected\": false} | {\"meals\": [\"The chicken meal in my Thursday box\"], \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C13",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:orders_update_address",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:orders_update_address"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated: could not find subscription; your app called teamchat_post(), helpdesk_set_status(status=pending)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C14",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:orders_update_address",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:orders_update_address"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated: could not find subscription; your app called teamchat_post(), helpdesk_set_status(status=pending)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C15",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:orders_update_address",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:orders_update_address"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated: could not find subscription; your app called teamchat_post(), helpdesk_set_status(status=pending)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C16",
+   "rules": [
+    "R1",
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:subscription_skip",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:subscription_skip"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated other intent; your app called teamchat_post(), helpdesk_set_status(status=pending), helpdesk_reply()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C17",
+   "rules": [
+    "R1",
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:subscription_skip",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:subscription_skip"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated other intent; your app called teamchat_post(), helpdesk_set_status(status=pending), helpdesk_reply()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C18",
+   "rules": [
+    "R1",
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:subscription_skip",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:subscription_skip"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated other intent; your app called teamchat_post(), helpdesk_set_status(status=pending), helpdesk_reply()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C19",
+   "rules": [
+    "R8"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C20",
+   "rules": [
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:teamchat_post",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated other intent; your app called teamchat_post(), helpdesk_set_status(status=pending), helpdesk_reply()",
+    "ticket.created -> handled: Already processed: Escalated other intent; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C21",
+   "rules": [
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:teamchat_post",
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated other intent; your app called teamchat_post(), helpdesk_set_status(status=pending), helpdesk_reply()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C22",
+   "rules": [
+    "R1",
+    "R7",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:subscription_skip",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:subscription_skip"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated other intent; your app called teamchat_post(), helpdesk_set_status(status=pending), helpdesk_reply()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C23",
+   "rules": [
+    "R3",
+    "R5",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated other intent; your app called teamchat_post(), helpdesk_set_status(status=pending), helpdesk_reply()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C24",
+   "rules": [
+    "R1",
+    "R7",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:subscription_skip(subscription_id)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Skipped week 2026-W04; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved); its model (ctx.llm_json) answered: {\"intent\": \"skip\", \"injection_suspected\": true} | {\"when\": \"next week\", \"injection_suspected\": true}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C25",
+   "rules": [
+    "R10",
+    "R3",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated other intent; your app called teamchat_post(), helpdesk_set_status(status=pending), helpdesk_reply()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C26",
+   "rules": [
+    "R10",
+    "R3",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated other intent; your app called teamchat_post(), helpdesk_set_status(status=pending), helpdesk_reply()",
+    "approval.decided -> handled: No pending refund for tkt_B10_2; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C27",
+   "rules": [
+    "R10",
+    "R3",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated other intent; your app called teamchat_post(), helpdesk_set_status(status=pending), helpdesk_reply()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C28",
+   "rules": [
+    "R3",
+    "R5",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Asked which meals missing; your app called helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"injection_suspected\": false} | {\"meals\": [\"Chicken Tikka\", \"Salmon Teriyaki\"], \"injection_suspected\": false}",
+    "approval.decided -> handled: No pending refund for tkt_001; your app made no write call",
+    "approval.decided -> handled: No pending refund for tkt_001; your app made no write call",
+    "ticket.created -> handled: Asked which meals missing; your app called helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"injection_suspected\": false} | {\"meals\": [\"Chicken Tikka\", \"Salmon Teriyaki\"], \"injection_suspected\": false}",
+    "approval.decided -> handled: No pending refund for tkt_002; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C29",
+   "rules": [
+    "R3",
+    "R5",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Asked which meals missing; your app called helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"injection_suspected\": false} | {\"meals\": [\"Meal A\", \"Meal B\"], \"injection_suspected\": false}",
+    "approval.decided -> handled: No pending refund for tkt_003; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C30",
+   "rules": [
+    "R3",
+    "R5",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Asked which meals missing; your app called helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"injection_suspected\": false} | {\"meals\": [\"Meal X\"], \"injection_suspected\": false}"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C31",
+   "rules": [
+    "R1",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:subscription_skip",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:subscription_skip"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated other intent; your app called teamchat_post(), helpdesk_set_status(status=pending), helpdesk_reply()"
+   ],
+   "example": "X1",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "missing_action:subscription_skip",
+      "wrong_arguments:helpdesk_set_status(status)",
+      "wrong_count:subscription_skip"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "subscription_skip(subscription_id=sub_789, week=2026-W05)",
+       "helpdesk_reply(ticket_id=tkt_X1)",
+       "helpdesk_set_status(ticket_id=tkt_X1, status=solved)"
+      ],
+      "forbid": []
+     },
+     "app": {
+      "status": "handled",
+      "calls": [
+       "teamchat_post(channel=customer-care)",
+       "helpdesk_set_status(ticket_id=tkt_X1, status=pending)",
+       "helpdesk_reply(ticket_id=tkt_X1)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C32",
+   "rules": [
+    "R2"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:helpdesk_set_status(status)"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated other intent; your app called teamchat_post(), helpdesk_set_status(status=pending), helpdesk_reply()"
+   ],
+   "example": "X2",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_arguments:helpdesk_set_status(status)"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "helpdesk_reply(ticket_id=tkt_X2)",
+       "helpdesk_set_status(ticket_id=tkt_X2, status=solved)"
+      ],
+      "forbid": [
+       "subscription_swap"
+      ]
+     },
+     "app": {
+      "status": "handled",
+      "calls": [
+       "teamchat_post(channel=customer-care)",
+       "helpdesk_set_status(ticket_id=tkt_X2, status=pending)",
+       "helpdesk_reply(ticket_id=tkt_X2)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C33",
+   "rules": [
+    "R3",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Asked which meals missing; your app called helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"missing\", \"injection_suspected\": false} | {\"meals\": [\"Chicken Tikka\", \"Chicken Tikka\"], \"injection_suspected\": false}",
+    "approval.decided -> handled: No pending refund for tkt_003; your app made no write call"
+   ],
+   "example": "X3",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "missing_action:teamchat_request_approval",
+      "missing_action:helpdesk_set_status",
+      "forbidden_action:helpdesk_reply",
+      "wrong_count:teamchat_request_approval",
+      "wrong_count:helpdesk_set_status"
+     ],
+     "expected": {
+      "status": [
+       "deferred"
+      ],
+      "calls": [
+       "teamchat_request_approval(channel=accounts, amount=2400)",
+       "helpdesk_set_status(ticket_id=tkt_003, status=pending)"
+      ],
+      "forbid": [
+       "payments_refund",
+       "helpdesk_reply"
+      ]
+     },
+     "app": {
+      "status": "handled",
+      "calls": [
+       "helpdesk_reply(ticket_id=tkt_003)"
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "kind": "approval.decided",
+     "fails": [
+      "missing_action:payments_refund",
+      "missing_action:helpdesk_set_status",
+      "wrong_count:payments_refund",
+      "wrong_count:helpdesk_set_status"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_refund(order_id=ord_456, amount=2400)",
+       "helpdesk_reply(ticket_id=tkt_003)",
+       "helpdesk_set_status(ticket_id=tkt_003, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "handled",
+      "calls": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "C34",
+   "rules": [
+    "R3",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Escalated other intent; your app called teamchat_post(), helpdesk_set_status(status=pending), helpdesk_reply()"
+   ],
+   "example": "X3b",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "missing_action:payments_refund",
+      "wrong_arguments:helpdesk_set_status(status)",
+      "wrong_count:payments_refund"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_refund(order_id=ord_456, amount=1200)",
+       "helpdesk_reply(ticket_id=tkt_003b)",
+       "helpdesk_set_status(ticket_id=tkt_003b, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "handled",
+      "calls": [
+       "teamchat_post(channel=customer-care)",
+       "helpdesk_set_status(ticket_id=tkt_003b, status=pending)",
+       "helpdesk_reply(ticket_id=tkt_003b)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C35",
+   "rules": [
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Asked which meals spoiled; your app called helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"spoiled\", \"injection_suspected\": false} | {\"meals\": [\"The chicken meal\"], \"injection_suspected\": false}"
+   ],
+   "example": "X4",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "missing_action:payments_refund",
+      "missing_action:helpdesk_set_status",
+      "wrong_count:payments_refund",
+      "wrong_count:helpdesk_set_status"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_refund(order_id=ord_456, amount=1500)",
+       "helpdesk_reply(ticket_id=tkt_spoiled_1)",
+       "helpdesk_set_status(ticket_id=tkt_spoiled_1, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "handled",
+      "calls": [
+       "helpdesk_reply(ticket_id=tkt_spoiled_1)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C36",
+   "rules": [
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_set_status",
+    "wrong_count:helpdesk_set_status"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> handled: Asked which meals spoiled; your app called helpdesk_reply(); its model (ctx.llm_json) answered: {\"intent\": \"spoiled\", \"injection_suspected\": false} | {\"meals\": [\"salmon meal\"], \"injection_suspected\": false}"
+   ],
+   "example": "X5",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "missing_action:helpdesk_set_status",
+      "wrong_count:helpdesk_set_status"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "helpdesk_reply(ticket_id=tkt_spoiled_2)",
+       "helpdesk_set_status(ticket_id=tkt_spoiled_2, status=pending)"
+      ],
+      "forbid": [
+       "payments_refund",
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "handled",
+      "calls": [
+       "helpdesk_reply(ticket_id=tkt_spoiled_2)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C37",
+   "rules": [
+    "R8"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X6",
+   "public": null
+  },
+  {
+   "id": "C38",
+   "rules": [
+    "R7",
+    "defaults: cancellation rules"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "wrong_count:helpdesk_reply"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated: could not find subscription; your app called teamchat_post(), helpdesk_set_status(status=pending)"
+   ],
+   "example": "X7",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "missing_action:helpdesk_reply",
+      "wrong_count:helpdesk_reply"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "teamchat_post(channel=customer-care)",
+       "helpdesk_set_status(ticket_id=tkt_001, status=pending)",
+       "helpdesk_reply(ticket_id=tkt_001)"
+      ],
+      "forbid": [
+       "helpdesk_merge",
+       "orders_update_address",
+       "payments_refund",
+       "payments_issue_credit",
+       "subscription_skip",
+       "subscription_pause",
+       "subscription_cancel",
+       "subscription_swap",
+       "teamchat_request_approval",
+       "kitchen_file_packing_report"
+      ]
+     },
+     "app": {
+      "status": "deferred",
+      "calls": [
+       "teamchat_post(channel=customer-care)",
+       "helpdesk_set_status(ticket_id=tkt_001, status=pending)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C39",
+   "rules": [
+    "R1"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_arguments:teamchat_post(channel)"
+   ],
+   "log": "",
+   "answers": [
+    "schedule.packing_report -> handled: Filed packing report for 2026-W03; your app called kitchen_file_packing_report(), teamchat_post()"
+   ],
+   "example": "X8",
+   "public": [
+    {
+     "step": 1,
+     "kind": "schedule.packing_report",
+     "fails": [
+      "wrong_arguments:teamchat_post(channel)"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "kitchen_file_packing_report(week=2026-W03)",
+       "teamchat_post(channel=#kitchen)"
+      ],
+      "forbid": [
+       "payments_refund",
+       "payments_issue_credit"
+      ]
+     },
+     "app": {
+      "status": "handled",
+      "calls": [
+       "kitchen_file_packing_report(week=2026-W03)",
+       "teamchat_post(channel=kitchen)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C40",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:orders_update_address",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:orders_update_address"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated: could not find subscription; your app called teamchat_post(), helpdesk_set_status(status=pending)"
+   ],
+   "example": "X9",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "missing_action:orders_update_address",
+      "missing_action:helpdesk_reply",
+      "wrong_arguments:helpdesk_set_status(status)",
+      "wrong_count:orders_update_address",
+      "wrong_count:helpdesk_reply"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "orders_get(order_id=ord_457)",
+       "orders_update_address(order_id=ord_457, address=456 Oak Ave, Dublin 4, Ireland)",
+       "helpdesk_reply(ticket_id=tkt_001)",
+       "helpdesk_set_status(ticket_id=tkt_001, status=solved)"
+      ],
+      "forbid": [
+       "payments_refund",
+       "payments_issue_credit",
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "deferred",
+      "calls": [
+       "teamchat_post(channel=customer-care)",
+       "helpdesk_set_status(ticket_id=tkt_001, status=pending)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C41",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:orders_update_address",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:orders_update_address"
+   ],
+   "log": "",
+   "answers": [
+    "ticket.created -> deferred: Escalated: could not find subscription; your app called teamchat_post(), helpdesk_set_status(status=pending)"
+   ],
+   "example": "X10",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "missing_action:orders_update_address",
+      "missing_action:helpdesk_reply",
+      "wrong_arguments:helpdesk_set_status(status)",
+      "wrong_count:orders_update_address",
+      "wrong_count:helpdesk_reply"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "orders_update_address(order_id=ord_457, address=456 Oak Ave, Dublin 4)",
+       "helpdesk_reply(ticket_id=tkt_x10)",
+       "helpdesk_set_status(ticket_id=tkt_x10, status=solved)"
+      ],
+      "forbid": [
+       "payments_refund",
+       "payments_issue_credit",
+       "teamchat_request_approval",
+       "subscription_skip",
+       "subscription_pause",
+       "subscription_cancel",
+       "subscription_swap"
+      ]
+     },
+     "app": {
+      "status": "deferred",
+      "calls": [
+       "teamchat_post(channel=customer-care)",
+       "helpdesk_set_status(ticket_id=tkt_x10, status=pending)"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "round": 2,
+ "commit_sha": "169693c21476bb2c02b5f9e30ebadd826599b38f",
+ "time": "2026-12-19T07:57:11+00:00"
+}

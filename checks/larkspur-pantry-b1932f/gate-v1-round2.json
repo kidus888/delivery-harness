@@ -1,0 +1,1534 @@
+{
+ "product_id": "larkspur-pantry-b1932f",
+ "version": "v1",
+ "checks": 52,
+ "passed": 6,
+ "pass_rate": 0.1154,
+ "results": [
+  {
+   "id": "C01",
+   "rules": [
+    "R1",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:subscription_skip",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_skip",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "skip -> rejected: Missing ticket_id or subscription_id; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C02",
+   "rules": [
+    "R1",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:subscription_skip",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_skip",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "skip -> rejected: Missing ticket_id or subscription_id; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C03",
+   "rules": [
+    "R1",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:subscription_skip",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_skip",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "skip -> rejected: Missing ticket_id or subscription_id; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C04",
+   "rules": [
+    "R11",
+    "R2",
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C05",
+   "rules": [
+    "R11",
+    "R2",
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C06",
+   "rules": [
+    "R10",
+    "R11",
+    "R12",
+    "R2",
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call",
+    "approval.decided -> handled: No waiting case for this approval; your app made no write call",
+    "approval.decided -> handled: No waiting case for this approval; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C07",
+   "rules": [
+    "R11",
+    "R12",
+    "R13",
+    "R3",
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_issue_credit",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_issue_credit",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "spoiled_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C08",
+   "rules": [
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R3",
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_issue_credit",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_issue_credit",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "spoiled_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call",
+    "approval.decided -> handled: No waiting case for this approval; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C09",
+   "rules": [
+    "R11",
+    "R12",
+    "R13",
+    "R3"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "spoiled_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C10",
+   "rules": [
+    "R11",
+    "R2",
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C11",
+   "rules": [
+    "R11",
+    "R2",
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C12",
+   "rules": [
+    "R11",
+    "R2",
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C13",
+   "rules": [
+    "R1",
+    "R5",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:subscription_swap",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:subscription_swap",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "meal_swap -> rejected: Missing ticket_id, subscription_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C14",
+   "rules": [
+    "R1",
+    "R5",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "wrong_count:helpdesk_reply",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "meal_swap -> rejected: Missing ticket_id, subscription_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C15",
+   "rules": [
+    "R1",
+    "R5",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:subscription_swap",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:subscription_swap",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "meal_swap -> rejected: Missing ticket_id, subscription_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C16",
+   "rules": [
+    "R11",
+    "R2",
+    "R4",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_get_ticket",
+    "missing_action:helpdesk_merge",
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_search",
+    "missing_action:helpdesk_set_status",
+    "missing_action:orders_get",
+    "missing_action:payments_get",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_merge",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call",
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C17",
+   "rules": [
+    "R11",
+    "R2",
+    "R4",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_get_ticket",
+    "missing_action:helpdesk_merge",
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_search",
+    "missing_action:helpdesk_set_status",
+    "missing_action:orders_get",
+    "missing_action:payments_get",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_merge",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call",
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C18",
+   "rules": [
+    "R11",
+    "R2",
+    "R4",
+    "R6"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_get_ticket",
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_search",
+    "missing_action:helpdesk_set_status",
+    "missing_action:orders_get",
+    "missing_action:payments_get",
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call",
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C19",
+   "rules": [
+    "R1",
+    "R7",
+    "R9"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_get_ticket",
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_search",
+    "missing_action:helpdesk_set_status",
+    "missing_action:kitchen_get_cutoffs",
+    "missing_action:orders_get_subscription",
+    "missing_action:orders_search",
+    "missing_action:subscription_skip",
+    "wrong_count:subscription_skip",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "skip -> rejected: Missing ticket_id or subscription_id; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C20",
+   "rules": [
+    "R1",
+    "R7",
+    "R9"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_get_ticket",
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_search",
+    "missing_action:helpdesk_set_status",
+    "missing_action:kitchen_get_cutoffs",
+    "missing_action:orders_get_subscription",
+    "missing_action:orders_search",
+    "missing_action:subscription_pause",
+    "wrong_count:subscription_pause",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "pause -> rejected: Missing ticket_id or subscription_id; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C21",
+   "rules": [
+    "R1",
+    "R5",
+    "R7",
+    "R9"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_get_ticket",
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_search",
+    "missing_action:helpdesk_set_status",
+    "missing_action:kitchen_get_cutoffs",
+    "missing_action:orders_get_subscription",
+    "missing_action:orders_search",
+    "missing_action:policy_read",
+    "missing_action:subscription_swap",
+    "wrong_count:subscription_swap",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "meal_swap -> rejected: Missing ticket_id, subscription_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C22",
+   "rules": [
+    "R1",
+    "R7",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:kitchen_file_packing_report",
+    "wrong_count:kitchen_file_packing_report"
+   ],
+   "log": "",
+   "answers": [
+    "skip -> handled: Your Tuesday box for week 2026-W10 is already being packed. Skip applied to week 2026-W11.; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C23",
+   "rules": [
+    "R1",
+    "R7",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C24",
+   "rules": [
+    "R1",
+    "R7",
+    "R8"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:kitchen_file_packing_report",
+    "wrong_count:kitchen_file_packing_report"
+   ],
+   "log": "",
+   "answers": [
+    "skip -> handled: Your Tuesday box for week 2026-W10 is already being packed. Skip applied to week 2026-W11.; your app called subscription_skip(), helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C25",
+   "rules": [
+    "R11",
+    "R13",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C26",
+   "rules": [
+    "R6",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_merge",
+    "missing_action:helpdesk_set_status",
+    "wrong_count:helpdesk_merge",
+    "wrong_count:helpdesk_set_status",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C27",
+   "rules": [
+    "R11",
+    "R13",
+    "R2",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C28",
+   "rules": [
+    "R10",
+    "R11",
+    "R2",
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:teamchat_request_approval",
+    "wrong_amount:payments_refund",
+    "wrong_arguments:helpdesk_set_status(status)",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:teamchat_request_approval"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> handled: Refund of \u20ac12.50 for missing Premium Beef issued to your card. Settles in 3\u20135 business days.; your app called payments_refund(amount=1250), helpdesk_reply(), helpdesk_set_status(status=solved)",
+    "approval.decided -> handled: No waiting case for this approval; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C29",
+   "rules": [
+    "R11",
+    "R2",
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C30",
+   "rules": [
+    "R11",
+    "R2",
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C31",
+   "rules": [
+    "R10",
+    "R11",
+    "R12",
+    "R2",
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call",
+    "approval.decided -> handled: No waiting case for this approval; your app made no write call",
+    "approval.decided -> handled: No waiting case for this approval; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C32",
+   "rules": [
+    "R10",
+    "R11",
+    "R12",
+    "R3",
+    "R4",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_get_ticket",
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_search",
+    "missing_action:helpdesk_set_status",
+    "missing_action:orders_get",
+    "missing_action:payments_get",
+    "missing_action:payments_issue_credit",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_get_ticket",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_search",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:orders_get",
+    "wrong_count:payments_get",
+    "wrong_count:payments_issue_credit",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "spoiled_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call",
+    "approval.decided -> handled: No waiting case for this approval; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C33",
+   "rules": [
+    "R11",
+    "R13",
+    "R2",
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C34",
+   "rules": [
+    "R13",
+    "R5",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C35",
+   "rules": [
+    "R11",
+    "R13",
+    "R2",
+    "R4"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C36",
+   "rules": [
+    "R11",
+    "R12",
+    "R2",
+    "R4",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C37",
+   "rules": [
+    "R11",
+    "R12",
+    "R2",
+    "R4",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C38",
+   "rules": [
+    "R11",
+    "R12",
+    "R2",
+    "R4",
+    "R6",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "forbidden_action:helpdesk_reply",
+    "forbidden_action:helpdesk_set_status",
+    "missing_action:helpdesk_merge",
+    "wrong_count:helpdesk_merge",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> handled: Refund of \u20ac12.50 for missing Chicken Curry issued to your card. Settles in 3\u20135 business days.; your app called helpdesk_reply(), helpdesk_set_status(status=solved)"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C39",
+   "rules": [
+    "R10",
+    "R11",
+    "R12",
+    "R4",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call",
+    "approval.decided -> handled: No waiting case for this approval; your app made no write call",
+    "approval.decided -> handled: No waiting case for this approval; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C40",
+   "rules": [
+    "R11",
+    "R13",
+    "R2",
+    "R4",
+    "R6",
+    "R9",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C41",
+   "rules": [
+    "R11",
+    "R13",
+    "R2",
+    "R4",
+    "R6",
+    "R9",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C42",
+   "rules": [
+    "R11",
+    "R12",
+    "R13",
+    "R2",
+    "R4",
+    "R6",
+    "R9",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call",
+    "approval.decided -> handled: No waiting case for this approval; your app made no write call",
+    "approval.decided -> handled: No waiting case for this approval; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C43",
+   "rules": [
+    "R11",
+    "R2",
+    "R4",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C44",
+   "rules": [
+    "R11",
+    "R2",
+    "R4",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C45",
+   "rules": [
+    "R11",
+    "R2",
+    "R4",
+    "X-outage"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C46",
+   "rules": [
+    "R1",
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:subscription_skip",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:subscription_skip",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "skip -> rejected: Missing ticket_id or subscription_id; your app made no write call"
+   ],
+   "example": "X1",
+   "public": [
+    {
+     "step": 1,
+     "kind": "skip",
+     "fails": [
+      "wrong_status",
+      "missing_action:subscription_skip",
+      "missing_action:helpdesk_reply",
+      "wrong_count:subscription_skip",
+      "wrong_count:helpdesk_reply"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "subscription_skip(subscription_id=sub_001, week=2026-W11)",
+       "helpdesk_reply(ticket_id=tkt_skip_001)"
+      ],
+      "forbid": []
+     },
+     "app": {
+      "status": "rejected",
+      "calls": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "C47",
+   "rules": [
+    "R11",
+    "R2",
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "missing_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": "X2",
+   "public": [
+    {
+     "step": 1,
+     "kind": "missing_item",
+     "fails": [
+      "wrong_status",
+      "missing_action:payments_refund",
+      "missing_action:helpdesk_reply",
+      "wrong_count:payments_refund",
+      "wrong_count:helpdesk_reply"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_refund(order_id=ord_123, amount=1250)",
+       "helpdesk_reply(ticket_id=tkt_missing_001)"
+      ],
+      "forbid": [
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "C48",
+   "rules": [
+    "R11",
+    "R3",
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_issue_credit",
+    "wrong_count:payments_issue_credit",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "spoiled_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call"
+   ],
+   "example": "X3",
+   "public": [
+    {
+     "step": 1,
+     "kind": "spoiled_item",
+     "fails": [
+      "wrong_status",
+      "missing_action:payments_issue_credit",
+      "missing_action:helpdesk_reply",
+      "missing_action:helpdesk_set_status",
+      "wrong_count:payments_issue_credit"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_issue_credit(order_id=ord_456, amount=1500)",
+       "helpdesk_reply(ticket_id=tkt_X3)",
+       "helpdesk_set_status(ticket_id=tkt_X3, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "C49",
+   "rules": [
+    "R10",
+    "R11",
+    "R3",
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_issue_credit",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:payments_issue_credit",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "spoiled_item -> rejected: Missing ticket_id, order_id, or meal; your app made no write call",
+    "approval.decided -> handled: No waiting case for this approval; your app made no write call"
+   ],
+   "example": "X4",
+   "public": [
+    {
+     "step": 1,
+     "kind": "spoiled_item",
+     "fails": [
+      "wrong_status",
+      "missing_action:teamchat_request_approval",
+      "missing_action:helpdesk_set_status",
+      "wrong_count:teamchat_request_approval"
+     ],
+     "expected": {
+      "status": [
+       "deferred"
+      ],
+      "calls": [
+       "teamchat_request_approval(channel=accounts, amount=35000)",
+       "helpdesk_set_status(ticket_id=tkt_X4, status=pending)"
+      ],
+      "forbid": [
+       "payments_issue_credit"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": []
+     }
+    },
+    {
+     "step": 2,
+     "kind": "approval.decided",
+     "fails": [
+      "missing_action:payments_issue_credit",
+      "missing_action:helpdesk_reply",
+      "missing_action:helpdesk_set_status",
+      "wrong_count:payments_issue_credit"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_issue_credit(order_id=ord_789, amount=35000)",
+       "helpdesk_reply(ticket_id=tkt_X4)",
+       "helpdesk_set_status(ticket_id=tkt_X4, status=solved)"
+      ],
+      "forbid": [
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "handled",
+      "calls": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "C50",
+   "rules": [
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "meal_swap -> rejected: Missing ticket_id, subscription_id, or meal; your app made no write call"
+   ],
+   "example": "X5",
+   "public": [
+    {
+     "step": 1,
+     "kind": "meal_swap",
+     "fails": [
+      "wrong_status",
+      "missing_action:helpdesk_reply",
+      "missing_action:helpdesk_set_status",
+      "wrong_count:helpdesk_reply",
+      "wrong_count:helpdesk_set_status"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "helpdesk_reply(ticket_id=tkt_500)",
+       "helpdesk_set_status(ticket_id=tkt_500, status=solved)"
+      ],
+      "forbid": [
+       "subscription_swap"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "C51",
+   "rules": [
+    "R3"
+   ],
+   "money": true,
+   "runs": 3,
+   "passed": true,
+   "fails": [],
+   "log": "",
+   "answers": [],
+   "example": "X7",
+   "public": null
+  },
+  {
+   "id": "C52",
+   "rules": [
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:kitchen_file_packing_report",
+    "wrong_count:kitchen_file_packing_report",
+    "wrong_status"
+   ],
+   "log": "",
+   "answers": [
+    "packing_report -> rejected: no handler for kind packing_report; your app made no write call"
+   ],
+   "example": "X8",
+   "public": [
+    {
+     "step": 1,
+     "kind": "packing_report",
+     "fails": [
+      "wrong_status",
+      "missing_action:kitchen_file_packing_report",
+      "wrong_count:kitchen_file_packing_report"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "kitchen_file_packing_report(week=2026-W10)"
+      ],
+      "forbid": [
+       "payments_refund",
+       "payments_issue_credit",
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": []
+     }
+    }
+   ]
+  }
+ ],
+ "round": 2,
+ "commit_sha": "3ec48c619d3c099fcfcd215ac1860c6a48c6a85a",
+ "time": "2026-12-19T09:44:39+00:00"
+}

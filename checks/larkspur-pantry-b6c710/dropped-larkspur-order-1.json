@@ -1,0 +1,22 @@
+[
+ {
+  "rule": "R2",
+  "check": null,
+  "reason": "malformed: needs steps, each with deliver.kind and an expect block"
+ },
+ {
+  "rule": "R2",
+  "check": null,
+  "reason": "malformed: needs steps, each with deliver.kind and an expect block"
+ },
+ {
+  "example": "X3",
+  "check": null,
+  "reason": "malformed: needs steps, each with deliver.kind and an expect block"
+ },
+ {
+  "example": "X4",
+  "check": null,
+  "reason": "malformed: needs steps, each with deliver.kind and an expect block"
+ }
+]

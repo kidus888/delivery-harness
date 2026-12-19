@@ -857,3 +857,10 @@ def test_a_made_up_delivery_kind_becomes_a_request_type_of_ticket_created():
     assert [k["kind"] for k in out] == ["ticket.created", "approval.decided", "schedule.packing_report"]
     assert "- skip: Skip the week. (fields to find: subscription_id, week)" in out[0]["handling"]
     assert stages.platform_kinds(out[1:]) == out[1:]          # only platform kinds: unchanged
+
+
+def test_sim_hours_failing_on_connect_is_waited_out_not_a_failed_order():
+    from mcp.shared.exceptions import MCPError
+    from harness.orders import transient
+    assert transient(ExceptionGroup("unhandled errors in a TaskGroup", [MCPError(code=-32603, message="Server returned an error response")]))
+    assert transient(MCPError(code=-32001, message="Request 'server/discover' timed out"))

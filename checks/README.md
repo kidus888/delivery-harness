@@ -191,6 +191,105 @@ Gate rounds: round 1: 0/27; round 2: 0/27; round 3: 0/19; round 4: 0/19.
 
 Planted bugs (`mutation-v3.json`): not run.
 
+## larkspur-pantry-b1932f v1
+
+52 checks, 26 active (26 set aside by adjudication, reason kept in `checks-v1.json`); 17 move money and run 3 times per gate round.
+
+| rule | checks |
+|---|---|
+| R1 | C03, C13, C14, C15, C23, C24, C46 |
+| R2 | C04, C16, C17, C18, C31, C35, C36, C37, C41 |
+| R3 | C07, C32, C48, C49, C51 |
+| R4 | C04, C07, C16, C17, C18, C31, C32, C35, C36, C37, C39, C41, C48, C49 |
+| R5 | C13, C14, C15, C34, C50 |
+| R6 | C16, C17, C18, C26, C41 |
+| R7 | C03, C13, C14, C15, C23, C24, C34, C46 |
+| R8 | C23, C24, C52 |
+| R9 | C26, C32, C41 |
+| R10 | C31, C32, C39, C49 |
+| R11 | C04, C07, C16, C17, C18, C31, C32, C35, C36, C37, C39, C41, C48, C49 |
+| R12 | C07, C31, C32, C36, C37, C39 |
+| R13 | C07, C34, C35, C41 |
+| X-repeat | C36, C37 |
+| X-approval | C39 |
+| X-injection | C41 |
+
+Gate rounds: round 1: 0/52; round 2: 6/52; round 3: 6/26; round 4: 6/26.
+
+Planted bugs (`mutation-v1.json`): not run.
+
+## larkspur-pantry-b6c710 v1
+
+45 checks, 45 active (0 set aside by adjudication, reason kept in `checks-v1.json`); 29 move money and run 3 times per gate round.
+
+| rule | checks |
+|---|---|
+| R1 | C01, C02, C03, C10, C11, C12, C13, C14, C15, C22, C23, C24, C25, C26, C27, C28, C29, C30, C32, C37, C40, C41, C42, C44 |
+| R2 | C04, C05, C07, C08, C09, C17, C19, C20, C31, C33, C34, C35, C36, C38, C43, C45 |
+| R3 | C04, C05, C06, C16, C43 |
+| R4 | C04, C05, C07, C08, C09, C16, C17, C19, C20, C31, C33, C34, C35, C36, C38, C43, C45 |
+| R5 | C10, C11, C12, C44 |
+| R6 | C13, C14, C15 |
+| R7 | C04, C05, C06, C07, C08, C09, C16, C17, C18, C19, C20, C21, C34, C35, C36, C37, C38, C39, C45 |
+| R8 | C04, C05, C06, C07, C08, C09, C19, C20, C21, C34, C35, C36, C38 |
+| R9 | C22, C23, C24, C32, C37, C40, C41, C42 |
+| R10 | C25, C26, C27 |
+| R11 | C28, C29, C30, C39 |
+| X-outage | C40, C41, C42 |
+| X-repeat | C31, C32, C33 |
+| X-approval | C34, C35, C36 |
+| X-injection | C37, C38, C39 |
+
+Gate rounds: round 1: 0/45.
+
+Planted bugs (`mutation-v1.json`): not run.
+
+## larkspur-pantry-b6c710 v3
+
+38 checks, 38 active (0 set aside by adjudication, reason kept in `checks-v3.json`); 25 move money and run 3 times per gate round.
+
+| rule | checks |
+|---|---|
+| R1 | C02, C03, C04, C14, C15, C16, C17, C18, C19, C23, C24, C25, C26, C27, C28, C29, C30, C31, C37, C38 |
+| R2 | C05, C06, C07, C11, C12, C13, C20, C21, C32, C33, C34, C35 |
+| R3 | C08, C09, C10, C36 |
+| R4 | C05, C06, C07, C08, C09, C11, C12, C13, C20, C21, C32, C33, C34, C35, C36 |
+| R5 | C02, C03, C04, C14, C15, C16, C37 |
+| R6 | C17, C18, C19, C38 |
+| R7 | C01, C05, C06, C07, C08, C09, C10, C11, C12, C13, C20, C21, C22, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36 |
+| R8 | C05, C06, C07, C08, C09, C10, C11, C12, C13, C20, C21, C22 |
+| R9 | C23, C24, C25 |
+| R10 | C26, C27, C28 |
+| R11 | C29, C30, C31 |
+| X-approval | C32, C33, C34 |
+
+Gate rounds: round 1: 6/38; round 2: 7/38.
+
+Planted bugs (`mutation-v3.json`): not run.
+
+## larkspur-pantry-b7554f v3
+
+42 checks, 34 active (8 set aside by adjudication, reason kept in `checks-v3.json`); 23 move money and run 3 times per gate round.
+
+| rule | checks |
+|---|---|
+| R1 | C01, C02, C03, C13, C14, C15, C18, C22, C31, C41 |
+| R2 | C04, C05, C06, C32 |
+| R3 | C07, C08, C23, C25, C26, C27, C28, C29, C30, C34 |
+| R4 | C10, C11, C12, C35, C36 |
+| R5 | C07, C08, C23, C25, C26, C27, C28, C29, C30, C34 |
+| R6 | C01, C02, C03, C13, C14, C15, C41 |
+| R7 | C18, C22, C31, R01-defaults: cancellation rules |
+| R8 | C19, C20, C21, C37 |
+| R9 | C22, C23 |
+| R10 | C07, C08, C25, C26, C27 |
+| defaults: cancellation rules | R01-defaults: cancellation rules |
+| X-approval | C28, C29, C30 |
+
+Gate rounds: round 1: 3/41; round 2: 3/41; round 3: 3/34; round 4: 5/34.
+
+Planted bugs (`mutation-v3.json`): not run.
+
 ## larkspur-pantry-c6d4cb v1
 
 41 checks, 36 active (5 set aside by adjudication, reason kept in `checks-v1.json`); 28 move money and run 3 times per gate round.

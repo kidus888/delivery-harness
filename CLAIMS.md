@@ -50,15 +50,18 @@ against the local stand-in for Sim Hours (`fakeworld/`) rather than Sim Hours it
 | 41 | The safe fallback never fails a case on its note: the case is with a person once its status is set, the note tries each channel the mold names (its own first), and a note no channel takes is skipped. In run 4 the mold's channel (`customer-care`) did not exist and every delivery after the release ended in an error inside the app, answered to Sim Hours as "deferred". | `harness/stages.py` (`FALLBACK`, `fallback_app`); `tests/test_harness.py::test_the_fallback_hands_a_case_over_even_when_its_note_channel_does_not_exist` |
 | 42 | A call to Sim Hours whose connection set-up never finishes is given up inside the same time limit as the call, and the connection is closed under its own limit, so one hung set-up cannot hold every other call behind the shared lock. In the run of 2026-12-19 09:00 UTC the interview stopped for 21 minutes with no socket open, until the front door was restarted and the order resumed. | `harness/kit/mcpx.py` (`Remote._with_retry`); `tests/test_harness.py::test_a_connection_whose_set_up_never_finishes_is_given_up_and_tried_again` |
 | 43 | The mold has only the delivery kinds the platform sends (ticket.created, approval.decided, refund.settled, schedule.*); a kind the model made up for a type of request becomes a request type in ticket.created's handling, its steps kept. In the same run the mold invented 9 kinds (skip, missing_item, ...), all 52 checks delivered them, and the gate tested deliveries Sim Hours never sends. | `harness/stages.py` (`platform_kinds`, `finish_mold`, `MOLD`); `tests/test_harness.py::test_a_made_up_delivery_kind_becomes_a_request_type_of_ticket_created` |
+| 44 | Sim Hours' own MCP server failing on connect ("Server returned an error response", "server/discover timed out") is waited out like a network error, not a failed order. In run 6 it marked the order failed at 11:34 UTC; with this the order pauses 2 minutes and goes on from its last checkpoint, up to 6 times. | `harness/orders.py` (`transient`); `tests/test_harness.py::test_sim_hours_failing_on_connect_is_waited_out_not_a_failed_order` |
 
 ## Known gaps
 
-- **No real run has passed the gate yet.** Three Halden Trail runs and the Final in Sim Hours released the safe fallback (claim 21).
+- **No real run has passed the gate.** Three Halden Trail runs and all seven Larkspur Pantry runs (the Final and runs 2 to 6) released the safe fallback (claim 21; runs 4 to 6 in `RESULTS.md`).
   Run 3's build stalled at 6 of 35: its app matched item names itself and failed on 19 checks with "No matching items
   found", and the builder returned the same file round after round. `ctx.llm_pick` (claim 25), the reference records
   (claim 26) and the unchanged-fix retry (claim 24) answer those causes. In the Final the build reached 22 of 36, but
   the checks expected a per-meal price that no tool returns, and the app refunded a meal already refunded (one unsafe
   check), so the gate still refused it.
+- **A cut-off answer from a route's own model is not handed to a backup.** Only silence, errors and refusals are. In
+  run 6 Sonnet 5.5's answers were cut off at the length limit again and again, and paid Ultra behind it was never asked.
 - **The checks' reference record is the examiner's reading, not the client's data.** The interview read real records
   only for policy pages, so what a field such as `remaining` means is decided once by the examiner from the tool
   descriptions. That makes the checks agree with each other; if the reading is wrong, they agree on the wrong thing.

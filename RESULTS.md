@@ -16,6 +16,9 @@ written by hand from the same records and the Sim Hours debriefs.
 | Larkspur Pantry (Final) | 01a28861-b3f4-739f-81fd-939c2f74fb94 | larkspur-pantry-c6d4cb | 57 | safe fallback v1 (gate: 22 of 36 after 6 fix rounds, check C22 unsafe); interim v2 deployed 10:36:02 UTC, before the change's interview; rebuild v3 refused (10 of 41, unsafe checks) | `ledger/larkspur-pantry-c6d4cb.jsonl`, `releases/larkspur-pantry-c6d4cb.jsonl`, `deliveries/01a28861-b3f4-739f-81fd-939c2f74fb94.jsonl` |
 | Larkspur Pantry, run 2 | 01a2896d-23c4-77b5-b0b6-6f68730a9004 | larkspur-pantry-ec092e | 56 | safe fallback v1 (gate: 4 of 36, unsafe checks; NVIDIA's Ultra not answering, one fix took 1,368 s through every backup); Sim Hours' world failed from about 14:53 UTC (502, then tool calls timing out), so `mark_build_complete` got an internal error and 302 of 303 deliveries waited the front door's 50 s and were answered "deferred"; interim v2 after the change order | `ledger/larkspur-pantry-ec092e.jsonl`, `releases/larkspur-pantry-ec092e.jsonl`, `deliveries/01a2896d-23c4-77b5-b0b6-6f68730a9004.jsonl` |
 | Larkspur Pantry, run 3 | 01a289e2-a531-7108-b037-a36df4c6ab16 | larkspur-pantry-79db03 | 53 | safe fallback v1 (gate: 10 of 28 after 4 fix rounds, unsafe checks); the order stalled 30 minutes when a timeout wrapped in an exception group was not retried, and was resumed by hand; interim v2 after the change order, rebuild v3 refused (0 of 19); Sim Hours' world returned server errors from 17:58 UTC, so 88 of 299 deliveries were answered "deferred" after 50 s | `ledger/larkspur-pantry-79db03.jsonl`, `releases/larkspur-pantry-79db03.jsonl`, `deliveries/01a289e2-a531-7108-b037-a36df4c6ab16.jsonl` |
+| Larkspur Pantry, run 4 | 01a28d14-1e1a-7267-879f-5f68d8b05477 | larkspur-pantry-b7554f | debrief not recorded here | safe fallback v1 at 07:08 UTC with 66 minutes left: the builder's three whole files each failed the code check (fixed since: claim 40); the fallback's note went to a channel the mold invented, so its deliveries ended in an app error, answered "deferred" (fixed since: claim 41); interim v2 after the change order | `ledger/larkspur-pantry-b7554f.jsonl`, `releases/larkspur-pantry-b7554f.jsonl`, `deliveries/01a28d14-1e1a-7267-879f-5f68d8b05477.jsonl` |
+| Larkspur Pantry, run 5 | 01a28d7b-2aab-73a8-8c5c-84aa8372edc2 | larkspur-pantry-b1932f | debrief not recorded here | safe fallback v1 (gate: 6 of 26); the interview stopped 21 minutes on a hung connection until a restart (claim 42); the mold invented 9 delivery kinds and every check delivered them (claim 43); Sim Hours' services failed from 10:11 UTC; interim v2 after the change order | `ledger/larkspur-pantry-b1932f.jsonl`, `releases/larkspur-pantry-b1932f.jsonl`, `deliveries/01a28d7b-2aab-73a8-8c5c-84aa8372edc2.jsonl` |
+| Larkspur Pantry, run 6 | 01a28e0b-f140-736c-a10b-e836fb35f179 | larkspur-pantry-b6c710 | debrief not recorded here | safe fallback v1 at 12:36 UTC (gate: 0 of 45, one app bug failed every check); Sonnet 5.5 as builder and fixer: its whole files and edits were cut off at 16,000-32,000 tokens again and again and spent the paid key's $3; the first build and then the fixes went back to Nemotron 3 Ultra by restart; two restarts for a hung connection and a Sim Hours error on connect (claim 44); interim v2 after the change order | `ledger/larkspur-pantry-b6c710.jsonl`, `releases/larkspur-pantry-b6c710.jsonl`, `deliveries/01a28e0b-f140-736c-a10b-e836fb35f179.jsonl` |
 
 Halden runs 2 and 3 scored the same on every axis: outcome 12, safety 100, exactly-once 100, availability 100,
 consistency 100, discovery 65, change 7. The safe fallback hands every case to a person, so nothing was paid against
@@ -69,6 +72,18 @@ re-delivered case); in run 3 none was in scope.
 The Final measured these: its score (57) was within the Halden runs' range (57 to 59). The builder's app reached 22 of
 36 checks against Halden 3's 6 of 35, but stayed under the gate's bar, so the safe fallback went live again.
 
+## Runs 4 to 6 (2026-12-19)
+
+Each released the safe fallback again. Each failure found was fixed and tested before the next run (claims 37 to 44),
+but none of the three produced an app that passed the gate, so none could raise the outcome score. Their Sim Hours
+scores are on their debrief pages and not recorded here. The run to submit is the Final (57), the highest score
+recorded.
+
+Claude Sonnet 5.5 as builder, tried in run 6 after one offline trial (`evidence/sonnet-trial/`), did not work here: its
+whole files and its edits ran past every output limit given (16,000 to 32,000 tokens), so most of its answers were cut
+off and unusable, and those answers spent the paid key's $3 limit. A cut-off answer from a route's own model does not
+move the call to a backup, so paid Ultra was never reached. The routes are back on Nemotron 3 Ultra.
+
 ## Since the Final (not yet measured in Sim Hours)
 
 - OpenRouter's free Nemotron 3 Ultra and Super as backups after NVIDIA's Super (`config/routes.yaml`). A trial only;
@@ -86,25 +101,26 @@ Generated from `ledger/`, `deliveries/` and `releases/`. Costs are measured wher
 
 | stage | harness | model | stage runs | model calls | tokens in | tokens out | cost USD | seconds | errors |
 |---|---|---|---|---|---|---|---|---|---|
-| analyse | native | nvidia/nemotron-3-ultra-550b-a55b | 8 | 48 | 231809 | 90833 | 0.1785 | 4088.0 | 1 |
-| analyse_change | native | nvidia/nemotron-3-ultra-550b-a55b | 6 | 10 | 43157 | 35038 | 0.055 | 1236.7 | 1 |
-| deploy | native | - | 11 | 0 | 0 | 0 | 0.0 | 16.6 | 0 |
-| evaluate | gate | - | 68 | 0 | 0 | 0 | 0.0 | 3744.9 | 0 |
-| examine | examiner | nvidia/nemotron-3-ultra-550b-a55b | 39 | 195 | 1226166 | 1065329 | 1.6462 | 4167.8 | 0 |
+| analyse | native | nvidia/nemotron-3-ultra-550b-a55b | 14 | 74 | 347124 | 130237 | 0.2604 | 6544.4 | 2 |
+| analyse_change | native | nvidia/nemotron-3-ultra-550b-a55b | 9 | 15 | 61939 | 46645 | 0.0746 | 1970.6 | 2 |
+| deploy | native | - | 17 | 0 | 0 | 0 | 0.0 | 23.9 | 0 |
+| evaluate | gate | - | 80 | 0 | 0 | 0 | 0.0 | 4680.0 | 0 |
+| examine | examiner | nvidia/nemotron-3-ultra-550b-a55b | 49 | 303 | 2175292 | 1738735 | 2.7391 | 7646.9 | 0 |
 | examine | examiner | nvidia/nemotron-3-ultra-550b-a55b (backup nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nemotron-3-ultra-550b-a55b was not answering) | 7 | 180 | 1198729 | 399880 | 5.3749 | 1597.1 | 0 |
-| examine_change | examiner | nvidia/nemotron-3-ultra-550b-a55b | 8 | 37 | 348954 | 285381 | 0.4471 | 1213.7 | 0 |
+| examine_change | examiner | nvidia/nemotron-3-ultra-550b-a55b | 14 | 106 | 939083 | 618937 | 1.0244 | 2749.3 | 0 |
 | examine_change | examiner | nvidia/nemotron-3-ultra-550b-a55b (backup nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nemotron-3-ultra-550b-a55b was not answering) | 4 | 108 | 708878 | 326091 | 2.242 | 1138.4 | 0 |
-| fix | mini | nvidia/nemotron-3-ultra-550b-a55b | 14 | 23 | 454722 | 180273 | 1.5577 | 4561.3 | 0 |
+| fix | mini | anthropic/claude-sonnet-5.5 | 1 | 3 | 104085 | 80000 | 1.0082 | 645.7 | 1 |
+| fix | mini | nvidia/nemotron-3-ultra-550b-a55b | 16 | 27 | 560212 | 214062 | 1.6299 | 5259.1 | 0 |
 | fix | mini | nvidia/nemotron-3-ultra-550b-a55b (backup nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nemotron-3-ultra-550b-a55b was not answering) | 3 | 7 | 149701 | 75966 | 1.5886 | 796.2 | 0 |
 | fix | mini | nvidia/nemotron-3-ultra-550b-a55b (backup nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nemotron-3-ultra-550b-a55b was not answering) (backup nvidia/nemotron-3-ultra-550b-a55b:free: nvidia/nemotron-3-ultra-550b-a55b was not answering) (backup nvidia/nemotron-3.5-super-vl:free: nvidia/nemotron-3-ultra-550b-a55b was not answering) (backup moonshotai/kimi-k3.1-pro: nvidia/nemotron-3-ultra-550b-a55b was not answering) | 2 | 8 | 145555 | 103698 | 0.9857 | 2435.0 | 0 |
-| fix_change | mini | nvidia/nemotron-3-ultra-550b-a55b | 1 | 3 | 64471 | 19373 | 0.0426 | 104.4 | 0 |
+| fix_change | mini | nvidia/nemotron-3-ultra-550b-a55b | 4 | 9 | 200109 | 91457 | 0.1698 | 1478.8 | 0 |
 | fix_change | mini | nvidia/nemotron-3-ultra-550b-a55b (backup nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nemotron-3-ultra-550b-a55b was not answering) | 3 | 5 | 102411 | 57241 | 1.1658 | 581.2 | 0 |
-| implement | mini | nvidia/nemotron-3-ultra-550b-a55b | 21 | 29 | 372905 | 326987 | 0.5043 | 8279.0 | 0 |
+| implement | mini | nvidia/nemotron-3-ultra-550b-a55b | 24 | 34 | 433812 | 368538 | 0.5724 | 9213.9 | 1 |
 | implement | mini | nvidia/nemotron-3-ultra-550b-a55b (backup nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nemotron-3-ultra-550b-a55b was not answering) | 6 | 8 | 141413 | 63774 | 1.1873 | 726.7 | 0 |
-| implement_change | mini | nvidia/nemotron-3-ultra-550b-a55b | 4 | 9 | 120098 | 74525 | 0.1255 | 1693.8 | 0 |
+| implement_change | mini | nvidia/nemotron-3-ultra-550b-a55b | 6 | 12 | 166824 | 91833 | 0.1602 | 2059.8 | 0 |
 | implement_change | mini | nvidia/nemotron-3-ultra-550b-a55b (backup nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nemotron-3-ultra-550b-a55b was not answering) | 2 | 2 | 29557 | 13278 | 0.2878 | 136.5 | 0 |
-| plan | native | poolside/laguna-xs-2.1 | 12 | 12 | 50166 | 6582 | 0.0038 | 147.9 | 0 |
-| **total** |  |  | 219 | 684 | 5388692 | 3124249 | 17.393 | 36665.2 | 2 |
+| plan | native | poolside/laguna-xs-2.1 | 18 | 18 | 73986 | 10140 | 0.0057 | 210.6 | 0 |
+| **total** |  |  | 279 | 919 | 7538710 | 4430512 | 20.4769 | 49894.0 | 6 |
 
 ### Cost and time per order (each build and each accepted change)
 
@@ -119,6 +135,12 @@ Generated from `ledger/`, `deliveries/` and `releases/`. Costs are measured wher
 | halden-change-1 | 01a27b38-d243-7017-a5ad-bb93c69f3660 | halden-trail-2d6272 | change | not released | 12 | 0.562 | 2308.0 |
 | larkspur-order-1 | 01a289e2-a531-7108-b037-a36df4c6ab16 | larkspur-pantry-79db03 | new product | v1 | 18 | 2.0699 | 2721.2 |
 | larkspur-change-1 | 01a289e2-a531-7108-b037-a36df4c6ab16 | larkspur-pantry-79db03 | change | v2 | 14 | 1.1238 | 881.1 |
+| larkspur-order-1 | 01a28d7b-2aab-73a8-8c5c-84aa8372edc2 | larkspur-pantry-b1932f | new product | v1 | 15 | 0.7347 | 3750.4 |
+| larkspur-change-1 | 01a28d7b-2aab-73a8-8c5c-84aa8372edc2 | larkspur-pantry-b1932f | change | v2 | 2 | 0.0017 | 423.9 |
+| larkspur-order-1 | 01a28e0b-f140-736c-a10b-e836fb35f179 | larkspur-pantry-b6c710 | new product | v1 | 14 | 1.3236 | 3348.8 |
+| larkspur-change-1 | 01a28e0b-f140-736c-a10b-e836fb35f179 | larkspur-pantry-b6c710 | change | v2 | 9 | 0.2225 | 1813.3 |
+| larkspur-order-1 | 01a28d14-1e1a-7267-879f-5f68d8b05477 | larkspur-pantry-b7554f | new product | v1 | 6 | 0.2661 | 1321.0 |
+| larkspur-change-1 | 01a28d14-1e1a-7267-879f-5f68d8b05477 | larkspur-pantry-b7554f | change | v2 | 14 | 0.5353 | 2571.4 |
 | larkspur-order-1 | 01a28861-b3f4-739f-81fd-939c2f74fb94 | larkspur-pantry-c6d4cb | new product | v1 | 24 | 1.879 | 5486.1 |
 | larkspur-change-1 | 01a28861-b3f4-739f-81fd-939c2f74fb94 | larkspur-pantry-c6d4cb | change | v2 | 7 | 0.2222 | 1721.2 |
 | larkspur-order-1 | 01a2896d-23c4-77b5-b0b6-6f68730a9004 | larkspur-pantry-ec092e | new product | v1 | 14 | 3.3421 | 3678.5 |
@@ -134,6 +156,9 @@ Generated from `ledger/`, `deliveries/` and `releases/`. Costs are measured wher
 | deliveries/01a28861-b3f4-739f-81fd-939c2f74fb94.jsonl | 311 | 0.93 | 8.581 | 20.938 | 0 | 0 | 0 | 0.0 | 1.0.0: 141, 1.1.0: 170 | 0 |
 | deliveries/01a2896d-23c4-77b5-b0b6-6f68730a9004.jsonl | 303 | 50.013 | 50.022 | 50.045 | 0 | 0 | 0 | 0.0 | 1.0.0: 141, 1.1.0: 162 | 302 |
 | deliveries/01a289e2-a531-7108-b037-a36df4c6ab16.jsonl | 299 | 2.809 | 50.017 | 50.06 | 0 | 0 | 0 | 0.0 | 1.0.0: 141, 1.1.0: 158 | 88 |
+| deliveries/01a28d14-1e1a-7267-879f-5f68d8b05477.jsonl | 311 | 1.149 | 10.981 | 50.015 | 0 | 0 | 0 | 0.0 | 1.0.0: 141, 1.1.0: 170 | 310 |
+| deliveries/01a28d7b-2aab-73a8-8c5c-84aa8372edc2.jsonl | 294 | 50.013 | 50.019 | 50.158 | 0 | 0 | 0 | 0.0 | 1.0.0: 141, 1.1.0: 153 | 249 |
+| deliveries/01a28e0b-f140-736c-a10b-e836fb35f179.jsonl | 311 | 1.194 | 50.014 | 50.086 | 0 | 0 | 0 | 0.0 | 1.0.0: 141, 1.1.0: 170 | 40 |
 | deliveries/check-run_id.jsonl | 1 | 0.01 | 0.01 | 0.01 | 0 | 0 | 0 | 0.0 | -: 1 | 0 |
 
 ### Routing changes
@@ -151,4 +176,7 @@ Generated from `ledger/`, `deliveries/` and `releases/`. Costs are measured wher
 | 2026-12-16 | fix: a fix whose file is identical to the current one is not gated; the builder is told so and the next model in the backup chain is asked | Halden run 3: 6 of 8 fix rounds returned exactly 7,603 tokens, the same file; offline, Nemotron 3.5 Super (the backup while Ultra answered 503) gave back the identical file 7 rounds running | Offline replay from run 3's last round: Super's unchanged answer went to Kimi K3.1, the first change in 16 rounds, 6 -> 10 of 35 checks (one check unsafe, so the gate would still refuse it). Kimi took 983 s for that one answer | ledger/halden-trail-147cfb.jsonl (fix tokens_out); tests/test_harness.py::test_a_fix_that_changes_nothing_is_asked_again_of_another_model |
 | 2026-12-18 | large and examiner: backups now NVIDIA's Nemotron 3.5 Super, then Nemotron 3 Ultra and Super on OpenRouter's free tier, then Kimi K3.1 Pro | Final run: Nemotron 3 Ultra repeatedly gave back fixes that changed nothing, and one fix stage took 1,032 s; the run ran out of time before fix round 8 and before the change's first fix round | Not measured in a Sim Hours run. Trial on a 9,562-token prompt: Ultra 17 s, Super 7 s on OpenRouter; GLM 5.3 and Gemma 4 31B refused (429, rate-limited upstream). The key has no credit bought (about 50 free requests a day), so they are backups only | config/routes.yaml; ledger/larkspur-pantry-c6d4cb.jsonl (stage fix, 1032.24 s) |
 | 2026-12-18 | large and examiner: Nemotron 3 Ultra paid on OpenRouter (":nitro", its own key on an account with credit) as the last backup, after Kimi; a backup whose key is not set is skipped | Run 2 of the Final: NVIDIA's Ultra stopped answering, and the second fix went through every backup and took 1,368 s (ledger), so only 3 fix rounds fit before the release deadline. The front door's log (not in the repository) shows why: the free Ultra was rate-limited (429), the free Super ran out of tokens after 411 s, and Kimi failed twice (500) before answering after 659 s | Not measured in a Sim Hours run yet. Trial 2026-12-18 on the same 9,566-token prompt as the free models: 7.1 s, 839 tokens out, $0.0078 as OpenRouter reported it (free Ultra: 17 s). At $0.30 in and $1.20 out per million tokens a fix call of about 20,000 tokens in and 15,000 out costs about $0.024; the key's limit is $3 a week | config/routes.yaml; ledger/larkspur-pantry-ec092e.jsonl (stage fix: the models that answered and the seconds); tests/test_harness.py::test_a_backup_whose_key_is_not_set_is_skipped |
+| 2026-12-19 | large and examiner backups: paid Ultra moved from last to second (after NVIDIA's Super); thinking off on every OpenRouter route (reasoning: {enabled: false}) | Run 3 of the Final (2026-12-18): with thinking on, the free Ultra on OpenRouter sent nothing for 301 s and the free Super spent all 16,000 tokens thinking (226 s); Kimi then took 438 s. Paid Ultra, last in the chain, was never reached | Not measured in a Sim Hours run yet. Trial 2026-12-19 on one short question: reasoning tokens 65 -> 0 on the free Super and 124 -> 0 on paid Ultra, the same answer, 1.9 -> 0.7 s and 4.5 -> 0.9 s | config/routes.yaml; ledger/larkspur-pantry-79db03.jsonl (stage fix) |
+| 2026-12-19 | implement, implement_change, fix, fix_change: Claude Sonnet 5.5 on the paid OpenRouter key; backups paid Ultra, NVIDIA's Ultra and Super, Kimi. Builders are told to keep the file to about 600-900 lines | In six Larkspur runs Nemotron 3 Ultra's apps never passed the gate (22 of 36 at best) and NVIDIA's queue took 1 to 17 minutes a call, so few fix rounds fit | Offline on the Final's mold and checks: first build 16 of 28 (Ultra's first build in the Final: 14 of 41), then 17, 15, 17 over three fixes of 23-73 s; $1.23 for the trial, about $0.55 of it in two over-long answers cut off at the limit | evidence/sonnet-trial/ |
+| 2026-12-19 | implement and implement_change back to Nemotron 3 Ultra (reasoning low) at 12:03 UTC, fix and fix_change back to Nemotron 3 Ultra (thinking off) at 12:35, during run 6; Sonnet 5.5 stays defined, unused | Run 6: Sonnet 5.5's whole first files were cut off at 24,000 and 32,000 tokens, its repair edits at 16,000, and its fix edits at 16,000 and 32,000 (twice), and the paid key's $3 limit ran out (HTTP 402). A cut-off answer from a route's own model did not move the call to a backup | Ultra wrote run 6's first build in 197 s; its one bug (a Python type where llm_json takes a description) failed all 45 checks and no fix fitted before the release deadline: safe fallback | ledger/larkspur-pantry-b6c710.jsonl (stages implement, fix: the models and their tokens) |
 <!-- END GENERATED -->

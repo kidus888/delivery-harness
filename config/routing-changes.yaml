@@ -65,3 +65,8 @@
   reason: "In six Larkspur runs Nemotron 3 Ultra's apps never passed the gate (22 of 36 at best) and NVIDIA's queue took 1 to 17 minutes a call, so few fix rounds fit"
   effect: "Offline on the Final's mold and checks: first build 16 of 28 (Ultra's first build in the Final: 14 of 41), then 17, 15, 17 over three fixes of 23-73 s; $1.23 for the trial, about $0.55 of it in two over-long answers cut off at the limit"
   evidence: "evidence/sonnet-trial/"
+- date: "2026-12-19"
+  change: "implement and implement_change back to Nemotron 3 Ultra (reasoning low) at 12:03 UTC, fix and fix_change back to Nemotron 3 Ultra (thinking off) at 12:35, during run 6; Sonnet 5.5 stays defined, unused"
+  reason: "Run 6: Sonnet 5.5's whole first files were cut off at 24,000 and 32,000 tokens, its repair edits at 16,000, and its fix edits at 16,000 and 32,000 (twice), and the paid key's $3 limit ran out (HTTP 402). A cut-off answer from a route's own model did not move the call to a backup"
+  effect: "Ultra wrote run 6's first build in 197 s; its one bug (a Python type where llm_json takes a description) failed all 45 checks and no fix fitted before the release deadline: safe fallback"
+  evidence: "ledger/larkspur-pantry-b6c710.jsonl (stages implement, fix: the models and their tokens)"

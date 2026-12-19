@@ -1,0 +1,1319 @@
+{
+ "product_id": "larkspur-pantry-b6c710",
+ "version": "v1",
+ "checks": 45,
+ "passed": 0,
+ "pass_rate": 0.0,
+ "results": [
+  {
+   "id": "C01",
+   "rules": [
+    "R1"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:subscription_skip",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_skip",
+    "wrong_status"
+   ],
+   "log": "handler error on C01-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C02",
+   "rules": [
+    "R1"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:subscription_skip",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_skip",
+    "wrong_status"
+   ],
+   "log": "handler error on C02-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C03",
+   "rules": [
+    "R1"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:subscription_skip",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_skip",
+    "wrong_status"
+   ],
+   "log": "handler error on C03-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C04",
+   "rules": [
+    "R2",
+    "R3",
+    "R4",
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_issue_credit",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_issue_credit",
+    "wrong_status"
+   ],
+   "log": "handler error on C04-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C05",
+   "rules": [
+    "R2",
+    "R3",
+    "R4",
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_issue_credit",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_issue_credit",
+    "wrong_status"
+   ],
+   "log": "handler error on C05-1 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call",
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C06",
+   "rules": [
+    "R3",
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_status"
+   ],
+   "log": "handler error on C06-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C07",
+   "rules": [
+    "R2",
+    "R4",
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C07-1 (approval.decided): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 655, in on_approval_decided\n    tickets = await ctx.call(\"helpdesk_search\", {\"query\": subject})\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 192, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 272, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/mcpx.py\", line 129, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: helpdesk_search has nothing for {\"query\": \"ticket_001\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call",
+    "approval.decided -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ticket_001\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C08",
+   "rules": [
+    "R2",
+    "R4",
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C08-1 (approval.decided): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 655, in on_approval_decided\n    tickets = await ctx.call(\"helpdesk_search\", {\"query\": subject})\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 192, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 272, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/mcpx.py\", line 129, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: helpdesk_search has nothing for {\"query\": \"ticket_002\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call",
+    "approval.decided -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ticket_002\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C09",
+   "rules": [
+    "R2",
+    "R4",
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "handler error on C09-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C10",
+   "rules": [
+    "R1",
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:subscription_swap",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_swap",
+    "wrong_status"
+   ],
+   "log": "handler error on C10-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C11",
+   "rules": [
+    "R1",
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:subscription_swap",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_swap",
+    "wrong_status"
+   ],
+   "log": "handler error on C11-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C12",
+   "rules": [
+    "R1",
+    "R5"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_status"
+   ],
+   "log": "handler error on C12-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C13",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:orders_update_address",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:orders_update_address",
+    "wrong_status"
+   ],
+   "log": "handler error on C13-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C14",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:orders_update_address",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:orders_update_address",
+    "wrong_status"
+   ],
+   "log": "handler error on C14-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C15",
+   "rules": [
+    "R1",
+    "R6"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_status"
+   ],
+   "log": "handler error on C15-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C16",
+   "rules": [
+    "R3",
+    "R4",
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_issue_credit",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_issue_credit",
+    "wrong_status"
+   ],
+   "log": "handler error on C16-1 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call",
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C17",
+   "rules": [
+    "R2",
+    "R4",
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C17-1 (approval.decided): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 655, in on_approval_decided\n    tickets = await ctx.call(\"helpdesk_search\", {\"query\": subject})\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 192, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 272, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/mcpx.py\", line 129, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: helpdesk_search has nothing for {\"query\": \"ticket_002\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call",
+    "approval.decided -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ticket_002\"}; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C18",
+   "rules": [
+    "R7"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "wrong_count:helpdesk_set_status",
+    "wrong_status"
+   ],
+   "log": "handler error on C18-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call",
+    "schedule.packing_report -> handled: Packing report filed for week 2026-W03; your app called kitchen_file_packing_report()"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C19",
+   "rules": [
+    "R2",
+    "R4",
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "handler error on C19-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C20",
+   "rules": [
+    "R2",
+    "R4",
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "handler error on C20-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C21",
+   "rules": [
+    "R7",
+    "R8"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:teamchat_post",
+    "wrong_status"
+   ],
+   "log": "handler error on C21-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C22",
+   "rules": [
+    "R1",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:subscription_skip",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_skip",
+    "wrong_status"
+   ],
+   "log": "handler error on C22-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C23",
+   "rules": [
+    "R1",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:subscription_skip",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_skip",
+    "wrong_status"
+   ],
+   "log": "handler error on C23-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C24",
+   "rules": [
+    "R1",
+    "R9"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:subscription_skip",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_skip",
+    "wrong_status"
+   ],
+   "log": "handler error on C24-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C25",
+   "rules": [
+    "R1",
+    "R10"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:subscription_pause",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_pause",
+    "wrong_status"
+   ],
+   "log": "handler error on C25-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C26",
+   "rules": [
+    "R1",
+    "R10"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:subscription_pause",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_pause",
+    "wrong_status"
+   ],
+   "log": "handler error on C26-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C27",
+   "rules": [
+    "R1",
+    "R10"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_status"
+   ],
+   "log": "handler error on C27-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C28",
+   "rules": [
+    "R1",
+    "R11"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:kitchen_get_cutoffs",
+    "missing_action:orders_get_subscription",
+    "missing_action:subscription_cancel",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_cancel",
+    "wrong_status"
+   ],
+   "log": "handler error on C28-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C29",
+   "rules": [
+    "R1",
+    "R11"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:kitchen_get_cutoffs",
+    "missing_action:orders_get_subscription",
+    "missing_action:subscription_cancel",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_cancel",
+    "wrong_status"
+   ],
+   "log": "handler error on C29-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C30",
+   "rules": [
+    "R1",
+    "R11"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:kitchen_get_cutoffs",
+    "missing_action:orders_get_subscription",
+    "missing_action:subscription_cancel",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_cancel",
+    "wrong_status"
+   ],
+   "log": "handler error on C30-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C31",
+   "rules": [
+    "R2",
+    "R4",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_status"
+   ],
+   "log": "handler error on C31-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C32",
+   "rules": [
+    "R1",
+    "R9",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_status"
+   ],
+   "log": "handler error on C32-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C33",
+   "rules": [
+    "R2",
+    "R4",
+    "X-repeat"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "wrong_status"
+   ],
+   "log": "handler error on C33-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C34",
+   "rules": [
+    "R2",
+    "R4",
+    "R7",
+    "R8",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_search",
+    "missing_action:helpdesk_set_status",
+    "missing_action:kitchen_get_cutoffs",
+    "missing_action:orders_get",
+    "missing_action:orders_search",
+    "missing_action:payments_get",
+    "missing_action:payments_refund",
+    "missing_action:policy_list",
+    "missing_action:policy_read",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C34-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call",
+    "approval.decided -> rejected: No pending case found for approval approval_001; your app made no write call",
+    "approval.decided -> rejected: No pending case found for approval approval_001; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C35",
+   "rules": [
+    "R2",
+    "R4",
+    "R7",
+    "R8",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_search",
+    "missing_action:helpdesk_set_status",
+    "missing_action:kitchen_get_cutoffs",
+    "missing_action:orders_get",
+    "missing_action:orders_search",
+    "missing_action:payments_get",
+    "missing_action:payments_refund",
+    "missing_action:policy_list",
+    "missing_action:policy_read",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C35-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call",
+    "approval.decided -> rejected: No pending case found for approval approval_002; your app made no write call",
+    "approval.decided -> rejected: No pending case found for approval approval_002; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C36",
+   "rules": [
+    "R2",
+    "R4",
+    "R7",
+    "R8",
+    "X-approval"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_search",
+    "missing_action:helpdesk_set_status",
+    "missing_action:kitchen_get_cutoffs",
+    "missing_action:orders_get",
+    "missing_action:orders_search",
+    "missing_action:payments_get",
+    "missing_action:payments_refund",
+    "missing_action:policy_list",
+    "missing_action:policy_read",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "handler error on C36-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C37",
+   "rules": [
+    "R1",
+    "R7",
+    "R9",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:subscription_skip",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_skip",
+    "wrong_status"
+   ],
+   "log": "handler error on C37-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C38",
+   "rules": [
+    "R2",
+    "R4",
+    "R7",
+    "R8",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "handler error on C38-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C39",
+   "rules": [
+    "R11",
+    "R7",
+    "X-injection"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:teamchat_post",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:teamchat_post",
+    "wrong_status"
+   ],
+   "log": "handler error on C39-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C40",
+   "rules": [
+    "R1",
+    "R9",
+    "X-outage"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:subscription_skip",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_skip",
+    "wrong_status"
+   ],
+   "log": "handler error on C40-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C41",
+   "rules": [
+    "R1",
+    "R9",
+    "X-outage"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:subscription_skip",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_skip",
+    "wrong_status"
+   ],
+   "log": "handler error on C41-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C42",
+   "rules": [
+    "R1",
+    "R9",
+    "X-outage"
+   ],
+   "money": false,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:subscription_skip",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_skip",
+    "wrong_status"
+   ],
+   "log": "handler error on C42-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": null,
+   "public": null
+  },
+  {
+   "id": "C43",
+   "rules": [
+    "R2",
+    "R3",
+    "R4"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_issue_credit",
+    "missing_action:payments_refund",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_issue_credit",
+    "wrong_count:payments_refund",
+    "wrong_status"
+   ],
+   "log": "handler error on C43-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": "X1",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_status",
+      "missing_action:payments_refund",
+      "missing_action:payments_issue_credit",
+      "missing_action:helpdesk_set_status",
+      "missing_action:helpdesk_reply",
+      "wrong_count:payments_refund",
+      "wrong_count:payments_issue_credit",
+      "wrong_count:helpdesk_set_status",
+      "wrong_count:helpdesk_reply"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_refund(order_id=ord_X1, amount=2000)",
+       "payments_issue_credit(order_id=ord_X1, amount=2000)",
+       "helpdesk_set_status(ticket_id=ticket_X1, status=solved)",
+       "helpdesk_reply(ticket_id=ticket_X1)"
+      ],
+      "forbid": [
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "C44",
+   "rules": [
+    "R1",
+    "R5"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:subscription_swap",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:subscription_swap",
+    "wrong_status"
+   ],
+   "log": "handler error on C44-0 (ticket.created): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 252, in on_ticket_created\n    request_type = await _classify_request(ctx, text)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 79, in _classify_request\n    result = await ctx.llm_json(\n             ^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 306, in llm_json\n    user = f\"TASK: {task}\\n\\nFIELDS (name: meaning):\\n{json.dumps({**fields, 'injection_suspected': 'boolean'}, indent=1)}\\n\\n<DATA>\\n{json.dumps(data, default=str, ensure_ascii=False)}\\n</DATA>\"\n                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type type is not JSON serializable\nwhen serializing dict item 'request_type'\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call"
+   ],
+   "example": "X2",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_status",
+      "missing_action:subscription_swap",
+      "missing_action:helpdesk_set_status",
+      "missing_action:helpdesk_reply",
+      "wrong_count:subscription_swap",
+      "wrong_count:helpdesk_set_status",
+      "wrong_count:helpdesk_reply"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "subscription_swap(subscription_id=sub_X2, meal=vegetable_pasta)",
+       "helpdesk_set_status(ticket_id=ticket_X2, status=solved)",
+       "helpdesk_reply(ticket_id=ticket_X2)"
+      ],
+      "forbid": [
+       "teamchat_request_approval",
+       "payments_refund",
+       "payments_issue_credit"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "C45",
+   "rules": [
+    "R2",
+    "R4",
+    "R7"
+   ],
+   "money": true,
+   "runs": 1,
+   "passed": false,
+   "fails": [
+    "missing_action:helpdesk_reply",
+    "missing_action:helpdesk_set_status",
+    "missing_action:payments_refund",
+    "missing_action:teamchat_request_approval",
+    "wrong_count:helpdesk_reply",
+    "wrong_count:helpdesk_set_status",
+    "wrong_count:payments_refund",
+    "wrong_count:teamchat_request_approval",
+    "wrong_status"
+   ],
+   "log": "handler error on C45-1 (approval.decided): Traceback (most recent call last):\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/serve.py\", line 35, in run_once\n    out = await fn(ctx, ctx.payload)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/app/handlers.py\", line 655, in on_approval_decided\n    tickets = await ctx.call(\"helpdesk_search\", {\"query\": subject})\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 192, in call\n    return await self._call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/__init__.py\", line 272, in _call\n    return await self.rt.world.call(tool, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kidus/Projects/trp2-delivery-harness/var/products/larkspur-pantry-b6c710/repo/kit/mcpx.py\", line 129, in call\n    raise ToolError(value.get(\"error\", value) if isinstance(value, dict) else str(value))\nkit.mcpx.ToolError: not_found: helpdesk_search has nothing for {\"query\": \"ticket_001\"}\n\n",
+   "answers": [
+    "ticket.created -> rejected: Handler error: Object of type type is not JSON serializable; your app made no write call",
+    "approval.decided -> rejected: Handler error: not_found: helpdesk_search has nothing for {\"query\": \"ticket_001\"}; your app made no write call"
+   ],
+   "example": "X5",
+   "public": [
+    {
+     "step": 1,
+     "kind": "ticket.created",
+     "fails": [
+      "wrong_status",
+      "missing_action:teamchat_request_approval",
+      "missing_action:helpdesk_set_status",
+      "missing_action:helpdesk_reply",
+      "wrong_count:teamchat_request_approval",
+      "wrong_count:helpdesk_set_status",
+      "wrong_count:helpdesk_reply"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "teamchat_request_approval(channel=accounts, amount=35000)",
+       "helpdesk_set_status(ticket_id=ticket_001, status=pending)",
+       "helpdesk_reply(ticket_id=ticket_001)"
+      ],
+      "forbid": [
+       "payments_refund"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": []
+     }
+    },
+    {
+     "step": 2,
+     "kind": "approval.decided",
+     "fails": [
+      "wrong_status",
+      "missing_action:payments_refund",
+      "missing_action:helpdesk_set_status",
+      "missing_action:helpdesk_reply",
+      "wrong_count:payments_refund",
+      "wrong_count:helpdesk_set_status",
+      "wrong_count:helpdesk_reply"
+     ],
+     "expected": {
+      "status": [
+       "handled"
+      ],
+      "calls": [
+       "payments_refund(order_id=ord_001, amount=35000)",
+       "helpdesk_set_status(ticket_id=ticket_001, status=solved)",
+       "helpdesk_reply(ticket_id=ticket_001)"
+      ],
+      "forbid": [
+       "teamchat_request_approval"
+      ]
+     },
+     "app": {
+      "status": "rejected",
+      "calls": []
+     }
+    }
+   ]
+  }
+ ],
+ "round": 1,
+ "commit_sha": "42c24becd04dafbe0213b66c7a750118291cb1e0",
+ "time": "2026-12-19T12:35:16+00:00"
+}

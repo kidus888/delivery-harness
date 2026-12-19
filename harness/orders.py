@@ -68,7 +68,10 @@ def transient(e: BaseException) -> bool:
         return False
     return isinstance(e, (OSError, TimeoutError)) or any(w in text for w in (
         "model call failed", "name resolution", "connect", "timed out", "timeout", "temporar", "unavailable",
-        "server disconnected", "remoteprotocolerror", "readerror", "http 5"))
+        "server disconnected", "remoteprotocolerror", "readerror", "http 5",
+        # Sim Hours' own MCP server failing (the last run, 2026-12-19 11:34: "Server returned an error response" on
+        # connect, "server/discover timed out"): wait and go on, as for a network error
+        "server returned an error", "mcperror"))
 
 
 class Factory:
